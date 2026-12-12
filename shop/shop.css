@@ -952,3 +952,40 @@ body{overflow-x:clip}
 .vp.vlock{display:flex;align-items:baseline;gap:6px}
 .vp.vlock .blur{filter:blur(5px);user-select:none}
 .vp.vlock small{font-size:12.5px;font-weight:700;color:var(--acc)}
+
+/* 여러 브랜드: DEALER MALL · 브랜드 바꾸기 · 선택 화면 · 가입 취급 브랜드 */
+.swb{flex:none;border:1px solid var(--hair2);background:#fff;color:var(--ink);font:600 13.5px/1 "Pretendard Variable",Pretendard,sans-serif;padding:8px 12px;white-space:nowrap;cursor:pointer}
+.catbar button.swb{margin-left:auto;align-self:center;border:1px solid var(--hair2);background:#fff;color:var(--ink);font-size:13.5px;padding:8px 12px}
+.swb:hover{border-color:var(--ink)}
+header .swb{display:none}
+.gate{max-width:896px;margin:0 auto;padding:44px 0 70px;text-align:center}
+.gate h1{font-size:34px;letter-spacing:-.03em;margin:0 0 8px}
+.gate p{color:var(--mut);margin:0 0 32px}
+.gate-list{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:30px}
+.gate-list button{flex:0 1 288px;display:flex;flex-direction:column;text-align:left;background:#fff;border:1.5px solid var(--hair2);padding:22px 20px 20px;font:inherit;color:inherit;cursor:pointer}
+.gate-list button:hover,.gate-list button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.gph{height:150px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.gph img{max-width:100%;max-height:150px;display:block}
+.gate-list b{font-size:24px}
+.gcar{color:var(--mut);font-size:15px}
+.br-field{grid-column:1/-1}
+.brpick{display:flex;flex-wrap:wrap;gap:8px}
+.field .brpick label{margin:0;position:relative;cursor:pointer}
+.field .brpick input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.brpick span{display:block;border:1px solid var(--hair2);background:#fff;padding:11px 16px;font-size:15px;font-weight:600}
+.brpick input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.brpick input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.br-field.bad .brpick span{border-color:var(--bad)}
+@media (max-width:860px){
+  .catbar button.swb{display:none}
+  header .swb:not([hidden]){display:inline-block;margin-left:auto;font-size:13px;padding:9px 11px;max-width:60vw;overflow:hidden;text-overflow:ellipsis}
+  .gate{padding:26px 0 50px}
+  .gate h1{font-size:25px}
+  .gate p{font-size:15px;margin-bottom:22px}
+  .gate-list{flex-direction:column;gap:10px}
+  .gate-list button{flex:none;width:100%;display:grid;grid-template-columns:140px minmax(0,1fr);column-gap:18px;align-items:center;padding:14px}
+  .gph{height:86px;margin:0;grid-row:1/3}
+  .gph img{max-height:86px}
+  .gate-list b{font-size:21px;align-self:end}
+  .gcar{align-self:start}
+}

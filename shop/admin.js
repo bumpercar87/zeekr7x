@@ -1,5 +1,5 @@
-// ZEEKR 7X 관리자 페이지
-const A = { user: null, me: null, orders: [], dealers: [], products: [], variants: [], settings: {}, notices: [], inquiries: [], coupons: [], editCoupon: null, editNotice: null, inqF: 'open', f: { st: 'all', q: '', from: '', to: '' }, open: new Set(), dirty: {} };
+// 브링고 딜러몰 관리자 페이지
+const A = { user: null, me: null, orders: [], dealers: [], products: [], variants: [], settings: {}, notices: [], inquiries: [], coupons: [], brands: [], bf: '', editCoupon: null, editNotice: null, inqF: 'open', f: { st: 'all', q: '', from: '', to: '' }, open: new Set(), dirty: {} };
 const CARRIERS = ['CJ대한통운', '롯데택배', '한진택배', '우체국택배', '로젠택배', '경동택배', '직접배송'];
 
 // ---------------------------------------------------------------- 데이터
@@ -24,6 +24,9 @@ const api = DEMO ? demoAdminApi() : {
     ]);
     return { orders: o.data, dealers: d.data, products: p.data, variants: v.data, settings: s.data || {}, notices: n.error ? [] : n.data, inquiries: q.error ? [] : q.data, coupons: c.error ? [] : c.data };
   },
+  // 브랜드 (SQL 55)
+  async brands() { const { data, error } = await sb.from('brands').select('*').order('sort'); return error ? [] : data || []; },
+  async updBrand(name, patch) { const { error } = await sb.from('brands').update(patch).eq('name', name); if (error) throw error; },
   async saveNotice(id, patch) {
     const q = id ? sb.from('notices').update(patch).eq('id', id) : sb.from('notices').insert(patch);
     const { error } = await q; if (error) throw error;
@@ -107,6 +110,8 @@ function demoAdminApi() {
     async cancelCard(id, reason) { const o = data.orders.find(x => x.id === id); Object.assign(o, { status: 'cancelled', cancel_reason: reason, cancelled_at: new Date().toISOString(), pay_info: { ...(o.pay_info || {}), cancelledAt: new Date().toISOString() } }); },
     async updOrder(id, patch) { const o = data.orders.find(x => x.id === id); if (patch.status && patch.status !== o.status) { const t = new Date().toISOString(); ({ paid: () => o.paid_at = t, shipped: () => o.shipped_at = t, delivered: () => o.delivered_at = t, cancelled: () => o.cancelled_at = t })[patch.status]?.(); } Object.assign(o, patch); },
     async updVariant(id, patch) { Object.assign(data.variants.find(x => x.id === id), patch); },
+    async brands() { return (A._demoBrands = A._demoBrands || await fetch('demo_brands.json').then(r => r.ok ? r.json() : []).catch(() => [])); },
+    async updBrand(name, patch) { Object.assign(A._demoBrands.find(b => b.name === name), patch); },
     async updProduct(id, patch) { Object.assign(data.products.find(x => x.id === id), patch); },
     async updDealer(id, patch) { Object.assign(data.dealers.find(x => x.id === id), patch); },
     async saveCoupon(id, patch, grants) {
@@ -142,7 +147,8 @@ function demoAdminApi() {
 }
 
 async function reload() {
-  Object.assign(A, await api.load());
+  const [d, b] = await Promise.all([api.load(), api.brands()]);
+  Object.assign(A, d, { brands: b });
   A.products.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
   renderNav();
 }
@@ -175,12 +181,21 @@ document.addEventListener('click', async e => {
   if (e.target.closest('[data-act="logout"]')) { await api.signOut(); location.href = 'index.html'; }
 });
 
+// ---------------------------------------------------------------- 브랜드 (모든 브랜드를 함께 보고, 골라 볼 수 있게)
+const pBrand = p => p?.brand || '지커';
+const orderBrands = o => [...new Set((o.order_items || []).map(i => { const v = A.variants.find(x => x.id === i.variant_id); return pBrand(v && A.products.find(p => p.id === v.product_id)); }))];
+const dBrands = d => d?.brands?.length ? d.brands : [];
+const brandTag = b => `<b class="brtag">${esc(b)}</b>`;
+const brandFilter = () => A.brands.length < 2 ? '' : `<div class="bfil">${['', ...A.brands.map(b => b.name)].map(b => `<button type="button" data-bf="${esc(b)}" class="${b === A.bf ? 'on' : ''}">${b ? esc(b) : '전체'}</button>`).join('')}</div>`;
+const bindBrandFilter = again => $$('[data-bf]').forEach(b => b.onclick = () => again(b.dataset.bf));
+
 // ---------------------------------------------------------------- 주문 현황
 function filteredOrders() {
   const { st, q, from, to } = A.f;
   const qq = q.trim().toLowerCase();
   return A.orders.filter(o => {
     if (st !== 'all' && o.status !== st) return false;
+    if (A.bf && !orderBrands(o).includes(A.bf)) return false;
     const local = new Date(o.created_at).toLocaleDateString('sv-SE'); // YYYY-MM-DD (로컬)
     if (from && local < from) return false;
     if (to && local > to) return false;
@@ -213,6 +228,7 @@ function viewOrders() {
     <input type="date" id="from" value="${A.f.from}"> ~ <input type="date" id="to" value="${A.f.to}">
     <span class="sp"></span><span class="small mut">${list.length}건 · ${won(sum(list))}원</span>
   </div>
+  ${brandFilter()}
   <div class="tbl-wrap"><table class="tbl orders-tbl">
     <thead><tr><th>주문번호 · 일시</th><th>주문자 · 딜러</th><th>품목</th><th class="n">금액</th><th>입금자</th><th>상태</th><th>입금기한 · 송장</th></tr></thead>
     <tbody>
@@ -224,7 +240,7 @@ function viewOrders() {
       return `
       <tr class="main ${open ? 'open' : ''}" data-id="${o.id}">
         <td><div class="no">${esc(o.order_no)}</div><div class="d">${fmtDT(o.created_at)}</div></td>
-        <td><b>${esc(o.orderer_name || o.dealers?.manager_name || '')}</b><div class="d">${dealerName(o.dealers)}</div></td>
+        <td>${A.brands.length > 1 ? `<div>${orderBrands(o).map(brandTag).join('')}</div>` : ''}<b>${esc(o.orderer_name || o.dealers?.manager_name || '')}</b><div class="d">${dealerName(o.dealers)}</div></td>
         <td>${items[0] ? esc(items[0].product_name) + (items.length > 1 ? ` <span class="mut">외 ${items.length - 1}건</span>` : '') : ''} <span class="mut">· ${qty}개</span></td>
         <td class="n">${won(o.total)}</td>
         <td>${o.pay_method === 'card' ? `<span class="paytag ${o.payment_key ? 'ok' : ''}">카드${o.payment_key ? '' : ' 대기'}</span>` : esc(o.depositor_name)}</td>
@@ -236,6 +252,7 @@ function viewOrders() {
     </tbody>
   </table></div>`;
 
+  bindBrandFilter(b => { A.bf = b; viewOrders(); });
   $$('.kpi').forEach(b => b.onclick = () => { A.f.st = b.dataset.st; viewOrders(); });
   $('#q').oninput = e => { A.f.q = e.target.value; clearTimeout(viewOrders._t); viewOrders._t = setTimeout(() => { viewOrders(); const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }, 250); };
   $('#from').onchange = e => { A.f.from = e.target.value; viewOrders(); };
@@ -373,13 +390,15 @@ function viewStock() {
     <div class="small mut" style="text-align:right">총 재고 <b class="num" style="color:var(--ink)">${won(totalStock)}</b>개 · 품절 <b class="num" style="color:var(--bad)">${sold}</b>개 옵션<br>재고를 0으로 두면 딜러 화면에서 자동으로 품절 처리됩니다.</div>
   </div>
   <div class="bar"><input type="search" id="sq" placeholder="상품 · 옵션 · SKU 검색"><label class="small"><input type="checkbox" id="onlylow"> 품절·5개 이하만</label></div>
+  ${brandFilter()}
   <div class="tbl-wrap"><table class="tbl" id="stbl">
     <thead><tr><th>SKU</th><th>옵션</th><th class="n">공급가</th><th class="n">소비자가</th><th class="n">재고</th><th class="n">최소수량</th><th>판매</th></tr></thead>
     <tbody>
     ${A.products.map((p, pi) => {
+      if (A.bf && pBrand(p) !== A.bf) return '';
       const vs = A.variants.filter(v => v.product_id === p.id);
       return `
-      <tr class="grp ${p.active ? '' : 'off'}" data-pid="${p.id}"><td colspan="6"><span class="sorter"><button type="button" data-mv="-1" data-pid="${p.id}" title="위로" ${pi === 0 ? 'disabled' : ''}>▲</button><button type="button" data-mv="1" data-pid="${p.id}" title="아래로" ${pi === A.products.length - 1 ? 'disabled' : ''}>▼</button></span>${pi + 1}. ${esc(p.name)} <span class="mut" style="font-weight:400">· ${esc(p.category || '')}</span></td>
+      <tr class="grp ${p.active ? '' : 'off'}" data-pid="${p.id}"><td colspan="6"><span class="sorter"><button type="button" data-mv="-1" data-pid="${p.id}" title="위로" ${pi === 0 ? 'disabled' : ''}>▲</button><button type="button" data-mv="1" data-pid="${p.id}" title="아래로" ${pi === A.products.length - 1 ? 'disabled' : ''}>▼</button></span>${pi + 1}. ${A.brands.length > 1 ? brandTag([pBrand(p), p.car].filter(Boolean).join(' ')) : ''}${esc(p.name)} <span class="mut" style="font-weight:400">· ${esc(p.category || '')}</span></td>
         <td><div class="flags">
           <label class="small arr-in" title="적으면 딜러 화면에 '○○ 입고 예정' 태그가 붙어요. 재고가 있으면 주문 가능(입고 후 발송), 재고 0이면 입고 알림만. 물건이 들어오면 칸을 비우세요.">입고 예정 <input data-parr="${p.id}" value="${esc(p.arrival)}" placeholder="예) 10월 중"></label>
           <label class="small"><input type="checkbox" class="toggle" data-pflag="is_new" data-pid="${p.id}" ${p.is_new ? 'checked' : ''}> <span class="fl-new">NEW</span></label>
@@ -407,6 +426,10 @@ function viewStock() {
     $$('#stbl tr[data-vid]').forEach(tr => tr.style.display = (!q || tr.dataset.s.includes(q)) && (!low || tr.dataset.low === '1') ? '' : 'none');
   };
   $('#sq').oninput = filt; $('#onlylow').onchange = filt;
+  bindBrandFilter(async b => {
+    if (Object.keys(A.dirty).length && !await ask('저장하지 않은 변경이 있어요. 버리고 이동할까요?', { ok: '버리고 이동' })) return;
+    A.bf = b; viewStock();
+  });
 
   $$('#stbl tr[data-vid]').forEach(tr => {
     const id = +tr.dataset.vid, v = A.variants.find(x => x.id === id);
@@ -469,18 +492,20 @@ function viewStock() {
 function viewDealers() {
   const LBL = { pending: '승인대기', approved: '승인', rejected: '거절' };
   const cls = { pending: 'st-pending_payment', approved: 'st-paid', rejected: 'st-cancelled' };
-  const list = [...A.dealers].filter(d => !d.is_admin).sort((a, b) => (a.status === 'pending' ? -1 : 0) - (b.status === 'pending' ? -1 : 0));
+  const list = [...A.dealers].filter(d => !d.is_admin && (!A.bf || dBrands(d).includes(A.bf))).sort((a, b) => (a.status === 'pending' ? -1 : 0) - (b.status === 'pending' ? -1 : 0));
   const stat = id => { const os = A.orders.filter(o => o.dealer_id === id && o.status !== 'cancelled'); return [os.length, os.reduce((a, o) => a + o.total, 0)]; };
   app().innerHTML = `
   <div class="page-head"><div><div class="eyebrow">Dealers · ${list.length}</div><h1>딜러</h1></div>
     <div class="small mut">승인된 딜러만 공급가를 보고 주문할 수 있습니다.</div></div>
+  ${brandFilter()}
   <div class="tbl-wrap"><table class="tbl">
-    <thead><tr><th>가입일</th><th>딜러사 · 지점</th><th>담당자 · 연락처</th><th>이메일</th><th>사업자번호</th><th class="n">주문 · 누적금액</th><th>상태</th><th></th></tr></thead>
+    <thead><tr><th>가입일</th><th>브랜드</th><th>딜러사 · 지점</th><th>담당자 · 연락처</th><th>이메일</th><th>사업자번호</th><th class="n">주문 · 누적금액</th><th>상태</th><th></th></tr></thead>
     <tbody>
-    ${!list.length ? `<tr><td colspan="8" class="mut" style="text-align:center;padding:40px">아직 가입한 딜러가 없습니다.</td></tr>` : list.map(d => {
+    ${!list.length ? `<tr><td colspan="9" class="mut" style="text-align:center;padding:40px">${A.bf ? '이 브랜드 딜러가 없습니다.' : '아직 가입한 딜러가 없습니다.'}</td></tr>` : list.map(d => {
       const [n, s] = stat(d.id);
       return `<tr>
         <td class="d">${fmtDT(d.created_at)}</td>
+        <td>${dBrands(d).map(brandTag).join('') || '<span class="mut">-</span>'}</td>
         <td>${dealerName(d)}<div class="d">${esc(d.address || '')}</div></td>
         <td>${esc(d.manager_name)}${d.position ? ` <span class="mut">${esc(d.position)}</span>` : ''}<div class="d">${esc(d.phone)}</div></td>
         <td class="small">${esc(d.email)}</td>
@@ -495,6 +520,7 @@ function viewDealers() {
         </div></td></tr>`;
     }).join('')}
     </tbody></table></div>`;
+  bindBrandFilter(b => { A.bf = b; viewDealers(); });
   $$('[data-del]').forEach(b => b.onclick = async () => {
     const d = A.dealers.find(x => x.id === b.dataset.del);
     if (!await ask(`${d.company} ${d.branch || ''} (${d.email})\n계정을 완전히 삭제할까요?\n로그인 계정·딜러 정보·문의 내역이 모두 지워지며 되돌릴 수 없습니다.`, { ok: '삭제', danger: true })) return;
@@ -613,7 +639,19 @@ function viewSettings() {
       <div class="field"><label>개인정보 관리책임자</label><input name="privacy_officer" value="${esc(s.privacy_officer)}" placeholder="예) 홍길동 (대표)"></div>
       <button class="btn pri block" type="submit" style="margin-top:10px">설정 전체 저장</button>
     </div>
-  </form>`;
+  </form>
+  ${A.brands.length ? `<div class="panel br-panel">
+    <h2>브랜드</h2>
+    <p class="small mut" style="margin:-6px 0 12px">켠 브랜드만 딜러에게 보여요. 2개 이상 켜면 처음 들어온 사람에게 브랜드 선택 화면이 나와요.</p>
+    ${A.brands.map(b => { const n = A.products.filter(p => p.active && pBrand(p) === b.name).length; return `<label class="br-row"><input type="checkbox" class="toggle" data-bron="${esc(b.name)}" ${b.active ? 'checked' : ''}><b>${esc(b.name)}</b><span class="mut">${esc(b.car || '')} · 노출 상품 ${n}개</span></label>`; }).join('')}
+  </div>` : ''}`;
+  $$('[data-bron]').forEach(c => c.onchange = async () => {
+    const nm = c.dataset.bron, n = A.products.filter(p => p.active && pBrand(p) === nm).length;
+    if (c.checked && !n) { c.checked = false; return toast(`${nm} 상품이 아직 없어요. 상품을 먼저 넣은 뒤 켜 주세요.`, 4000); }
+    if (!c.checked && A.brands.filter(b => b.active).length < 2) { c.checked = true; return toast('브랜드는 하나 이상 켜져 있어야 해요'); }
+    try { await api.updBrand(nm, { active: c.checked }); await reload(); viewSettings(); toast(c.checked ? `${nm}를 켰습니다` : `${nm}를 껐습니다`); }
+    catch (e) { c.checked = !c.checked; toast(errMsg(e), 4000); }
+  });
   $('#sf').onsubmit = async e => {
     e.preventDefault();
     const f = e.target, n = k => { const v = f[k].value.replace(/[^\d]/g, ''); return v === '' ? null : +v; }, t = k => f[k].value.trim() || null;
@@ -858,6 +896,7 @@ async function viewBanners() {
       <div class="field"><label>PC 이미지<em>*</em> <span class="mut">1200×400</span></label><input type="file" name="file" accept="image/*"></div>
       <div class="field"><label>휴대폰 이미지 <span class="mut">800×400 · 선택</span></label><input type="file" name="mfile" accept="image/*"></div>
     </div>
+    ${A.brands.length ? `<div class="field"><label>어느 브랜드 홈에 보일까요?</label><select name="brand">${A.brands.map(b => `<option>${esc(b.name)}</option>`).join('')}</select></div>` : ''}
     <div class="field"><label>관리용 이름</label><input name="title" placeholder="예) 정식 오픈 배너"></div>
     <div class="field"><label>누르면 이동할 상품</label><select name="link">${prodOpts('')}</select></div>
     <div class="bn-preview" id="bnprev"></div><div class="bn-preview m" id="bnprevm"></div>
@@ -867,7 +906,7 @@ async function viewBanners() {
     <div class="bn-item ${b.active ? '' : 'off'}" data-bid="${b.id}">
       <div class="bn-imgs"><img src="${esc(b.image_url)}" alt=""><span class="bn-m">${b.image_mobile_url ? `<img src="${esc(b.image_mobile_url)}" alt="">` : '<i>휴대폰용 없음</i>'}</span></div>
       <div class="bn-meta">
-        <b>${esc(b.title || '(이름 없음)')}</b>
+        <b>${A.brands.length > 1 ? brandTag(b.brand || '지커') : ''}${esc(b.title || '(이름 없음)')}</b>
         <label class="small bn-mup">휴대폰 이미지 ${b.image_mobile_url ? '바꾸기' : '올리기'} <input type="file" accept="image/*" data-bmup></label>
         <select data-blink>${prodOpts(b.link || '')}</select>
         <div class="acts">
@@ -891,7 +930,7 @@ async function viewBanners() {
     const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = '올리는 중…';
     try {
       const url = await api.uploadBanner(file), murl = mfile ? await api.uploadBanner(mfile) : null;
-      await api.saveBanner(null, { image_url: url, image_mobile_url: murl, title: f.title.value.trim() || null, link: f.link.value || null, sort: list.length ? Math.max(...list.map(x => x.sort || 0)) + 1 : 0 });
+      await api.saveBanner(null, { image_url: url, image_mobile_url: murl, title: f.title.value.trim() || null, link: f.link.value || null, ...(f.brand ? { brand: f.brand.value } : {}), sort: list.length ? Math.max(...list.map(x => x.sort || 0)) + 1 : 0 });
       toast('배너를 올렸습니다'); viewBanners();
     } catch (err) { toast(errMsg(err), 5000); btn.disabled = false; btn.textContent = '배너 올리기'; }
   };
@@ -1043,6 +1082,7 @@ function editDealer(id) {
   ov.innerHTML = `<form class="ask pedit" novalidate>
     <h2 style="margin-top:0">${esc(d.company)} · 정보 수정</h2>
     <div class="grid2">
+      ${A.brands.length ? `<div class="field" style="grid-column:1/-1"><label>취급 브랜드 <span class="mut">(여러 개면 쉼표로)</span></label><input name="brands" value="${esc(dBrands(d).join(', '))}"></div>` : ''}
       <div class="field"><label>딜러사명</label><input name="company" value="${esc(d.company)}"></div>
       <div class="field"><label>지점명</label><input name="branch" value="${esc(d.branch)}"></div>
       <div class="field"><label>담당자 성함</label><input name="manager_name" value="${esc(d.manager_name)}"></div>
@@ -1064,6 +1104,7 @@ function editDealer(id) {
     const t = k => f[k].value.trim() || null;
     if (!t('company') || !t('manager_name') || !t('phone')) return toast('딜러사명·담당자·휴대폰은 비울 수 없습니다');
     const patch = { company: t('company'), branch: t('branch'), manager_name: t('manager_name'), position: t('position'), phone: t('phone'), biz_no: t('biz_no'), address: t('address') };
+    if (f.brands) patch.brands = f.brands.value.split(',').map(x => x.trim()).filter(Boolean);
     try { await api.updDealer(id, patch); ov.remove(); await reload(); viewDealers(); toast('딜러 정보를 저장했습니다'); }
     catch (err) { toast(errMsg(err), 4000); }
   };
@@ -1075,6 +1116,10 @@ function editProduct(pid) {
   ov.className = 'ask-ov';
   ov.innerHTML = `<form class="ask pedit" novalidate>
     <h2 style="margin-top:0">${esc(p.name)} · 문구 수정</h2>
+    ${A.brands.length ? `<div class="grid2">
+      <div class="field"><label>브랜드<em>*</em></label><select name="brand">${A.brands.map(b => `<option ${b.name === pBrand(p) ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>차종<em>*</em></label><input name="car" value="${esc(p.car)}" placeholder="예) 7X"></div>
+    </div>` : ''}
     <div class="field"><label>상품명</label><input name="name" value="${esc(p.name)}"></div>
     <div class="grid2">
       <div class="field"><label>카테고리</label><input name="category" value="${esc(p.category)}"></div>
@@ -1082,7 +1127,7 @@ function editProduct(pid) {
     </div>
     <div class="field"><label>부제목</label><input name="subtitle" value="${esc(p.subtitle)}"></div>
     <div class="field"><label>특징 (한 줄에 하나)</label><textarea name="features" rows="4">${esc((p.features || []).join('\n'))}</textarea></div>
-    <div class="field"><label>상품 정보표 (한 줄에 "항목: 내용")</label><textarea name="info" rows="5" placeholder="호환: 지커 7X 2026년형&#10;구성: 2개 1세트&#10;소재: 실리콘">${esc(p.info)}</textarea></div>
+    <div class="field"><label>상품 정보표 (한 줄에 "항목: 내용")</label><textarea name="info" rows="5" placeholder="호환: 차종 · 연식&#10;구성: 2개 1세트&#10;소재: 실리콘">${esc(p.info)}</textarea></div>
     <div class="ask-btns"><button type="button" class="btn ghost" data-x>취소</button><button class="btn pri">저장</button></div>
   </form>`;
   document.body.appendChild(ov);
@@ -1094,6 +1139,7 @@ function editProduct(pid) {
     if (!t('name')) return toast('상품명을 입력해 주세요');
     const patch = { name: t('name'), category: t('category') || null, unit_note: t('unit_note') || null, subtitle: t('subtitle') || null,
       features: t('features').split('\n').map(x => x.trim()).filter(Boolean), info: t('info') || null };
+    if (f.brand) { if (!t('car')) return toast('차종을 입력해 주세요'); Object.assign(patch, { brand: f.brand.value, car: t('car') }); }
     try { await api.updProduct(pid, patch); ov.remove(); await reload(); viewStock(); toast('상품 문구를 저장했습니다'); }
     catch (err) { toast(errMsg(err), 4000); }
   };

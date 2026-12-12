@@ -1,5 +1,5 @@
-// ZEEKR 7X 딜러 주문 사이트
-const S = { user: null, dealer: null, products: [], variants: [], settings: {}, orders: null, notices: [], inquiries: null, info: {}, pub: [], filter: '전체' };
+// 브링고 딜러몰 (브랜드별 상품 · 딜러 전용 주문)
+const S = { user: null, dealer: null, products: [], variants: [], settings: {}, orders: null, notices: [], inquiries: null, info: {}, pub: [], filter: '전체', brands: [], brand: null };
 
 // ---------------------------------------------------------------- 데이터
 const api = DEMO ? demoApi() : {
@@ -17,6 +17,11 @@ const api = DEMO ? demoApi() : {
     ]);
     for (const r of [p, v, s]) if (r.error) throw r.error;
     return { products: p.data, variants: v.data, settings: s.data || {}, kits: k.error ? [] : k.data || [] };
+  },
+  // 켜진 브랜드 (SQL 55 실행 전이면 빈 목록 → 지커 하나로 동작)
+  async brands() {
+    const { data, error } = await sb.from('brands').select('*').eq('active', true).order('sort');
+    return error ? [] : data || [];
   },
   async stock() {
     const { data, error } = await sb.from('variants').select('id,stock,active,price');
@@ -112,7 +117,7 @@ const api = DEMO ? demoApi() : {
     return { products: p.data || [], variants: v.data || [] };
   },
   async publicProducts() {
-    const { data } = await sb.from('products').select('id,name,image,category').eq('active', true).order('sort');
+    const { data } = await sb.from('products').select('*').eq('active', true).order('sort');
     return data || [];
   },
   async publicInfo() {
@@ -185,6 +190,7 @@ function demoApi() {
       return { products: data || [], variants, settings, kits: [kit3] };
     },
     async stock() { return variants; },
+    async brands() { return (await fetch('demo_brands.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => [])).filter(b => b.active); },
     async placeOrderCard(a) {
       const r = await this.placeOrder({ ...a, p_depositor: null });
       const o = orders.find(x => x.order_no === r.order_no);
@@ -402,19 +408,14 @@ document.addEventListener('click', async e => {
 const app = () => $('#app');
 
 // ---------------------------------------------------------------- 로그인 / 가입
-// 가입 신청: 딜러사·지점 선택 (기타 → 직접 입력)
-const DEALER_COS = ['ZK모빌리티', 'KCC모빌리티', '에이치모빌리티ZK', '아이언EV', '기타'];
-const BRANCHES = ['강남', '강동', '동대문', '광주', '서초', '강서', '일산', '대전', '원주', '판교', '인천', '수원', '부산', '기타'];
-const pickField = (name, list, ph, etcPh) => `
-  <select name="${name}_sel" data-pick="${name}"><option value="">${ph}</option>${list.map(x => `<option>${x}</option>`).join('')}</select>
-  <input name="${name}" placeholder="${etcPh}" hidden style="margin-top:8px">`;
-
+// 가입 신청: 취급 브랜드 (여러 개 가능 · 기타 → 직접 입력)
+const JOIN_BRANDS = ['지커', '뷰익', 'BMW', '폴스타', '현대·기아', '기타'];
 function viewAuth(tab = 'login') {
   const signup = tab === 'signup';
   app().innerHTML = `
   <div class="auth-wrap su">
   <div class="auth">
-    <div class="eyebrow">Zeekr 7X · Accessories</div>
+    <div class="eyebrow">Dealer Mall</div>
     <h1>${signup ? '딜러 가입 신청' : '딜러 전용 주문'}</h1>
     ${signup
       ? '<p class="lead">가입 신청 후 승인되면 공급가 확인과 주문이 가능합니다.</p>'
@@ -431,8 +432,11 @@ function viewAuth(tab = 'login') {
     <form id="authf" class="${signup ? 'panel' : ''}" novalidate>
       ${signup ? `
       <div class="grid2">
-        <div class="field"><label>딜러사명<em>*</em></label>${pickField('company', DEALER_COS, '딜러사를 선택해 주세요', '딜러사명 직접 입력')}</div>
-        <div class="field"><label>지점(전시장)<em>*</em></label>${pickField('branch', BRANCHES, '지점을 선택해 주세요', '지점명 직접 입력')}</div>
+        <div class="field br-field"><label>취급 브랜드<em>*</em> <span class="mut" style="font-weight:400">여러 개 고를 수 있어요</span></label>
+          <div class="brpick">${JOIN_BRANDS.map(b => `<label><input type="checkbox" name="brands" value="${esc(b)}" ${b === S.brand ? 'checked' : ''}><span>${esc(b)}</span></label>`).join('')}</div>
+          <input name="brand_etc" placeholder="브랜드를 적어 주세요" hidden style="margin-top:8px"></div>
+        <div class="field"><label>딜러사명<em>*</em></label><input name="company" placeholder="예) ○○모터스"></div>
+        <div class="field"><label>지점(전시장)<em>*</em></label><input name="branch" placeholder="예) 강남점"></div>
         <div class="field"><label>담당자 성함<em>*</em></label><input name="manager_name" required></div>
         <div class="field"><label>직급/직책</label><input name="position" placeholder="예) 매니저, 대리, 지점장"></div>
         <div class="field"><label>휴대폰<em>*</em></label><input name="phone" required inputmode="tel" placeholder="010-0000-0000"></div>
@@ -459,12 +463,10 @@ function viewAuth(tab = 'login') {
   $('#forgot') && ($('#forgot').onclick = e => { e.preventDefault(); viewForgot(); });
   const f = $('#authf');
   if (signup) {
-    // 선택값을 실제 입력칸에 반영, '기타'면 직접 입력칸 열기
-    $$('[data-pick]', f).forEach(sel => sel.onchange = () => {
-      const inp = f[sel.dataset.pick], etc = sel.value === '기타';
-      inp.hidden = !etc;
-      inp.value = etc ? '' : sel.value;
-      if (etc) inp.focus();
+    // '기타'를 고르면 브랜드 직접 입력칸 열기
+    $$('[name=brands]', f).forEach(c => c.onchange = () => {
+      const etc = $$('[name=brands]', f).some(x => x.value === '기타' && x.checked);
+      f.brand_etc.hidden = !etc; if (!etc) f.brand_etc.value = ''; else if (c.value === '기타') f.brand_etc.focus();
     });
     f.phone.oninput = () => f.phone.value = fmtPhone(f.phone.value);
     f.biz_no.oninput = () => f.biz_no.value = fmtBiz(f.biz_no.value);
@@ -476,14 +478,16 @@ function viewAuth(tab = 'login') {
     err.textContent = '';
     const v = k => (f[k]?.value || '').trim();
     $$('.bad', f).forEach(x => x.classList.remove('bad'));
+    const brandsOf = () => $$('[name=brands]:checked', f).map(x => x.value === '기타' ? v('brand_etc') : x.value).filter(Boolean);
     const fail = (k, msg) => {
-      const el = f[k]; err.textContent = msg;
+      const el = k === 'brands' ? $('[name=brands]', f) : f[k]; err.textContent = msg;
       if (el) { (el.closest('.field') || el.closest('label') || el).classList.add('bad'); el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
       return false;
     };
     const checks = signup ? [
-      [f.company.hidden ? 'company_sel' : 'company', !v('company'), f.company.hidden ? '딜러사를 선택해 주세요.' : '딜러사명을 입력해 주세요.'],
-      [f.branch.hidden ? 'branch_sel' : 'branch', !v('branch'), f.branch.hidden ? '지점을 선택해 주세요.' : '지점명을 입력해 주세요.'],
+      ['brands', !brandsOf().length, '취급 브랜드를 골라 주세요.'],
+      ['company', !v('company'), '딜러사명을 입력해 주세요.'],
+      ['branch', !v('branch'), '지점명을 입력해 주세요.'],
       ['manager_name', !v('manager_name'), '담당자 성함을 입력해 주세요.'],
       ['phone', v('phone').replace(/\D/g, '').length < 9, '휴대폰 번호를 정확히 입력해 주세요.'],
       ['email', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')), '이메일을 정확히 입력해 주세요.'],
@@ -498,7 +502,7 @@ function viewAuth(tab = 'login') {
     btn.disabled = true;
     try {
       if (signup) {
-        const meta = { company: v('company'), branch: v('branch') || null, manager_name: v('manager_name'), position: v('position') || null, phone: v('phone'), biz_no: v('biz_no') || null, address: addrValue(f) || null };
+        const meta = { brands: brandsOf(), company: v('company'), branch: v('branch') || null, manager_name: v('manager_name'), position: v('position') || null, phone: v('phone'), biz_no: v('biz_no') || null, address: addrValue(f) || null };
         const r = await api.signUp(v('email'), v('password'), meta);
         // 이미 가입된 이메일이면 Supabase가 성공처럼 응답하지만 메일은 보내지 않음 (identities 가 비어 있음)
         if (r.user && Array.isArray(r.user.identities) && r.user.identities.length === 0) {
@@ -519,7 +523,7 @@ function viewAuth(tab = 'login') {
 
 // 로그인 화면의 비회원 둘러보기 카드에 상품 사진 4장
 async function fillGuestThumbs() {
-  if (!S.pub.length) S.pub = await api.publicProducts().catch(() => []);
+  if (!S.pub.length) S.pub = (await api.publicProducts().catch(() => [])).filter(inBrand);
   const g = $('#gcthumbs');
   if (g) g.innerHTML = S.pub.filter(p => p.image).slice(0, 4).map(p => `<img src="${thumb(p.image)}" alt="" loading="lazy">`).join('');
 }
@@ -706,7 +710,7 @@ function productCard(p) {
 }
 
 function viewShop() {
-  const sellable = S.products.filter(p => S.variants.some(v => v.product_id === p.id));
+  const sellable = S.products.filter(p => inBrand(p) && S.variants.some(v => v.product_id === p.id));
   const SPECIAL = { NEW: ['NEW 신상품', p => p.is_new], BEST: ['BEST 베스트', p => p.is_best] };
   const match = (p, c) => c === '전체' || (SPECIAL[c] ? SPECIAL[c][1](p) : p.category === c);
   const count = c => sellable.filter(p => match(p, c)).length;
@@ -751,13 +755,15 @@ function viewShop() {
 // ---------------------------------------------------------------- 홈
 // 홈: 네이버 스토어처럼 — 카테고리 줄 · 꽉 찬 배너 · 인기 아이템 · 색상별로 풀어 보여 주는 전체상품
 const CAT_GROUPS = [
-  ['출고 필수템', ['디스플레이']],
+  ['디스플레이', ['디스플레이']],
+  ['수납·콘솔', ['센터 콘솔', '뒷좌석']],
+  ['시트', ['시트']],
+  ['외장·도어', ['외장', '도어']],
   ['키 케이스', ['스마트키']],
-  ['수납·정리', ['센터 콘솔', '뒷좌석']],
-  ['편의·보호', ['도어', '시트']],
+  ['기타', []],
 ];
-const groupOf = p => (CAT_GROUPS.find(([, cs]) => cs.includes(p.category)) || CAT_GROUPS[3])[0];
-// 인기 아이템 기본 순서 (네이버 스토어 '지커 7X 인기 아이템'과 같게): [상품번호, 대표 색]
+const groupOf = p => (CAT_GROUPS.find(([, cs]) => cs.includes(p.category)) || CAT_GROUPS[CAT_GROUPS.length - 1])[0];
+// 인기 아이템 기본 순서 (없는 상품은 관리자 순서대로): [상품번호, 대표 색]
 const POP_ORDER = [[1, 'HD 클리어'], [13, '실버'], [10, '화이트'], [5, '화이트'], [8, '퍼플'], [11, '오렌지'], [7, '패드 조합형'], [3, '투명 + 실버 키링'], [2, '블랙'], [12, '블랙']];
 const SORTS = [['rec', '추천순'], ['low', '낮은 가격순'], ['high', '높은 가격순'], ['new', '최신 등록순']];
 
@@ -792,13 +798,13 @@ function variantCard(v) {
 }
 
 function viewHome() {
-  const sellable = S.products.filter(p => S.variants.some(v => v.product_id === p.id));
+  const sellable = S.products.filter(p => inBrand(p) && S.variants.some(v => v.product_id === p.id));
   sellable.forEach(p => p.variants_n = S.variants.filter(v => v.product_id === p.id).length);
   const groups = CAT_GROUPS.filter(([g]) => sellable.some(p => groupOf(p) === g)).map(([g]) => g);
   const hc = groups.includes(S.homeCat) ? S.homeCat : '전체';
   const st = S.settings, tiers = tierText(st), cut = cutoffText(st.same_day_cutoff);
   const info = [st.free_shipping_over ? `<b>${won(st.free_shipping_over)}원 이상</b> 무료배송` : '', tiers ? `수량 할인 <b>${tiers}</b>` : '', cut ? `<b>${cut}</b> 입금 확인분 당일 출고` : ''].filter(Boolean);
-  const bs = S.banners || [];
+  const bs = (S.banners || []).filter(inBrand);
   // 전체상품: 색상별 카드
   const vlist = S.variants.filter(v => { const p = product(v.product_id); return p && sellable.includes(p) && (hc === '전체' || groupOf(p) === hc); });
   ONE_CARD.forEach(id => { const mine = vlist.filter(v => v.product_id === id); if (mine.length > 1) { const keep = oneCardPick(mine); for (let i = vlist.length - 1; i >= 0; i--) if (vlist[i].product_id === id && vlist[i] !== keep) vlist.splice(i, 1); } });
@@ -810,7 +816,7 @@ function viewHome() {
     : so === 'new' ? (a, b) => (!a.stock - !b.stock) || String(product(b.product_id).created_at || '').localeCompare(String(product(a.product_id).created_at || '')) || cmp(a, b)
     : cmp);
   // 인기 아이템: 상품마다 대표 색 하나 · BEST 표시한 상품 먼저, 그다음 네이버 스토어 인기 순서 · 최대 10개 (패키지 카드 포함)
-  const popKits = S.guest ? [] : (S.kits || []).filter(k => k.pop_before && kitInfo(k).ok);
+  const popKits = S.guest ? [] : (S.kits || []).filter(k => k.pop_before && kitInfo(k).ok && kitInBrand(k));
   const pr = p => { const i = POP_ORDER.findIndex(([id]) => id === p.id); return i < 0 ? 99 : i; };
   const pop = [...sellable].sort((a, b) => (b.is_best ? 1 : 0) - (a.is_best ? 1 : 0) || STATUS_ORDER[statusOf(a)] - STATUS_ORDER[statusOf(b)] || pr(a) - pr(b) || (a.sort ?? 0) - (b.sort ?? 0))
     .map(p => { const vs = S.variants.filter(v => v.product_id === p.id).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)); const want = (POP_ORDER.find(([id]) => id === p.id) || [])[1];
@@ -819,7 +825,7 @@ function viewHome() {
   // 패키지는 지정한 상품(pop_before) 카드 바로 앞에
   const popHtml = pop.map(v => popKits.filter(k => k.pop_before === v.product_id).map(kitCard).join('') + variantCard(v)).join('');
   app().innerHTML = `
-  <div class="catbar"><div class="catbar-in">${['전체', ...groups].map(g => `<button type="button" class="${g === hc ? 'on' : ''}" data-hcat="${esc(g)}">${g === '전체' ? 'ZEEKR 7X 전체' : esc(g)}</button>`).join('')}</div></div>
+  <div class="catbar"><div class="catbar-in">${['전체', ...groups].map(g => `<button type="button" class="${g === hc ? 'on' : ''}" data-hcat="${esc(g)}">${esc(g)}</button>`).join('')}${S.brands.length > 1 ? `<button type="button" class="swb" data-swb>${esc(brandLabel())} · 바꾸기</button>` : ''}</div></div>
   ${bs.length ? `<div class="hero wide">
     <div class="hero-track" id="hero">${bs.map(b => `<a class="hero-slide" ${b.link === '#/products' ? 'href="#/" data-toall' : b.link ? `href="${esc(b.link)}"` : ''}><picture>${b.image_mobile_url ? `<source media="(max-width:860px)" srcset="${esc(b.image_mobile_url)}">` : ''}<img src="${esc(b.image_url)}" alt="${esc(b.title || '')}"></picture></a>`).join('')}</div>
     ${bs.length > 1 ? `<button class="hero-nav prev" data-hn="-1" aria-label="이전 배너">‹</button><button class="hero-nav next" data-hn="1" aria-label="다음 배너">›</button>
@@ -828,7 +834,7 @@ function viewHome() {
   ${info.length ? `<div class="home-strip">${info.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
   ${S.guest ? `<div style="margin-top:22px">${GUEST_BAR}</div>` : ''}
   ${kitsSection()}
-  ${hc === '전체' && pop.length ? `<section class="hsec"><h2 class="hs-t">지커 7X 인기 아이템</h2><div class="vgrid">${popHtml}</div></section>` : ''}
+  ${hc === '전체' && pop.length ? `<section class="hsec"><h2 class="hs-t">${esc(brandLabel())} 인기 아이템</h2><div class="vgrid">${popHtml}</div></section>` : ''}
   <section class="hsec all-h"><h2 class="hs-t">${hc === '전체' ? '전체상품' : esc(hc)} <em>${vlist.length}</em></h2>
     <div class="hs-sort">${SORTS.filter(([k]) => !S.guest || k === 'rec' || k === 'new').map(([k, l]) => `<button type="button" class="${k === so ? 'on' : ''}" data-hsort="${k}">${k === so ? '✓ ' : ''}${l}</button>`).join('')}</div>
     <div class="vgrid">${vlist.map(variantCard).join('') || '<div class="empty">상품이 없습니다.</div>'}</div>
@@ -960,7 +966,7 @@ function viewProduct(id, preV) {
           ${v.image ? `<img src="${thumb(v.image)}" alt="">` : ''}
           <span>${v.image ? esc(v.option_name) : optText(v.option_name)}${v.stock || !canBuy ? '' : `<span class="so">${p.arrival ? '입고 예정' : '품절'}</span>`}${!S.guest && v.price !== min ? `<span class="op">${won(v.price)}원</span>` : ''}</span>
         </button>`).join('')}</div>
-      ${S.guest ? `<div class="guest-cta"><b>공급가 확인과 주문은 딜러 회원 전용이에요</b><p>지커 딜러·장기렌트 파트너라면 가입 신청해 주세요. 승인되면 바로 공급가를 보고 주문할 수 있어요.</p><div class="gc-btns"><a class="btn pri" href="#/signup">가입 신청</a><a class="btn" href="#/login">로그인</a></div></div>`
+      ${S.guest ? `<div class="guest-cta"><b>공급가 확인과 주문은 딜러 회원 전용이에요</b><p>자동차 딜러·장기렌트 파트너라면 가입 신청해 주세요. 승인되면 바로 공급가를 보고 주문할 수 있어요.</p><div class="gc-btns"><a class="btn pri" href="#/signup">가입 신청</a><a class="btn" href="#/login">로그인</a></div></div>`
       : !canBuy ? `<div class="restock-box"><b>${status === 'soon' ? esc(arrivalLabel(p)) + ' 상품이에요' : '지금은 품절이에요'}</b><p>입고 알림을 신청해 두시면 들어오는 대로 메일로 알려 드릴게요. 예약 주문·선입금은 받지 않아요.</p>${restockBtn('pri block')}</div>` : `
       <div class="picks" id="picks"></div>
       <div class="pick-total" id="ptotal"></div>
@@ -1096,7 +1102,7 @@ function kitCard(k) {
 
 function kitsSection() {
   if (S.guest || !(S.kits || []).length) return '';
-  const cards = S.kits.filter(k => !k.pop_before).map(k => {
+  const cards = S.kits.filter(k => !k.pop_before && kitInBrand(k)).map(k => {
     const I = kitInfo(k);
     if (!I.ok) return '';
     return `
@@ -1539,6 +1545,7 @@ function viewMe() {
       <div class="locked-box">
         <div class="lk-h">승인된 사업자 정보 <span>변경이 필요하면 <a href="#/inquiries/new">1:1 문의</a>로 요청해 주세요</span></div>
         <dl>
+          ${d.brands?.length ? `<dt>취급 브랜드</dt><dd>${esc(d.brands.join(', '))}</dd>` : ''}
           <dt>딜러사명</dt><dd>${esc(d.company)}</dd>
           <dt>지점명</dt><dd>${esc(d.branch || '-')}</dd>
           ${d.biz_no ? `<dt>사업자등록번호</dt><dd>${esc(d.biz_no)}</dd>` : ''}
@@ -1889,8 +1896,10 @@ async function route() {
   window.scrollTo(0, 0);
   const full = location.hash.replace(/^#/, '') || '/';
   const [h, qs] = full.split('?');
+  if (!GATE_SKIP(h) && needBrand()) return viewGate();
   try {
-    if (h.startsWith('/p/')) viewProduct(h.slice(3), new URLSearchParams(qs || '').get('v'));
+    if (h === '/brand') viewGate();
+    else if (h.startsWith('/p/')) viewProduct(h.slice(3), new URLSearchParams(qs || '').get('v'));
     else if (h.startsWith('/kit/')) viewKit(h.slice(5));
     else if (h === '/products') viewHome();
     else if (h === '/cart') viewCart();
@@ -1906,10 +1915,58 @@ async function route() {
   }
 }
 
+// ---------------------------------------------------------------- 브랜드
+// 켜진 브랜드가 2개 이상이면 처음 한 번 고르고, 그 브랜드 상품·배너만 보여 줌 (하나뿐이면 선택 화면 없음)
+const DEF_BRAND = '지커';
+const brandKey = () => 'zk_brand_' + (S.user?.id || 'guest');
+const brandOf = x => x.brand || DEF_BRAND;
+const inBrand = x => S.brands.length < 2 && !S.brand ? true : brandOf(x) === S.brand;
+const kitInBrand = k => (k.slots || []).map(s => product((s.product_ids || [s.product_id])[0])).filter(Boolean).every(inBrand);
+function brandLabel() {
+  const b = S.brands.find(x => x.name === S.brand);
+  return b ? [b.name, b.car].filter(Boolean).join(' ') : '지커 7X';
+}
+// 회원: 전에 고른 것 → 취급 브랜드가 하나면 그것 / 비회원: 전에 고른 것
+function pickBrand() {
+  const on = S.brands.map(b => b.name), ok = b => on.includes(b) ? b : null;
+  const mine = (S.dealer?.brands || []).filter(b => on.includes(b));
+  S.brand = on.length < 2 ? on[0] || null
+    : ok(store(brandKey())) || (mine.length === 1 ? mine[0] : null) || (S.dealer && !mine.length ? ok(store('zk_brand_guest')) : null);
+  renderSwitch();
+}
+const needBrand = () => S.brands.length > 1 && !S.brand;
+const GATE_SKIP = h => /^\/(brand|p\/|kit\/|cart|orders|notices|me|inquiries|done\/)/.test(h);
+function renderSwitch() {
+  const b = $('#swb'); if (!b) return;
+  b.hidden = S.brands.length < 2 || !S.brand;
+  b.textContent = b.hidden ? '' : brandLabel() + ' · 바꾸기';
+}
+function viewGate() {
+  const mine = (S.dealer?.brands || []).filter(b => S.brands.some(x => x.name === b));
+  const list = mine.length > 1 ? S.brands.filter(b => mine.includes(b.name)) : S.brands;
+  app().innerHTML = `
+  <div class="gate">
+    <h1>어떤 브랜드를 취급하세요?</h1>
+    <p>고른 브랜드 상품만 모아서 보여 드려요.</p>
+    <div class="gate-list">${list.map(b => `
+      <button type="button" data-brand="${esc(b.name)}" class="${b.name === S.brand ? 'on' : ''}"><span class="gph">${b.image ? `<img src="${img(b.image)}" alt="">` : ''}</span><b>${esc(b.name)}</b><span class="gcar">${esc(b.car || '')}</span></button>`).join('')}</div>
+    ${S.user ? '' : '<a class="btn ghost gate-login" href="#/login">이미 회원이에요 · 로그인</a>'}
+  </div>`;
+  $$('[data-brand]').forEach(b => b.onclick = () => {
+    S.brand = b.dataset.brand; store(brandKey(), S.brand);
+    S.homeCat = null; S.filter = '전체'; S.pub = []; renderSwitch();
+    const to = S.user ? '#/' : '#/products';
+    if (location.hash === to) route(); else location.hash = to;
+  });
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-swb]')) location.hash = '#/brand'; });
+
 // 로그인 전: 상품 목록·상세만 비회원으로 열람, 나머지는 로그인/가입 화면
 const GUEST_OK = h => h === '/products' || h.startsWith('/p/');
 async function guestRoute() {
-  const h = (location.hash.replace(/^#/, '') || '/').split('?')[0];
+  let h = (location.hash.replace(/^#/, '') || '/').split('?')[0];
+  if (S.brands.length > 1 && (h === '/brand' || ((h === '/' || h === '/products') && needBrand()))) { S.guest = false; renderNav(); window.scrollTo(0, 0); return viewGate(); }
+  if (S.brands.length > 1 && h === '/') h = '/products';     // 브랜드를 고른 적이 있으면 바로 그 브랜드 홈
   if (!GUEST_OK(h)) { S.guest = false; renderNav(); return viewAuth(h === '/signup' ? 'signup' : 'login'); }
   if (!S.guest) {
     app().innerHTML = `<div class="loading">불러오는 중…</div>`;
@@ -1930,7 +1987,8 @@ async function boot() {
   app().innerHTML = `<div class="loading">불러오는 중…</div>`;
   api.publicInfo().then(i => { S.info = { ...S.info, ...i }; renderFooter(); }).catch(() => renderFooter());
   try {
-    S.user = await api.user();
+    [S.user, S.brands] = await Promise.all([api.user(), api.brands()]);
+    pickBrand();
     if (RECOVERY && S.user) return viewNewPassword();
     if (isPolicy()) { renderNav(); route(); if (!S.user) return; }
     if (!S.user) return guestRoute();
@@ -1941,6 +1999,7 @@ async function boot() {
     if (!S.dealer) return viewNotice('계정 정보를 찾을 수 없습니다', '관리자에게 문의해 주세요.');
     if (S.dealer.status === 'pending') return viewNotice('가입 신청이 완료되었습니다', `<b>${esc(S.dealer.company)}${S.dealer.branch ? ' ' + esc(S.dealer.branch) : ''}</b> 가입 승인 대기 중입니다.<br>승인이 완료되면 <b>${esc(S.dealer.email)}</b>로 안내 메일을 보내드리며,<br>이후 공급가 확인과 주문이 가능합니다.<span class="mail-tip"><b>메일이 안 보이면 스팸함을 확인해 주세요.</b><br><b>${esc(S.info.biz_email || 'bringgoglobal@gmail.com')}</b>을 주소록(수신 허용)에 추가해 두시면 승인·주문·배송·입고 안내를 놓치지 않아요.</span>`);
     if (S.dealer.status === 'rejected') return viewNotice('가입이 승인되지 않았습니다', '자세한 내용은 관리자에게 문의해 주세요.');
+    pickBrand();
     Object.assign(S, await api.catalog());
     await syncCart();
     await handlePayReturn();
