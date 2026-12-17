@@ -184,6 +184,9 @@ table.spec th{width:92px;color:var(--mut);font-weight:500}
 @media (max-width:1100px){.stage{grid-template-columns:1fr}.legend{position:static}.grid,.pk{grid-template-columns:repeat(2,1fr)}.pkg:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--hair2);grid-column:1/-1}.more{grid-template-columns:repeat(2,1fr)}.dlg{grid-template-columns:1fr;overflow-y:auto}.gal{border-right:0;border-bottom:1px solid var(--hair2)}.gal .main{aspect-ratio:1}.pn{display:none}}
 @media (max-width:700px){.wrap{padding:0 16px}nav{display:none}h1{font-size:30px}.grid,.pk,.more{grid-template-columns:1fr}.pkg{border-left:0;padding-left:0;border-top:1px solid var(--hair2)}.pkg:first-child{border-top:0}.hint{display:none}.spot{width:26px;height:26px;font-size:12px}.spot.sub{width:20px;height:20px}.hcard{display:none}}
 
+header .btn.shoplink{background:var(--ink);color:#fff;margin-right:8px;text-decoration:none}
+header .btn.shoplink:hover{opacity:.85}
+@media (max-width:700px){header .btn.shoplink{display:inline-flex!important;margin:0 0 0 auto;padding:7px 12px;font-size:12.5px}}
 
 #price{border-top:1px solid var(--ink)}
 table.ptab{width:100%;border-collapse:collapse;font-size:14px}
@@ -326,6 +329,7 @@ body.locked #gate{display:flex}
     <nav>
       <a href="#map">실내 맵</a><a href="#list">전체 상품</a><a href="#price">가격표</a>
     </nav>
+    <a class="btn shoplink" href="https://bringgo.pages.dev/shop/" target="_blank" rel="noopener">브링고 딜러몰 ↗</a>
     <button class="btn" onclick="window.print()">PDF로 저장</button>
   </div>
 </header>
