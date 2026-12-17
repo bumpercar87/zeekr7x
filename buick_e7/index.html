@@ -209,6 +209,7 @@ s.rt{text-decoration:none}
 .keybox img{width:100%;height:auto}
 .keybox span{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--ink);padding:2px 8px;border-radius:var(--r);margin-top:4px;white-space:nowrap}
 .p-imgs img{object-fit:contain!important;background:#f4f2ee}
+.pnote{display:block;background:#fdeeec;border-left:3px solid #d1342b;padding:10px 14px;border-radius:4px;color:#333}
 .p-keybox{position:absolute;right:2%;top:3%;width:7%;text-align:center;font-size:6.5pt;font-weight:700;color:#fff}
 .p-keybox b{display:inline-block;background:#141414;padding:0 4px;border-radius:2px}
 .p-keybox img{width:100%}
@@ -351,7 +352,7 @@ body.locked #gate{display:flex}
   <div class="wrap">
     <div class="sec-head">
       <div><div class="eyebrow">Price List</div><h2>딜러 공급가</h2></div>
-      <p>1개(세트) 기준입니다. ‘주문 수입’ 품목 가격은 발주 수량에 따라 실제 주문 시 소폭 달라질 수 있으며, 표기 가격에서 크게 벗어나지 않는 범위 안에서 안내드립니다. 초도 발주부터 인도까지 약 2주가 소요됩니다.</p>
+      <p><span class="pnote">1개(세트) 기준입니다. <b style="color:#d1342b;font-weight:700">‘주문 수입’ 품목 가격은 발주 수량에 따라 실제 주문 시 소폭 달라질 수 있으며, 표기 가격에서 크게 벗어나지 않는 범위 안에서 안내드립니다.</b> <b style="color:#d1342b;font-weight:700">초도 발주부터 인도까지 약 2주가 소요됩니다.</b></span></p>
     </div>
     <table class="ptab" id="ptab"></table>
   </div>
@@ -409,7 +410,7 @@ const PRODUCTS = [
   tags:['천연 소가죽','4색','키링 포함'],
   feats:['부드러운 천연 소가죽(탑그레인)으로 키 앞뒤를 감싸는 풀커버','4버튼 키 모양 그대로 성형, 버튼 위치에 맞춘 각인','스티치 마감, 오래 쓸수록 자연스러운 가죽 질감','메탈 링 키링(버클형) 포함, 박스 포장','4색: 문 그레이 · 클래식 블랙 · 트러플 브라운 · 체스트넛'],
   specs:[['호환','뷰익 일렉트라 E7 4버튼 스마트키'],['소재','천연 소가죽'],['색상','문 그레이 · 클래식 블랙 · 트러플 브라운 · 체스트넛'],['구성','키케이스 1개 + 메탈 키링 · 박스 포장']],
-  note:'12월 샘플 물량(4색 각 2개)이 들어오는 중입니다. 도착하면 국내형 실제 키에 맞는지 확인한 뒤 안내드릴게요. 초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.'},
+  note:'12월 샘플 물량(4색 각 2개)이 들어오는 중입니다. 도착하면 국내형 실제 키에 맞는지 확인한 뒤 안내드릴게요. <b style="color:#d1342b;font-weight:700">초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.</b>'},
  {id:5,name:'헤드레스트 쿠션 · 허리 쿠션',sub:'메모리폼 · 헤드레스트 쿠션 단품 또는 허리 쿠션 세트',zone:'시트',status:'order',
   supply:15000, retail:null,
   prices:[{n:'헤드레스트 쿠션 단품',supply:15000},{n:'헤드레스트 + 허리 쿠션 세트',supply:30000}],
@@ -419,7 +420,7 @@ const PRODUCTS = [
   tags:['메모리폼','나파 질감 커버','실내색 매칭'],
   feats:['E7 시트 라인에 맞춘 형태, 시트 색과 비슷한 톤으로 선택','고밀도 메모리폼이 천천히 복원돼 꺼지지 않고 목·허리를 받쳐 줌','통기성 나파 질감 커버, 부드러운 촉감','헤드레스트 쿠션 단품 / 헤드레스트 + 허리 쿠션 세트 중 선택','스트랩으로 시트에 고정, 공구 없이 장착'],
   specs:[['호환','뷰익 일렉트라 E7 (1열 시트)'],['소재','메모리폼 + 나파 질감 커버'],['색상','11색 중 선택 (실내색에 맞춘 6색 추천)'],['구성','헤드레스트 쿠션 단품 / 헤드레스트 + 허리 쿠션 세트']],
-  note:'딜러 주문을 받아 들여오는 품목입니다. 원하시는 색상과 구성(단품/세트)을 알려주세요. 초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.'},
+  note:'딜러 주문을 받아 들여오는 품목입니다. 원하시는 색상과 구성(단품/세트)을 알려주세요. <b style="color:#d1342b;font-weight:700">초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.</b>'},
  {id:6,name:'센터콘솔 내부 수납함',sub:'팔걸이 콘솔 박스 안쪽 2단 칸막이 트레이',zone:'센터콘솔 내부',status:'order',
   supply:13000, retail:null,
   short:'센터콘솔 내부 수납함',spots:[{x:46,y:64,d:'b'}],
@@ -428,7 +429,7 @@ const PRODUCTS = [
   tags:['ABS','고무 매트','2026 E7 전용'],
   feats:['깊은 팔걸이 박스 위쪽에 걸쳐 2단으로 나눠 쓰는 수납 트레이','칸막이로 나뉘어 키·카드·립밤 같은 작은 물건을 바로 꺼내 쓰기 좋음','바닥 고무 매트로 소음·미끄럼 방지','아래 공간은 그대로 큰 물건 수납','26년형 E7 팔걸이 박스 모양에 맞춘 전용 형상, 올려놓기만 하면 장착'],
   specs:[['호환','뷰익 일렉트라 E7 (26년형)'],['소재','ABS + 고무 매트'],['색상','블랙'],['구성','수납함 1개 + 매트']],
-  note:'딜러 주문을 받아 들여오는 품목입니다. 초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.'},
+  note:'딜러 주문을 받아 들여오는 품목입니다. <b style="color:#d1342b;font-weight:700">초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.</b>'},
  {id:7,name:'TPU 키케이스+키링 (투명, 블랙)',sub:'초슬림 풀커버 · 키링 포함 구성',zone:'스마트키',status:'order',
   supply:7000, retail:null,
   short:'TPU 키케이스+키링',spots:[{x:90.6,y:20,d:'l',key:1}],
@@ -437,7 +438,7 @@ const PRODUCTS = [
   tags:['소프트 TPU','초슬림','키링 포함'],
   feats:['얇고 가벼운 소프트 TPU로 키 전체를 감싸는 풀커버','투명 · 블랙 2색, 투명은 순정 키 디자인이 그대로 비침','씌운 채로 버튼 조작','키링이 함께 들어 있는 구성으로만 공급','가죽 케이스보다 부담 없는 가격, 출고 사은품용으로 적합'],
   specs:[['호환','뷰익 일렉트라 E7 스마트키'],['소재','소프트 TPU'],['색상','투명 · 블랙'],['구성','키케이스 1개 + 키링']],
-  note:'딜러 주문을 받아 들여오는 품목입니다. 초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.'},
+  note:'딜러 주문을 받아 들여오는 품목입니다. <b style="color:#d1342b;font-weight:700">초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.</b>'},
 ];
 const stLabel=s=>s==='sale'?'판매 중':'주문 수입';
 const won=n=>n.toLocaleString('ko-KR')+'원';
@@ -552,7 +553,7 @@ document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))ret
      </div></div>${foot}</div>`;
   });
   h+=`<div class="sheet">${head('딜러 공급가','PRICE LIST · 1개(세트) 기준')}<table class="p-spec" style="font-size:10pt"><tr><th style="width:10mm">NO</th><th style="width:70mm">상품</th><th style="width:20mm">구분</th><th style="width:auto">옵션</th><th style="width:26mm">딜러 공급가</th><th style="width:26mm">권장 소비자가</th></tr>${PRODUCTS.map(p=>rows(p).map(x=>'<tr><td>'+String(p.id).padStart(2,'0')+'</td><td>'+x.n+'</td><td>'+stLabel(p.status)+'</td><td>'+p.opts.map(o=>o.n+(o.hold?' (보류)':'')).join(', ')+'</td><td>'+(x.supply?won(x.supply):'추후 안내')+'</td><td>'+(x.retail?won(x.retail):'—')+'</td></tr>').join('')).join('')}</table>
-   <p style="margin-top:6mm;font-size:9.5pt;color:#555">1개(세트) 기준입니다. ‘주문 수입’ 품목 가격은 발주 수량에 따라 실제 주문 시 소폭 달라질 수 있으며, 표기 가격에서 크게 벗어나지 않는 범위 안에서 안내드립니다. 초도 발주부터 인도까지 약 2주가 소요됩니다.</p>${foot}</div>`;
+   <p style="margin-top:6mm;font-size:9.5pt;color:#555"><span class="pnote">1개(세트) 기준입니다. <b style="color:#d1342b;font-weight:700">‘주문 수입’ 품목 가격은 발주 수량에 따라 실제 주문 시 소폭 달라질 수 있으며, 표기 가격에서 크게 벗어나지 않는 범위 안에서 안내드립니다.</b> <b style="color:#d1342b;font-weight:700">초도 발주부터 인도까지 약 2주가 소요됩니다.</b></span></p>${foot}</div>`;
   document.getElementById('print').innerHTML=h;
 })();
 </script>
