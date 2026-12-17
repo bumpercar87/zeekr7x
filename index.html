@@ -184,6 +184,55 @@ table.spec th{width:92px;color:var(--mut);font-weight:500}
 @media (max-width:1100px){.stage{grid-template-columns:1fr}.legend{position:static}.grid,.pk{grid-template-columns:repeat(2,1fr)}.pkg:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--hair2);grid-column:1/-1}.more{grid-template-columns:repeat(2,1fr)}.dlg{grid-template-columns:1fr;overflow-y:auto}.gal{border-right:0;border-bottom:1px solid var(--hair2)}.gal .main{aspect-ratio:1}.pn{display:none}}
 @media (max-width:700px){.wrap{padding:0 16px}nav{display:none}h1{font-size:30px}.grid,.pk,.more{grid-template-columns:1fr}.pkg{border-left:0;padding-left:0;border-top:1px solid var(--hair2)}.pkg:first-child{border-top:0}.hint{display:none}.spot{width:26px;height:26px;font-size:12px}.spot.sub{width:20px;height:20px}.hcard{display:none}}
 
+
+#price{border-top:1px solid var(--ink)}
+table.ptab{width:100%;border-collapse:collapse;font-size:14px}
+table.ptab th,table.ptab td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--hair)}
+table.ptab thead th{font-family:var(--disp);font-size:12px;letter-spacing:.14em;font-weight:600;border-bottom:1px solid var(--ink);color:var(--ink)}
+table.ptab td.num,table.ptab th.num{text-align:right;white-space:nowrap}
+table.ptab td.n{font-family:var(--disp);font-weight:600;width:44px}
+table.ptab tr{cursor:pointer}
+table.ptab tbody tr:hover{background:var(--wash)}
+table.ptab .pname{display:flex;align-items:center;gap:12px}
+table.ptab .pname img{width:44px;height:44px;object-fit:cover;border:1px solid var(--hair);border-radius:var(--r)}
+table.ptab .muted{color:var(--dim)}
+.card .ph .st.sale,.info .num .st.sale{color:var(--acc)}
+.info .num .st.sale{border-color:var(--acc)}
+.card .ph .st.order{color:#1b5c99}
+.info .num .st.order{color:#1b5c99;border-color:#1b5c99}
+.card .price{display:flex;align-items:baseline;gap:10px;margin-top:4px}
+.card .price b{font-family:var(--disp);font-size:20px;font-weight:600;letter-spacing:.01em}
+.card .price s{font-size:12.5px;color:var(--dim)}
+.card .price .tbd{font-size:13px;color:var(--mut);font-weight:600}
+.pricebox{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--hair)}
+.pricebox b{font-family:var(--disp);font-size:30px;font-weight:600}
+.pricebox span{font-size:13px;color:var(--mut)}
+.pricebox s{font-size:13px;color:var(--dim)}
+s.rt{text-decoration:none}
+.opt{position:relative}
+.opt em{position:absolute;top:-6px;right:0;font-style:normal;font-size:10px;font-weight:700;background:var(--ink);color:#fff;padding:1px 5px;border-radius:var(--r)}
+.card .sw .hold{opacity:.45}
+@media (max-width:1100px){.dlg{grid-template-columns:minmax(0,1fr)}.info .feats li,.info h2{overflow-wrap:anywhere}}
+@media (max-width:700px){.brand span{display:none}header .btn{display:none}table.ptab th:nth-child(4),table.ptab td:nth-child(4),table.ptab th:nth-child(6),table.ptab td:nth-child(6),table.ptab th:nth-child(3),table.ptab td:nth-child(3){display:none}table.ptab .pname img{display:none}}
+.insets{position:absolute;right:2%;top:3%;width:7%;z-index:2}
+.ibox{position:relative;width:100%;aspect-ratio:1;margin-bottom:var(--igap);filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.insets{--igap:32%}
+.ibox img{width:100%;height:100%;object-fit:cover;display:block;border:2px solid #fff;border-radius:6px;outline:1px solid #141414}
+.ibox.key img{object-fit:contain;border:0;outline:0;border-radius:0}
+.ibox span{position:absolute;left:50%;bottom:-3px;transform:translate(-50%,50%);font-size:11px;font-weight:700;color:#fff;background:var(--ink);padding:1px 7px;border-radius:var(--r);white-space:nowrap}
+.p-ins{position:absolute;right:2%;top:3%;width:7%}
+.p-ins div{position:relative;width:100%;aspect-ratio:1;margin-bottom:32%}
+.p-ins img{width:100%;height:100%;object-fit:cover;border:1.5px solid #fff;border-radius:3px;outline:.5px solid #141414}
+.p-ins .key img{object-fit:contain;border:0;outline:0}
+.p-ins b{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);font-size:6pt;color:#fff;background:#141414;padding:0 4px;border-radius:2px;white-space:nowrap}
+.p-imgs img{object-fit:contain!important;background:#f4f2ee}
+.pnote{display:block;background:#fdeeec;border-left:3px solid #d1342b;padding:10px 14px;border-radius:4px;color:#333}
+.p-keybox{position:absolute;right:2%;top:3%;width:7%;text-align:center;font-size:6.5pt;font-weight:700;color:#fff}
+.p-keybox b{display:inline-block;background:#141414;padding:0 4px;border-radius:2px}
+.p-keybox img{width:100%}
+@media (max-width:700px){.ibox span{display:none}.sec-head{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:22px}.sec-head>div{width:100%}.sec-head h2{white-space:nowrap}}
+.note{font-size:12.5px;color:var(--mut);background:var(--wash);padding:10px 12px;border-left:2px solid var(--ink)}
+
 /* ===== print ===== */
 #print{display:none}
 @media print{
@@ -275,7 +324,7 @@ body.locked #gate{display:flex}
   <div class="wrap">
     <div class="brand"><b>ZEEKR 7X</b><span>2026 · 실내 액세서리 라인업</span></div>
     <nav>
-      <a href="#map">실내 맵</a><a href="#list">전체 상품</a><a href="#packages">패키지 제안</a><a href="#more">추가 라인업</a>
+      <a href="#map">실내 맵</a><a href="#list">전체 상품</a><a href="#price">가격표</a>
     </nav>
     <button class="btn" onclick="window.print()">PDF로 저장</button>
   </div>
@@ -286,13 +335,14 @@ body.locked #gate{display:flex}
     <div class="hero-head">
       <div>
         <div class="eyebrow">Interior Map · 2026 KR Spec</div>
-        <h1>지커 7X 2026년형 국내 버전 실내 악세사리<small>2026년형 국내 출시 사양 기준 · 실내 전용 애프터마켓 13종 · 부위별 번호를 누르면 상세 정보가 열립니다.</small></h1>
+        <h1>지커 7X 실내 액세서리<small>2026 국내형 기준 · 브링고 딜러몰 판매 중 13종 · 번호를 누르면 사진·옵션·가격이 열립니다.</small></h1>
       </div>
       <div class="hint"><span><i>1</i>마우스를 올리면 미리보기</span><span>클릭하면 상세 · 옵션 · 규격</span></div>
     </div>
     <div class="stage">
       <div class="canvas" id="canvas">
         <img class="bg" src="assets/interior_hero.jpg" alt="ZEEKR 7X interior">
+        <div class="insets"><div class="ibox key"><img src="assets/7x/key_stock.png" alt="스마트키"><span>스마트키</span></div><div class="ibox"><img src="assets/7x/inset_emblem.jpg" alt="외장"><span>외장</span></div><div class="ibox"><img src="assets/7x/inset_rear.jpg" alt="2열"><span>2열</span></div></div>
         <div class="hcard" id="hcard"></div>
       </div>
       <aside class="legend">
@@ -308,30 +358,20 @@ body.locked #gate{display:flex}
 <section id="list">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">All Products</div><h2>전체 상품 13종</h2></div>
-      <p>‘판매 준비 완료’는 국내용 상세페이지와 물량까지 준비된 품목, ‘소싱 가능’은 샘플·물량 확보가 바로 가능한 품목입니다. 원하시는 구성으로 묶어 공급해 드립니다.</p>
+      <div><div class="eyebrow">All Products</div><h2>전체 상품 <span id="cnt"></span>종</h2></div>
+      <p>브링고 딜러몰에서 지금 판매 중인 상품입니다. 재고는 국내 창고에 있어 주문 후 바로 출고됩니다.</p>
     </div>
     <div class="grid" id="cards"></div>
   </div>
 </section>
 
-<section id="packages">
+<section id="price">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Package Proposal</div><h2>딜러 패키지 제안</h2></div>
-      <p>출고 시 함께 장착해 드리기 좋은 조합입니다. 구성은 딜러 요청에 맞춰 자유롭게 조정할 수 있습니다.</p>
+      <div><div class="eyebrow">Price List</div><h2>딜러 공급가</h2></div>
+      <p><span class="pnote">1개(세트) 기준 딜러 공급가입니다. <b style="color:#d1342b;font-weight:700">색상·재고 확인과 주문은 브링고 딜러몰에서 하실 수 있습니다.</b></span></p>
     </div>
-    <div class="pk" id="pkgs"></div>
-  </div>
-</section>
-
-<section id="more">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Sourcing Available</div><h2>추가로 소싱 가능한 실내 라인업</h2></div>
-      <p>현재 13종 외에도 실내 부위별로 아래 품목을 바로 소싱할 수 있습니다. 필요한 품목을 말씀해 주시면 샘플과 견적을 함께 드립니다.</p>
-    </div>
-    <div class="more" id="moreGrid"></div>
+    <table class="ptab" id="ptab"></table>
   </div>
 </section>
 
@@ -350,7 +390,7 @@ body.locked #gate{display:flex}
 <footer>
   <div class="wrap">
     <div>ZEEKR 7X 2026 실내 액세서리 라인업 · 딜러 제안용 자료</div>
-    <div>사양·색상·구성은 소싱 시점에 따라 일부 변경될 수 있습니다. 가격은 별도 견적으로 안내드립니다.</div>
+    <div>사양·색상·구성은 소싱 시점에 따라 일부 변경될 수 있습니다.</div>
   </div>
 </footer>
 
@@ -363,125 +403,119 @@ body.locked #gate{display:flex}
 <div id="print"></div>
 
 <script>
+/* ===== 가격은 여기서 고치면 카드·상세·가격표·PDF에 모두 반영됩니다 (supply: 딜러 공급가, retail: 권장 소비자가, [최저,최고] = 색상별 가격 차이) ===== */
+const SHOP='https://bringgo.pages.dev/shop/#/p/';
 const PRODUCTS = [
- {id:1,name:'강화유리 보호필름 1+1 세트',sub:'16″ 메인 디스플레이 + 13.02″ 디지털 클러스터',zone:'디스플레이',status:'ready',
-  short:'강화유리 필름 1+1',spots:[{x:50,y:46.5,d:'t'},{x:29,y:39.5}],
-  imgs:['assets/01_screen/01.jpg','assets/01_screen/02.jpg','assets/01_screen/03.jpg','assets/01_screen/04.jpg','assets/01_screen/05.jpg'],
-  opts:[{n:'16″ + 13.02″ 세트',img:'assets/01_screen/02.jpg'}],
-  tags:['9H 강화유리','0.33mm','2026 전용'],
-  feats:['2026 국내형 실차를 3D 스캐닝해 재단, 프로·맥스·울트라 트림 동일 규격','9H 경도 강화유리 0.33mm, 터치 감도 저하 없음','저반사(AG) + 올레포빅 코팅으로 눈부심·지문 저감','5중 레이어(나노코팅/강화유리/비산방지/블루라이트 PET/실리콘 접착층)','먼지 제거 스티커·극세사 융·헤라 설치 키트 동봉'],
-  specs:[['대상','지커 7X 2026년형 (국내 사양)'],['규격','16″ 메인 디스플레이 + 13.02″ 디지털 클러스터'],['소재','강화유리 (경도 9H)'],['두께','0.33mm'],['코팅','저반사(AG) · 올레포빅'],['구성','필름 2장 + 설치 키트'],['공급가','별도 견적']],
-  detail:'detail/01_screen.html'},
- {id:2,name:'3D 가죽 스마트키 케이스',sub:'천연 스웨이드 양가죽 · 순정 키 전용 성형',zone:'스마트키',status:'ready',
-  short:'가죽 키케이스',spots:[{x:49.7,y:76,d:'r'}],
-  imgs:['assets/02_keycase_leather/01.jpg','assets/02_keycase_leather/02.jpg','assets/02_keycase_leather/03.jpg','assets/02_keycase_leather/04.jpg','assets/02_keycase_leather/05.jpg','assets/02_keycase_leather/06.jpg'],
-  opts:[{n:'그레이',img:'assets/02_keycase_leather/sku1.jpg'},{n:'브라운',img:'assets/02_keycase_leather/sku2.jpg'},{n:'올리브 그린',img:'assets/02_keycase_leather/sku3.jpg'}],
-  tags:['천연 스웨이드','3색','키링 포함'],
-  feats:['국내 지커 7X 스마트키(링 고리형, Type C) 형태 그대로 3D 성형','앞뒤 완전 보호, 낙하 충격 흡수','부드러운 스웨이드 양가죽 + 내부 기모, 오일 마감 엣지','씌운 채로 버튼 조작·스마트키 신호 그대로','키링 포함, 3색 (그레이 · 브라운 · 올리브 그린)'],
-  specs:[['호환','지커 7X 링 고리형(Type C) 스마트키'],['소재','천연 스웨이드 양가죽 + 내부 기모'],['색상','그레이 · 브라운 · 올리브 그린'],['구성','키케이스 1개 + 키링'],['공급가','별도 견적']],
-  detail:'detail/02_keycase.html'},
- {id:3,name:'오토도어 스위치 알칸타라 커버',sub:'이탈리아 스웨이드 · 4도어 세트 (8피스)',zone:'도어 스위치',status:'ready',
-  short:'도어 스위치 알칸타라',spots:[{x:8.2,y:74.7},{x:91.8,y:74.7}],
-  imgs:['assets/03_doorswitch/01.jpg','assets/03_doorswitch/02.jpg','assets/03_doorswitch/03.jpg','assets/03_doorswitch/04.jpg','assets/03_doorswitch/05.jpg','assets/03_doorswitch/06.jpg','assets/03_doorswitch/07.jpg'],
-  opts:[{n:'오렌지',img:'assets/03_doorswitch/04.jpg'},{n:'그레이',img:'assets/03_doorswitch/05.jpg'},{n:'퍼플',img:'assets/03_doorswitch/06.jpg'},{n:'진그레이',img:'assets/03_doorswitch/07.jpg'}],
-  tags:['스웨이드','4도어 8pcs','4색'],
-  feats:['하루 수십 번 누르는 오토도어 버튼의 마모·지문 방지','버튼 캡 + 베젤 2피스 정밀 재단, 아이콘 위치까지 타공','이탈리아 스웨이드 원단, 보풀·변색 적음','접착식, 닦고 맞추고 누르면 끝 (24시간 압착)','운전석·조수석·뒷좌석 2 = 4세트 8피스 구성'],
-  specs:[['대상','지커 7X 2026년형'],['소재','이탈리아 스웨이드 (알칸타라 스타일)'],['구성','4세트 8피스 (문 4개분)'],['색상','오렌지 · 그레이 · 퍼플 · 진그레이'],['부착','접착식'],['공급가','별도 견적']],
-  detail:'detail/03_doorswitch.html'},
- {id:4,name:'센터 콘솔 실리콘 컵홀더',sub:'2026형 컵홀더 형상 1:1 · 논슬립 · 물세척',zone:'센터 콘솔',status:'src',
-  short:'실리콘 컵홀더',spots:[{x:49.7,y:66.5,d:'r'}],
-  imgs:['assets/04_cupholder/02.jpg','assets/04_cupholder/04.jpg','assets/04_cupholder/05.jpg','assets/04_cupholder/06.jpg'],
-  opts:[{n:'그레이',img:'assets/04_cupholder/07.jpg'},{n:'블랙',img:'assets/04_cupholder/10.jpg'},{n:'화이트',img:'assets/04_cupholder/09.jpg'},{n:'오렌지',img:'assets/04_cupholder/12.jpg'},{n:'딥 퍼플',img:'assets/04_cupholder/13.jpg'}],
-  tags:['실리콘','5색','2026 전용'],
-  feats:['2026 부분변경 7X 컵홀더 형상에 맞춘 실리콘 인서트','컵 흔들림·소음 방지, 논슬립','음료 흘려도 꺼내서 물로 헹구면 끝, 콘솔 오염 방지','실내 색상에 맞춘 5색 (라이트 실내엔 그레이·화이트 추천)','2025형과 형상이 달라 2026 전용 SKU로 공급'],
-  specs:[['대상','지커 7X 2026년형'],['소재','실리콘'],['색상','그레이 · 블랙 · 화이트 · 오렌지 · 딥 퍼플'],['구성','1pcs'],['공급가','별도 견적']],
-  src:'https://ko.aliexpress.com/item/1005011862053326.html'},
- {id:5,name:'TPU 스마트키 케이스',sub:'소프트 TPU · 실버 링 키체인 세트 · 엔트리 옵션',zone:'스마트키',status:'src',
-  short:'TPU 키케이스',spots:[{x:49.7,y:85,d:'l'}],
-  imgs:['assets/05_keycase_tpu/02.jpg','assets/05_keycase_tpu/01.jpg','assets/05_keycase_tpu/03.jpg','assets/05_keycase_tpu/04.jpg','assets/05_keycase_tpu/05.jpg','assets/05_keycase_tpu/07.jpg'],
-  opts:[{n:'화이트',img:'assets/05_keycase_tpu/02.jpg'},{n:'퍼플',img:'assets/05_keycase_tpu/03.jpg'},{n:'블랙',img:'assets/05_keycase_tpu/08.jpg'}],
-  tags:['소프트 TPU','3색','가성비'],
-  feats:['가죽 케이스 대비 합리적인 엔트리 옵션, 출고 사은품용으로 적합','투명 소프트 TPU라 순정 키 디자인이 그대로 보임','버튼 위치 그대로, 씌운 채 조작','실버 링 키체인 세트 또는 케이스 단품 선택','화이트 · 퍼플 · 블랙 3색'],
-  specs:[['호환','지커 7X 스마트키 (지커 공용 키 규격)'],['소재','소프트 TPU'],['색상','화이트 · 퍼플 · 블랙'],['구성','케이스 1개 (+ 실버 링 키체인 옵션)'],['공급가','별도 견적']],
-  src:'https://ko.aliexpress.com/item/1005012596143915.html'},
- {id:6,name:'센터 콘솔 하단 수납 트레이',sub:'플로팅 콘솔 아래 공간 전용 TPE 정리함',zone:'콘솔 하단',status:'src',
+ {id:1,name:'강화유리 보호필름 1+1',sub:'16″ 메인 디스플레이 + 13.02″ 디지털 클러스터',zone:'디스플레이',status:'sale',
+  supply:18000, retail:24900, detail:SHOP+'1',
+  short:'강화유리 1+1',spots:[{x:50,y:46.5,d:'t'},{x:29,y:39.5,d:'l'}],
+  imgs:['shop/img/p01/main1.jpg','shop/img/p01/main2.jpg','shop/img/p01/main3.jpg','shop/img/p01/main4.jpg','shop/img/p01/main5.jpg'],
+  opts:[{n:'HD 클리어',img:'shop/img/p01/nv39.jpg'},{n:'매트 (저반사)',img:'shop/img/p01/nv40.jpg'}],
+  tags:['9H 강화유리','0.33mm','2장 세트'],
+  feats:['2026 국내형 전용 재단','16″ 메인 디스플레이 + 13.02″ 디지털 클러스터 두 장 한 세트','9H 강화유리 0.33mm','HD 클리어 / 매트(저반사) 중 선택','설치 키트 동봉 (먼지제거 스티커·헤라·극세사 융)'],
+  specs:[['대상','지커 7X 2026년형 (국내형)'],['규격','16″ 메인 디스플레이 + 13.02″ 디지털 클러스터'],['소재','강화유리 (경도 9H)'],['두께','0.33mm'],['구성','강화유리 2장 + 설치 키트']]},
+ {id:2,name:'메인 디스플레이 파손방지 실리콘 커버',sub:'16″ 화면 테두리 풀커버 범퍼',zone:'디스플레이',status:'sale',
+  supply:[8000,9800], retail:13800, detail:SHOP+'6',
+  short:'디스플레이 실리콘 커버',spots:[{x:58.5,y:37,d:'r'}],
+  imgs:['shop/img/p06/main1.jpg','shop/img/p06/opt1.jpg','shop/img/p06/opt2.jpg','shop/img/p06/opt3.jpg'],
+  opts:[{n:'블랙',img:'shop/img/p06/opt1.jpg'},{n:'그레이',img:'shop/img/p06/opt2.jpg'},{n:'오렌지',img:'shop/img/p06/opt3.jpg'}],
+  tags:['실리콘','무접착','16″ 전용'],
+  feats:['화면 모서리·테두리 충격 보호','실차 1:1 몰드, 무접착 끼움 방식','실내 톤에 맞춘 색상','블랙·그레이 8,000원 / 오렌지 9,800원'],
+  specs:[['대상','지커 7X 16″ 메인 디스플레이'],['소재','실리콘'],['색상','블랙 · 그레이 · 오렌지'],['장착','끼움식 (무접착)']]},
+ {id:3,name:'디스플레이 맥세이프 스마트폰 거치대',sub:'16″ 디스플레이 가장자리 장착 · 접이식 맥세이프',zone:'디스플레이',status:'sale',
+  supply:17000, retail:24000, detail:SHOP+'13',
+  short:'맥세이프 거치대',spots:[{x:41.5,y:42,d:'l'}],
+  imgs:['shop/img/p13/main1.jpg','shop/img/p13/nv76.jpg','shop/img/p13/nv77.jpg','shop/img/p13/nv78.jpg'],
+  opts:[{n:'블랙',img:'shop/img/p13/nv76.jpg'},{n:'그레이',img:'shop/img/p13/nv77.jpg'},{n:'실버',img:'shop/img/p13/nv78.jpg'}],
+  tags:['맥세이프','360° 회전','접이식'],
+  feats:['대시보드·송풍구 손대지 않고 화면 옆에 거치','N52 자석 · 360° 회전 · 접으면 화면 뒤로','맥세이프 없는 폰용 자석링 동봉'],
+  specs:[['대상','지커 7X 16″ 메인 디스플레이'],['색상','블랙 · 그레이 · 실버'],['구성','거치대 1개 + 자석링']]},
+ {id:4,name:'도어 버튼 스위치 알칸타라 스티커',sub:'4도어 8피스 세트 · 스웨이드',zone:'도어',status:'sale',
+  supply:[12500,14000], retail:18700, detail:SHOP+'2',
+  short:'도어 버튼 스티커',spots:[{x:8.2,y:74.7,d:'r'},{x:91.8,y:74.7,d:'l'}],
+  imgs:['shop/img/p02/opt5.jpg','shop/img/p02/main1.jpg','shop/img/p02/nv45.jpg','shop/img/p02/nv42.jpg','shop/img/p02/nv43.jpg','shop/img/p02/nv44.jpg'],
+  opts:[{n:'블랙',img:'shop/img/p02/nv45.jpg'},{n:'그레이',img:'shop/img/p02/nv42.jpg'},{n:'오렌지',img:'shop/img/p02/nv43.jpg'},{n:'퍼플',img:'shop/img/p02/nv44.jpg'}],
+  tags:['스웨이드','8피스','접착식'],
+  feats:['오토도어 버튼 마모·지문 방지','버튼 캡 + 베젤 2피스 정밀 재단','4도어 8피스 한 세트','접착식 간편 부착','블랙 12,500원 / 그레이·오렌지·퍼플 14,000원'],
+  specs:[['대상','지커 7X 2026년형'],['소재','스웨이드'],['색상','블랙 · 그레이 · 오렌지 · 퍼플'],['구성','4도어 8피스'],['부착','접착식']]},
+ {id:5,name:'논슬립 무선충전 실리콘 패드',sub:'센터 콘솔 무선충전부 전용 · 충전 방해 없음',zone:'센터 콘솔',status:'sale',
+  supply:[15000,16000], retail:20900, detail:SHOP+'5',
+  short:'무선충전 패드',spots:[{x:49.7,y:66.5,d:'r'}],
+  imgs:['shop/img/p05/main1.jpg','shop/img/p05/main2.jpg','shop/img/p05/opt1.jpg','shop/img/p05/nv52.jpg','shop/img/p05/opt3.jpg','shop/img/p05/opt4.jpg'],
+  opts:[{n:'그레이',img:'shop/img/p05/opt1.jpg'},{n:'화이트',img:'shop/img/p05/nv52.jpg'},{n:'오렌지',img:'shop/img/p05/opt3.jpg'},{n:'퍼플',img:'shop/img/p05/opt4.jpg'}],
+  tags:['실리콘','논슬립','물세척'],
+  feats:['무선충전 패드 위 미끄럼·스크래치 방지','충전 성능 영향 없는 얇은 실리콘','꺼내서 물세척 가능','그레이·화이트 15,000원 / 오렌지·퍼플 16,000원'],
+  specs:[['대상','지커 7X 센터 콘솔 무선충전부'],['소재','실리콘'],['색상','그레이 · 화이트 · 오렌지 · 퍼플']]},
+ {id:6,name:'센터 콘솔 실리콘 컵홀더',sub:'2026형 컵홀더 형상 1:1 · 물세척',zone:'센터 콘솔',status:'sale',
+  supply:14900, retail:[20000,21100], detail:SHOP+'11',
+  short:'실리콘 컵홀더',spots:[{x:49.7,y:76,d:'l'}],
+  imgs:['shop/img/p11/main1.jpg','shop/img/p11/nv71.jpg','shop/img/p11/nv72.jpg','shop/img/p11/nv73.jpg','shop/img/p11/nv74.jpg'],
+  opts:[{n:'그레이',img:'shop/img/p11/nv71.jpg'},{n:'화이트',img:'shop/img/p11/nv72.jpg'},{n:'오렌지',img:'shop/img/p11/nv73.jpg'},{n:'퍼플',img:'shop/img/p11/nv74.jpg'}],
+  tags:['실리콘','논슬립','물세척'],
+  feats:['2026형 컵홀더 형상 1:1','컵 흔들림·소음 방지 논슬립','꺼내서 물로 헹구는 간편 세척','실내 톤에 맞춘 4색'],
+  specs:[['대상','지커 7X 2026년형'],['소재','실리콘'],['색상','그레이 · 화이트 · 오렌지 · 퍼플']]},
+ {id:7,name:'센터 콘솔 하단 TPE 수납 트레이',sub:'콘솔 하단 수납부 전용 · 2단 구조 (깊은 칸 + 상단 트레이)',zone:'센터 콘솔',status:'sale',
+  supply:19800, retail:24000, detail:SHOP+'12',
   short:'콘솔 하단 트레이',spots:[{x:43,y:80,d:'l'}],
-  imgs:['assets/06_console_tray/07.jpg','assets/06_console_tray/02.jpg','assets/06_console_tray/03.jpg','assets/06_console_tray/04.jpg','assets/06_console_tray/05.jpg'],
-  opts:[{n:'블랙',img:'assets/06_console_tray/07.jpg'}],
-  tags:['TPE','방수','2026 전용'],
-  feats:['플로팅 센터 콘솔 아래 빈 공간을 수납함으로 활용','TPE 소재, 방수·오염 방지, 물세척 가능','바닥·측면 스크래치 방지, 미끄럼 방지 패턴','올려놓기만 하면 설치 끝, 무타공','2026 지커 7X 전용 형상'],
-  specs:[['대상','지커 7X 2026년형'],['소재','TPE'],['색상','블랙'],['구성','1pcs'],['공급가','별도 견적']],
-  src:'https://ko.aliexpress.com/item/1005011987670276.html'},
- {id:7,name:'도어 송풍구 메탈 커버',sub:'이물질 유입 차단 · 앞 도어 좌우 2pcs',zone:'도어 송풍구',status:'src',
-  short:'도어 송풍구 커버',spots:[{x:4.5,y:58},{x:95.5,y:58}],
-  imgs:['assets/07_doorvent/01.jpg','assets/07_doorvent/03.jpg','assets/07_doorvent/04.jpg','assets/07_doorvent/05.jpg'],
-  opts:[{n:'실버 티타늄',img:'assets/07_doorvent/06.jpg'},{n:'블랙 티타늄',img:'assets/07_doorvent/07.jpg'}],
-  tags:['메탈','2pcs','2색'],
-  feats:['도어 상단 송풍구에 나뭇잎·동전·먼지 등 이물질 유입 차단','금속 메쉬, 가장자리 헤밍 가공으로 손 베임 없음','순정 데이터 1:1 재단, 통풍 성능 유지','접착 부착, 마모·스크래치에 강함','실버 티타늄 · 블랙 티타늄 2색, 앞 도어 좌우 2pcs'],
-  specs:[['대상','지커 7X'],['소재','금속 (티타늄 컬러 마감)'],['색상','실버 티타늄 · 블랙 티타늄'],['구성','2pcs (앞 도어 좌·우)'],['공급가','별도 견적']],
-  src:'https://ko.aliexpress.com/item/1005009253694362.html'},
- {id:8,name:'도어 안티킥 패드',sub:'인조가죽 · 앞뒤 도어 4pcs · 탈부착',zone:'도어 하단',status:'src',
-  short:'안티킥 패드',spots:[{x:4,y:92},{x:96,y:92}],
-  imgs:['assets/08_antikick/01.jpg','assets/08_antikick/03.jpg','assets/08_antikick/04.jpg','assets/08_antikick/05.jpg','assets/08_antikick/06.jpg'],
-  opts:[{n:'블랙',img:'assets/08_antikick/08.jpg'},{n:'그레이',img:'assets/08_antikick/09.jpg'},{n:'퍼플',img:'assets/08_antikick/07.jpg'}],
-  tags:['인조가죽','4도어 4pcs','3색'],
-  feats:['발이 닿는 도어 하단 패널의 스크래치·오염 방지 (라이트 실내에 특히 유효)','인조가죽(PU) 소재, 물티슈로 바로 닦임','도어 형상 맞춤 재단, 앞뒤 도어 4pcs','벨크로 부착으로 탈부착 가능, 순정 손상 없음','블랙 · 그레이 · 퍼플 3색'],
-  specs:[['대상','지커 7X'],['소재','인조가죽 (PU)'],['색상','블랙 · 그레이 · 퍼플'],['구성','4pcs (앞·뒤 도어)'],['부착','벨크로'],['공급가','별도 견적']],
-  src:'https://ko.aliexpress.com/item/1005011807850090.html'},
- {id:9,name:'기어 레버 · 와이퍼 레버 장식 캡',sub:'ABS 스냅 장착 · 카본 / 매트 실버 / 유광 블랙',zone:'스티어링 컬럼',status:'src',
-  short:'레버 장식 캡',spots:[{x:39.3,y:45,d:'b'},{x:20.3,y:45}],
-  imgs:['assets/09_levercap/01.jpg','assets/09_levercap/03.jpg','assets/09_levercap/05.jpg'],
-  opts:[{n:'카본 패턴',img:'assets/09_levercap/06.jpg'},{n:'매트 실버',img:'assets/09_levercap/07.jpg'},{n:'유광 블랙',img:'assets/09_levercap/08.jpg'}],
-  tags:['ABS','2pcs','3종 마감'],
-  feats:['컬럼식 기어 레버 + 와이퍼 레버 한 세트','ABS 스냅 장착, 무타공·무접착으로 원상복구 가능','순정 레버 1:1 성형, 조작 기능에 영향 없음','레버 스크래치·마모 방지 + 실내 포인트','2025 / 2026 사이즈 구분 공급'],
-  specs:[['대상','지커 7X 2025 · 2026 (연식별 사이즈 구분)'],['소재','ABS'],['마감','카본 패턴 · 매트 실버 · 유광 블랙'],['구성','2pcs (기어 레버 + 와이퍼 레버)'],['공급가','별도 견적']],
-  src:'https://ko.aliexpress.com/item/1005011649869061.html'},
- {id:10,name:'스웨이드 TPU 스마트키 케이스',sub:'스웨이드 질감 TPU + 메탈 프레임 · 키체인 5종 구성',zone:'스마트키',status:'src',
-  short:'스웨이드 키케이스',spots:[{x:55.5,y:80.5,d:'r'}],
-  imgs:['assets/10_keycase_tpu2/01.jpg','assets/10_keycase_tpu2/03.jpg','assets/10_keycase_tpu2/04.jpg','assets/10_keycase_tpu2/05.jpg','assets/10_keycase_tpu2/06.jpg'],
-  opts:[{n:'케이스 단품',img:'assets/10_keycase_tpu2/06.jpg'},{n:'링 키체인',img:'assets/10_keycase_tpu2/04.jpg'},{n:'링 + 가죽 스트랩',img:'assets/10_keycase_tpu2/03.jpg'},{n:'링 + 스트랩 + 카라비너',img:'assets/10_keycase_tpu2/01.jpg'},{n:'링 + 가죽 태그',img:'assets/10_keycase_tpu2/05.jpg'}],
-  tags:['스웨이드 TPU','메탈 프레임','키체인 5종'],
-  feats:['스웨이드 질감 TPU 바디 + 메탈 프레임, 가죽 케이스와 TPU 사이의 중간 가격대','충격·스크래치에 강하고 변형이 적음','버튼 위치 그대로, 씌운 채 조작','키체인 구성 5종 (단품 / 링 / 가죽 스트랩 / 카라비너 / 가죽 태그)','지커 공용 스마트키 규격 (7X · 001 · X 등), 1개 단위 소싱'],
-  specs:[['호환','지커 7X 스마트키 (지커 공용 키 규격)'],['소재','TPU (스웨이드 질감) + 메탈 프레임'],['색상','그레이'],['구성','케이스 1개 + 선택 키체인'],['공급가','별도 견적']],
-  src:'https://ko.aliexpress.com/item/1005008849164941.html'},
- {id:11,name:'메인 디스플레이 모서리 보호 실리콘 케이스',sub:'16″ 화면 테두리 전체를 감싸는 실리콘 범퍼 · 4색',zone:'디스플레이',status:'src',
-  short:'디스플레이 모서리 케이스',spots:[{x:58.5,y:37,d:'r'}],
-  imgs:['assets/11_screen_corner/01.jpg','assets/11_screen_corner/02.jpg','assets/11_screen_corner/03.jpg','assets/11_screen_corner/04.jpg','assets/11_screen_corner/06.jpg'],
-  opts:[{n:'화이트',img:'assets/11_screen_corner/07.jpg'},{n:'블랙',img:'assets/11_screen_corner/08.jpg'},{n:'퍼플',img:'assets/11_screen_corner/09.jpg'},{n:'그레이',img:'assets/11_screen_corner/10.jpg'}],
-  tags:['실리콘','풀커버 범퍼','4색'],
-  feats:['디스플레이 모서리·테두리를 실리콘 범퍼가 감싸 부딪힘·긁힘 방지','실차 1:1 몰드로 화면에 딱 맞게 끼우는 방식, 무접착·무타공','유연한 실리콘이라 변형 없이 탈부착 가능','순정 실내 색상에 맞춘 화이트 · 블랙 · 퍼플 · 그레이','강화유리 필름(1번)과 함께 쓰면 화면 앞면 + 테두리 완전 보호'],
-  specs:[['대상','지커 7X 2024 ~ 2026 (16″ 메인 디스플레이)'],['소재','실리콘'],['색상','화이트 · 블랙 · 퍼플 · 그레이'],['구성','1pcs'],['장착','끼움식 (무접착)'],['공급가','별도 견적']],
-  src:'https://ko.aliexpress.com/item/1005009438452006.html'},
- {id:12,short:'암레스트 수납 트레이',name:'암레스트 수납함 실리콘 트레이',sub:'센터 암레스트 내부 수납공간 전용 · 칸 분리 · 5색',zone:'센터 콘솔',status:'src',
-  spots:[{x:53,y:92,d:'r'}],
-  imgs:['assets/12_armrest_box/01.jpg','assets/12_armrest_box/02.jpg','assets/12_armrest_box/04.jpg','assets/12_armrest_box/05.jpg'],
-  opts:[{n:'퍼플',img:'assets/12_armrest_box/06.jpg'},{n:'그레이',img:'assets/12_armrest_box/07.jpg'},{n:'블랙',img:'assets/12_armrest_box/08.jpg'},{n:'화이트',img:'assets/12_armrest_box/09.jpg'},{n:'오렌지',img:'assets/12_armrest_box/10.jpg'}],
-  tags:['실리콘','칸 분리','5색'],
-  feats:['암레스트 박스 안쪽 바닥·벽면을 실리콘이 감싸 스크래치·오염 방지','칸이 나뉘어 있어 키·카드·케이블·시계 등 소지품 정리','논슬립 실리콘, 주행 중 내용물 소음 감소','꺼내서 물로 헹구면 끝, 무취 소재','2026 지커 7X 암레스트 형상 1:1, 5색 (퍼플 · 그레이 · 블랙 · 화이트 · 오렌지)'],
-  specs:[['대상','지커 7X 2026년형'],['소재','실리콘'],['색상','퍼플 · 그레이 · 블랙 · 화이트 · 오렌지'],['구성','1pcs'],['공급가','별도 견적']],
-  src:'https://ko.aliexpress.com/item/1005012454203935.html'},
- {id:13,short:'무선충전 패드 매트',name:'무선충전 패드 실리콘 매트',sub:'중앙 무선충전 패널 보호 · 논슬립 · 4색',zone:'센터 콘솔',status:'src',
-  spots:[{x:49.7,y:60,d:'l'}],
-  imgs:['assets/13_wireless_pad/01.jpg','assets/13_wireless_pad/03.jpg','assets/13_wireless_pad/04.jpg','assets/13_wireless_pad/05.jpg'],
-  opts:[{n:'블랙',img:'assets/13_wireless_pad/06.jpg'},{n:'그레이',img:'assets/13_wireless_pad/07.jpg'},{n:'퍼플',img:'assets/13_wireless_pad/08.jpg'},{n:'화이트',img:'assets/13_wireless_pad/09.jpg'}],
-  tags:['실리콘','논슬립','4색'],
-  feats:['무선충전 패널 표면의 스크래치·지문·소음 방지','폰이 미끄러지지 않아 주행 중에도 충전 위치 유지','얇은 실리콘이라 무선충전 속도에 영향 없음','올려놓기만 하면 끝, 물세척 가능','실내 색상에 맞춘 4색 (블랙 · 그레이 · 퍼플 · 화이트)'],
-  specs:[['대상','지커 7X (2025 · 2026 무선충전 패널)'],['소재','실리콘'],['색상','블랙 · 그레이 · 퍼플 · 화이트'],['구성','1pcs (2폰 자리)'],['공급가','별도 견적']],
-  src:'https://ko.aliexpress.com/item/1005010031811297.html'},
+  imgs:['shop/img/p12/main1.jpg','shop/img/p12/nv75.jpg'],
+  opts:[{n:'블랙',img:'shop/img/p12/nv75.jpg'}],
+  tags:['TPE','2단 구조','물세척'],
+  feats:['콘솔 하단 공간 치수에 맞춘 1:1 형상','깊은 수납함 + 들어 올리는 상단 트레이 2단','전체 TPE · 통째로 꺼내 물세척'],
+  specs:[['대상','지커 7X 2026년형'],['소재','TPE'],['색상','블랙']]},
+ {id:8,name:'센터 콘솔 암레스트 박스 수납함',sub:'암레스트 내부 칸막이 정리함',zone:'센터 콘솔',status:'sale',
+  prices:[{n:'패드 조합형',supply:14000,retail:18600},{n:'스웨이드',supply:17000,retail:22300}], detail:SHOP+'7',
+  short:'암레스트 수납함',spots:[{x:55,y:87,d:'r'}],
+  imgs:['shop/img/p07/main1.jpg','shop/img/p07/nv59.jpg','shop/img/p07/nv60.jpg'],
+  opts:[{n:'패드 조합형',img:'shop/img/p07/nv59.jpg'},{n:'스웨이드',img:'shop/img/p07/nv60.jpg'}],
+  tags:['칸막이','미끄럼 방지','올려두기 설치'],
+  feats:['깊은 암레스트 공간을 칸별로 정리','미끄럼 방지 바닥','올려놓기만 하면 설치 끝','패드 조합형 / 스웨이드 2종'],
+  specs:[['대상','지커 7X 센터 콘솔 암레스트'],['구성','패드 조합형 · 스웨이드 중 선택']]},
+ {id:9,name:'뒷좌석 암레스트 수납 정리함',sub:'2열 암레스트 전용 트레이',zone:'뒷좌석',status:'sale',
+  supply:16500, retail:24500, detail:SHOP+'8',
+  short:'2열 암레스트 정리함',spots:[{x:90.6,y:42.1,d:'l'}],
+  imgs:['shop/img/p08/main1.jpg','shop/img/p08/nv61.jpg','shop/img/p08/nv62.jpg','shop/img/p08/nv63.jpg'],
+  opts:[{n:'블랙',img:'shop/img/p08/nv61.jpg'},{n:'그레이',img:'shop/img/p08/nv62.jpg'},{n:'퍼플',img:'shop/img/p08/nv63.jpg'}],
+  tags:['2열 전용','소음 방지','3색'],
+  feats:['2열 암레스트 수납공간 전용 형상','소지품 흔들림·소음 방지','실내 톤에 맞춘 3색'],
+  specs:[['대상','지커 7X 2열 암레스트'],['색상','블랙 · 그레이 · 퍼플']]},
+ {id:10,name:'나파 헤드레스트 목쿠션 1+1',sub:'나파 가죽 · 2개 1세트',zone:'시트',status:'sale',
+  supply:[36000,40000], retail:44800, detail:SHOP+'10',
+  short:'나파 목쿠션 1+1',spots:[{x:24,y:90,d:'t'},{x:76,y:90,d:'t'}],
+  imgs:['shop/img/p10/main1.jpg','shop/img/p10/opt1.jpg','shop/img/p10/opt2.jpg','shop/img/p10/opt3.jpg','shop/img/p10/opt4.jpg'],
+  opts:[{n:'화이트',img:'shop/img/p10/opt1.jpg'},{n:'그레이',img:'shop/img/p10/opt2.jpg'},{n:'오렌지',img:'shop/img/p10/opt3.jpg'},{n:'퍼플',img:'shop/img/p10/opt4.jpg'}],
+  tags:['나파 가죽','통기 타공','2개 1세트'],
+  feats:['목과 어깨를 받쳐 주는 곡선 형태','통기 타공 나파 가죽','2개 1세트 구성','화이트 40,000원 · 오렌지 39,000원 · 퍼플 37,000원 · 그레이 36,000원'],
+  specs:[['대상','지커 7X 1열 시트'],['소재','나파 가죽'],['색상','화이트 · 그레이 · 오렌지 · 퍼플'],['구성','2개 1세트']]},
+ {id:11,name:'스웨이드 가죽 스마트키 케이스',sub:'후면 ZEEKR 로고 · 스웨이드 가죽',zone:'스마트키',status:'sale',
+  supply:11200, retail:17900, detail:SHOP+'4',
+  short:'스웨이드 키케이스',spots:[{x:90.6,y:6.5,d:'l'}],
+  imgs:['shop/img/p04/main1.jpg','shop/img/p04/nv48.jpg','shop/img/p04/nv49.jpg','shop/img/p04/nv50.jpg'],
+  opts:[{n:'그레이',img:'shop/img/p04/nv48.jpg'},{n:'올리브 그린',img:'shop/img/p04/nv49.jpg'},{n:'브라운',img:'shop/img/p04/nv50.jpg'}],
+  tags:['스웨이드','ZEEKR 로고','키링 포함'],
+  feats:['순정 스마트키 형태 그대로 성형','후면 ZEEKR 로고 각인','키링 포함'],
+  specs:[['호환','지커 7X 스마트키 (국내형)'],['소재','스웨이드 가죽'],['색상','그레이 · 올리브 그린 · 브라운'],['구성','키케이스 1개 + 키링']]},
+ {id:12,name:'소가죽 스마트키 케이스',sub:'천연 소가죽 · 스티치 마감',zone:'스마트키',status:'sale',
+  supply:19800, retail:26100, detail:SHOP+'9',
+  short:'소가죽 키케이스',spots:[{x:90.6,y:12,d:'l'}],
+  imgs:['shop/img/p09/main1.jpg','shop/img/p09/opt1.jpg','shop/img/p09/opt2.jpg','shop/img/p09/opt3.jpg'],
+  opts:[{n:'블랙',img:'shop/img/p09/opt1.jpg'},{n:'체스트넛',img:'shop/img/p09/opt2.jpg'},{n:'브라운',img:'shop/img/p09/opt3.jpg'}],
+  tags:['천연 소가죽','스티치 마감','메탈 키링'],
+  feats:['부드러운 천연 소가죽','핸드 스티치 마감','메탈 키링 포함'],
+  specs:[['호환','지커 7X 스마트키 (국내형)'],['소재','천연 소가죽'],['색상','블랙 · 체스트넛 · 브라운'],['구성','키케이스 1개 + 메탈 키링']]},
+ {id:13,name:'블랙 엠블럼 (전면 지커 로고 · 후면 7X)',sub:'순정 엠블럼 위에 덮어 붙이는 아연 합금 블랙 · 유광 / 무광',zone:'외장',status:'sale',
+  prices:[{n:'전면 지커 로고 + 후면 7X',supply:15000},{n:'후면 7X 단품 (스타게이트 차량용)',supply:7000}], detail:SHOP+'14',
+  short:'블랙 엠블럼',spots:[{x:90.6,y:25.6,d:'l'}],
+  imgs:['shop/img/p14/main2.jpg','shop/img/p14/opt1.jpg','shop/img/p14/opt2.jpg','shop/img/p14/opt3.jpg'],
+  opts:[{n:'유광',img:'shop/img/p14/opt1.jpg'},{n:'무광',img:'shop/img/p14/opt3.jpg'}],
+  tags:['아연 합금','유광 · 무광','3M 양면'],
+  feats:['순정 엠블럼 떼지 않고 위에 덮어 부착','아연 합금 · 유광 / 무광 블랙 · 3M 양면 테이프','전면 지커 로고 + 후면 7X 세트 / 후면 7X 단품','스타게이트 옵션 차량은 후면 7X 단품 선택'],
+  specs:[['대상','지커 7X'],['소재','아연 합금'],['마감','유광 · 무광 블랙'],['부착','3M 양면 테이프']]},
 ];
-const PACKAGES=[
- {k:'PACKAGE A',t:'출고 보호 패키지',d:'출고 직후 가장 먼저 상하는 부위부터. 스크래치·오염이 생기기 전에 한 번에 장착합니다.',items:[1,11,7,8,9],foot:'권장 대상: 전 고객 기본 제안'},
- {k:'PACKAGE B',t:'정리 · 편의 패키지',d:'센터 콘솔 위아래 공간을 정리하고, 키까지 챙기는 실용 구성.',items:[4,13,12,6,5],foot:'권장 대상: 가족·장거리 고객'},
- {k:'PACKAGE C',t:'프리미엄 풀 패키지',d:'보호 + 정리 + 스타일. 알칸타라 스위치와 가죽 키케이스로 실내 완성도를 올립니다.',items:[1,11,3,2,4,13,12,6,7,8,9],foot:'권장 대상: 상위 트림·프리미엄 고객',hi:true},
-];
-const MORE=[
- {z:'디스플레이 · 스티어링',items:['저반사 매트(AG) 필름 옵션','스티어링 휠 알칸타라 커버','안전벨트 패드 · 커버','카메라 렌즈 보호 필름']},
- {z:'센터 콘솔 · 2열',items:['컵홀더 리미터','2열 팔걸이 컵홀더 실리콘','뒷좌석 태블릿 거치대']},
- {z:'시트 · 도어',items:['시트 틈새 갭 필러','시트백 킥 커버','헤드레스트 후크','도어 실 스크래치 가드','도어 포켓 실리콘 매트','도어 핸들 보호 필름']},
- {z:'바닥 · 트렁크 · 기타',items:['TPE 바닥매트 (1·2열)','트렁크 매트 · 정리함','페달 커버','대시보드 매트','글로브박스 정리함','앰비언트 라이트 키트']},
-];
+const stLabel=s=>s==='sale'?'판매 중':'주문 수입';
+const won=n=>Array.isArray(n)?(n[0].toLocaleString('ko-KR')+'~'+n[1].toLocaleString('ko-KR')+'원'):n.toLocaleString('ko-KR')+'원';
+const priceHTML=p=>p.prices?'<b>'+won(Math.min(...p.prices.map(x=>x.supply)))+'~</b><s class="rt">'+p.prices.length+'가지 구성</s>':p.supply?'<b>'+won(p.supply)+'</b>'+(p.retail?'<s class="rt">소비자가 '+won(p.retail)+'</s>':''):'<span class="tbd">가격 추후 안내</span>';
+const rows=p=>p.prices?p.prices.map(x=>({n:p.short+' · '+x.n,supply:x.supply,retail:x.retail||null})):[{n:p.name,supply:p.supply,retail:p.retail}];
 const byId=id=>PRODUCTS.find(p=>p.id===id);
-const stLabel=s=>s==='ready'?'판매 준비 완료':'소싱 가능';
 
 /* ---- hero spots ---- */
 const canvas=document.getElementById('canvas'), hcard=document.getElementById('hcard'), legend=document.getElementById('legend');
@@ -523,21 +557,15 @@ document.getElementById('cards').innerHTML=PRODUCTS.map(p=>`
   <div class="bd">
    <h3>${p.name}</h3><p class="sub">${p.sub}</p>
    <div class="tags">${p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')}<span class="tag">${p.zone}</span></div>
-   <div class="sw">${p.opts.map(o=>'<img src="'+o.img+'" title="'+o.n+'">').join('')}<span>${p.opts.length>1?p.opts.length+'가지 옵션':p.opts[0].n}</span></div>
+   <div class="price">${priceHTML(p)}</div>
+   <div class="sw">${p.opts.map(o=>'<img src="'+o.img+'" title="'+o.n+(o.hold?' (보류)':'')+'" class="'+(o.hold?'hold':'')+'">').join('')}<span>${p.opts.length>1?p.opts.length+'가지 옵션':p.opts[0].n}</span></div>
   </div>
  </div>`).join('');
 
-/* ---- packages ---- */
-document.getElementById('pkgs').innerHTML=PACKAGES.map(k=>`
- <div class="pkg${k.hi?' hi':''}">
-  <div class="k">${k.k}</div><h3>${k.t}</h3><p>${k.d}</p>
-  <ul>${k.items.map(id=>'<li><i>'+id+'</i>'+byId(id).name+'</li>').join('')}</ul>
-  <div class="imgs">${k.items.map(id=>'<img src="'+byId(id).imgs[0]+'">').join('')}</div>
-  <div class="foot">${k.foot}</div>
- </div>`).join('');
-
-/* ---- more ---- */
-document.getElementById('moreGrid').innerHTML=MORE.map(m=>'<div class="zone"><h4>'+m.z+'</h4><ul>'+m.items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>').join('');
+/* ---- price table ---- */
+document.getElementById('cnt').textContent=PRODUCTS.length;
+document.getElementById('ptab').innerHTML='<thead><tr><th>NO</th><th>상품</th><th>구분</th><th>옵션</th><th class="num">딜러 공급가</th><th class="num">권장 소비자가</th></tr></thead><tbody>'
+ +PRODUCTS.map(p=>rows(p).map(x=>'<tr onclick="openModal('+p.id+')"><td class="n">'+String(p.id).padStart(2,'0')+'</td><td><div class="pname"><img src="'+p.imgs[0]+'"><span>'+x.n+'</span></div></td><td>'+stLabel(p.status)+'</td><td>'+p.opts.map(o=>o.n+(o.hold?' <span class="muted">(보류)</span>':'')).join(', ')+'</td><td class="num">'+(x.supply?won(x.supply):'<span class="muted">추후 안내</span>')+'</td><td class="num">'+(x.retail?won(x.retail):'<span class="muted">—</span>')+'</td></tr>').join('')).join('')+'</tbody>';
 
 /* ---- modal ---- */
 const modal=document.getElementById('modal'), dlg=document.getElementById('dlg'); let cur=0, gi=0;
@@ -556,10 +584,12 @@ function render(){
      <div class="num"><span>NO.${String(p.id).padStart(2,'0')} · ${p.zone}</span><span class="st ${p.status}">${stLabel(p.status)}</span></div>
      <h2>${p.name}</h2><p class="sub">${p.sub}</p>
     </div>
+    ${p.prices?'<div class="pricebox" style="flex-direction:column;align-items:stretch;gap:6px"><span>딜러 공급가</span>'+p.prices.map(x=>'<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14px;color:var(--ink)">'+x.n+'</span><b style="font-size:24px">'+won(x.supply)+'</b></div>').join('')+'</div>':'<div class="pricebox">'+(p.supply?'<span>딜러 공급가</span><b>'+won(p.supply)+'</b>'+(p.retail?'<s class="rt">권장 소비자가 '+won(p.retail)+'</s>':''):'<span>딜러 공급가</span><b style="font-size:20px">추후 안내</b>')+'</div>'}
     <div><h5>FEATURES</h5><ul class="feats">${p.feats.map(f=>'<li>'+f+'</li>').join('')}</ul></div>
-    <div><h5>OPTIONS · ${p.opts.length}</h5><div class="opts">${p.opts.map(o=>'<div class="opt" onclick="gset('+all.indexOf(o.img)+')"><img src="'+o.img+'"><span>'+o.n+'</span></div>').join('')}</div></div>
+    <div><h5>OPTIONS · ${p.opts.length}</h5><div class="opts">${p.opts.map(o=>'<div class="opt" onclick="gset('+all.indexOf(o.img)+')">'+(o.hold?'<em>보류</em>':'')+'<img src="'+o.img+'"><span>'+o.n+'</span></div>').join('')}</div></div>
     <div><h5>SPEC</h5><table class="spec">${p.specs.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')}</table></div>
-    <div class="acts">${p.detail?'<a class="btn gold" href="'+p.detail+'" target="_blank">상세페이지 보기 ↗</a>':'<span class="btn" style="cursor:default;color:var(--mut)">상세페이지 제작 예정</span>'}<button class="btn" onclick="closeModal()">닫기</button></div>
+    ${p.note?'<div class="note">'+p.note+'</div>':''}
+    <div class="acts">${p.detail?'<a class="btn gold" href="'+p.detail+'" target="_blank">딜러몰에서 보기 ↗</a>':'<span class="btn" style="cursor:default;color:var(--mut)">상세페이지 준비 중</span>'}<button class="btn" onclick="closeModal()">닫기</button></div>
    </div>`;
   window._all=all;
 }
@@ -572,14 +602,14 @@ document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))ret
 
 /* ---- print sheets ---- */
 (function(){
-  const total=PRODUCTS.length+3; let pg=0;
+  const total=PRODUCTS.length+2; let pg=0;
   const head=(t,s)=>`<div class="ph-head"><div class="t">${t}<small>${s}</small></div><div class="pg">ZEEKR 7X · 2026 실내 액세서리 라인업 &nbsp;|&nbsp; ${String(++pg).padStart(2,'0')} / ${String(total).padStart(2,'0')}</div></div>`;
-  const foot='<div class="p-foot"><span>딜러 제안용 자료 · 사양·색상·구성은 소싱 시점에 따라 변경될 수 있습니다.</span><span>가격은 별도 견적 · 문의 카카오톡 채널 ‘브링고’ pf.kakao.com/_vtvxiX · bringgoglobal@gmail.com</span></div>';
+  const foot='<div class="p-foot"><span>딜러 제안용 자료 · 사양·색상·구성은 소싱 시점에 따라 변경될 수 있습니다.</span><span>문의 카카오톡 채널 ‘브링고’ pf.kakao.com/_vtvxiX · bringgoglobal@gmail.com</span></div>';
   let h='';
   h+=`<div class="sheet">${head('지커 7X 실내 액세서리 맵','INTERIOR ACCESSORY MAP · 2026 국내 출시 사양 기준')}
-   <div class="p-map"><div class="p-canvas"><img src="assets/interior_hero.jpg">${PRODUCTS.map(p=>p.spots.map((s,i)=>'<div class="p-spot'+(i?' sub':'')+'" style="left:'+s.x+'%;top:'+s.y+'%">'+p.id+'</div>').join('')).join('')}</div>
-   <div class="p-legend"><h3>LINE-UP · '+PRODUCTS.length+'</h3><ol>${PRODUCTS.map(p=>'<li><i>'+p.id+'</i><div>'+p.name+'<small>'+p.zone+' · '+stLabel(p.status)+'</small></div></li>').join('')}</ol>
-   <div class="note">번호 순서로 다음 페이지에 상품별 사진·옵션·규격이 이어집니다. 필요한 품목만 골라 패키지로 묶어 공급해 드립니다.</div></div></div>${foot}</div>`;
+   <div class="p-map"><div class="p-canvas"><img src="assets/interior_hero.jpg"><div class="p-ins"><div class="key"><img src="assets/7x/key_stock.png"><b>스마트키</b></div><div><img src="assets/7x/inset_emblem.jpg"><b>외장</b></div><div><img src="assets/7x/inset_rear.jpg"><b>2열</b></div></div>${PRODUCTS.map(p=>p.spots.map((s,i)=>'<div class="p-spot'+(i?' sub':'')+'" style="left:'+s.x+'%;top:'+s.y+'%">'+p.id+'</div>').join('')).join('')}</div>
+   <div class="p-legend"><h3>LINE-UP · ${PRODUCTS.length}</h3><ol>${PRODUCTS.map(p=>'<li><i>'+p.id+'</i><div>'+p.name+'<small>'+p.zone+' · '+stLabel(p.status)+' · '+(p.prices?p.prices.map(x=>won(x.supply)).join(' / '):p.supply?won(p.supply):'가격 추후 안내')+'</small></div></li>').join('')}</ol>
+   <div class="note">번호 순서로 다음 페이지에 상품별 사진·옵션·규격이 이어집니다.</div></div></div>${foot}</div>`;
   PRODUCTS.forEach(p=>{
     const imgs=p.imgs.slice(0,4);
     h+=`<div class="sheet">${head(p.name,'NO.'+String(p.id).padStart(2,'0')+' · '+p.zone.toUpperCase())}
@@ -588,13 +618,13 @@ document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))ret
       <div class="n"><i>${p.id}</i><b>${p.zone}</b><span class="st">${stLabel(p.status)}</span></div>
       <div><h2>${p.name}</h2><p class="sub">${p.sub}</p></div>
       <div><h5>FEATURES</h5><ul>${p.feats.map(f=>'<li>'+f+'</li>').join('')}</ul></div>
-      <div><h5>OPTIONS</h5><div class="p-opts">${p.opts.map(o=>'<div><img src="'+o.img+'"><span>'+o.n+'</span></div>').join('')}</div></div>
+      <div><h5>OPTIONS</h5><div class="p-opts">${p.opts.map(o=>'<div><img src="'+o.img+'"><span>'+o.n+(o.hold?' (보류)':'')+'</span></div>').join('')}</div></div>
+      <div><h5>PRICE</h5><div style="font-size:13pt;font-weight:800">${p.prices?p.prices.map(x=>x.n+' '+won(x.supply)).join('<br>'):p.supply?'딜러 공급가 '+won(p.supply)+(p.retail?' <span style="font-size:9pt;color:#888;font-weight:500">· 권장 소비자가 '+won(p.retail)+'</span>':''):'딜러 공급가 추후 안내'}</div></div>
       <div><h5>SPEC</h5><table class="p-spec">${p.specs.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')}</table></div>
      </div></div>${foot}</div>`;
   });
-  h+=`<div class="sheet">${head('딜러 패키지 제안','PACKAGE PROPOSAL')}<div class="p-pk">${PACKAGES.map(k=>`<div class="p-pkg${k.hi?' hi':''}"><div class="k">${k.k}</div><h3>${k.t}</h3><p>${k.d}</p><ul>${k.items.map(id=>'<li><i>'+id+'</i>'+byId(id).name+'</li>').join('')}</ul><div class="imgs">${k.items.map(id=>'<img src="'+byId(id).imgs[0]+'">').join('')}</div><p style="margin-top:3mm">${k.foot}</p></div>`).join('')}</div>${foot}</div>`;
-  h+=`<div class="sheet">${head('추가로 소싱 가능한 실내 라인업','SOURCING AVAILABLE')}<div class="p-more">${MORE.map(m=>'<div class="p-zone"><h4>'+m.z+'</h4><ul>'+m.items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>').join('')}</div>
-   <p style="margin-top:8mm;font-size:10pt;color:#555">현재 13종 외에도 위 품목을 바로 소싱할 수 있습니다. 필요한 품목을 말씀해 주시면 샘플과 견적을 함께 드립니다.</p>${foot}</div>`;
+  h+=`<div class="sheet">${head('딜러 공급가','PRICE LIST · 1개(세트) 기준')}<table class="p-spec" style="font-size:10pt"><tr><th style="width:10mm">NO</th><th style="width:70mm">상품</th><th style="width:20mm">구분</th><th style="width:auto">옵션</th><th style="width:34mm">딜러 공급가</th><th style="width:30mm">권장 소비자가</th></tr>${PRODUCTS.map(p=>rows(p).map(x=>'<tr><td>'+String(p.id).padStart(2,'0')+'</td><td>'+x.n+'</td><td>'+stLabel(p.status)+'</td><td>'+p.opts.map(o=>o.n+(o.hold?' (보류)':'')).join(', ')+'</td><td>'+(x.supply?won(x.supply):'추후 안내')+'</td><td>'+(x.retail?won(x.retail):'—')+'</td></tr>').join('')).join('')}</table>
+   <p style="margin-top:6mm;font-size:9.5pt;color:#555"><span class="pnote">1개(세트) 기준 딜러 공급가입니다. <b style="color:#d1342b;font-weight:700">색상·재고 확인과 주문은 브링고 딜러몰(bringgo.pages.dev/shop)에서 하실 수 있습니다.</b></span></p>${foot}</div>`;
   document.getElementById('print').innerHTML=h;
 })();
 </script>
