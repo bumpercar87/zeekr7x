@@ -132,6 +132,15 @@ h2{font-size:30px;margin:8px 0 0;letter-spacing:-.02em;font-weight:800}
 .zone ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .zone li{font-size:13.5px;color:var(--ink2);padding:7px 0;border-bottom:1px solid var(--hair)}
 
+.contact{padding:8px 0 64px}
+.ct-box{border:1px solid var(--ink);border-radius:var(--r);padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--panel)}
+.ct-box h2{margin:6px 0 6px}
+.ct-box p{margin:0;color:var(--mut);font-size:14px}
+.ct-links{display:flex;gap:10px;flex-wrap:wrap}
+.ct-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:1px solid var(--ink);border-radius:var(--r);font-size:14px;font-weight:600;color:var(--ink);background:#fff}
+.ct-btn.kakao{background:#FEE500;border-color:#FEE500;color:#191919}
+.ct-btn:hover{filter:brightness(.96)}
+@media (max-width:700px){.ct-box{padding:22px 18px}.ct-links{width:100%;flex-direction:column}.ct-btn{justify-content:center}}
 footer{border-top:1px solid var(--ink);padding:24px 0 56px;color:var(--mut);font-size:12.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
@@ -323,6 +332,18 @@ body.locked #gate{display:flex}
       <p>현재 13종 외에도 실내 부위별로 아래 품목을 바로 소싱할 수 있습니다. 필요한 품목을 말씀해 주시면 샘플과 견적을 함께 드립니다.</p>
     </div>
     <div class="more" id="moreGrid"></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="ct-box">
+      <div><div class="eyebrow">Contact</div><h2>주문·문의</h2><p>구성·수량·납기 문의는 편하게 연락 주세요.</p></div>
+      <div class="ct-links">
+        <a class="ct-btn kakao" href="https://pf.kakao.com/_vtvxiX/chat" target="_blank" rel="noopener">카카오톡 채널 ‘브링고’ 문의</a>
+        <a class="ct-btn" href="mailto:bringgoglobal@gmail.com">bringgoglobal@gmail.com</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -553,7 +574,7 @@ document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))ret
 (function(){
   const total=PRODUCTS.length+3; let pg=0;
   const head=(t,s)=>`<div class="ph-head"><div class="t">${t}<small>${s}</small></div><div class="pg">ZEEKR 7X · 2026 실내 액세서리 라인업 &nbsp;|&nbsp; ${String(++pg).padStart(2,'0')} / ${String(total).padStart(2,'0')}</div></div>`;
-  const foot='<div class="p-foot"><span>딜러 제안용 자료 · 사양·색상·구성은 소싱 시점에 따라 변경될 수 있습니다.</span><span>가격은 별도 견적</span></div>';
+  const foot='<div class="p-foot"><span>딜러 제안용 자료 · 사양·색상·구성은 소싱 시점에 따라 변경될 수 있습니다.</span><span>가격은 별도 견적 · 문의 카카오톡 채널 ‘브링고’ pf.kakao.com/_vtvxiX · bringgoglobal@gmail.com</span></div>';
   let h='';
   h+=`<div class="sheet">${head('지커 7X 실내 액세서리 맵','INTERIOR ACCESSORY MAP · 2026 국내 출시 사양 기준')}
    <div class="p-map"><div class="p-canvas"><img src="assets/interior_hero.jpg">${PRODUCTS.map(p=>p.spots.map((s,i)=>'<div class="p-spot'+(i?' sub':'')+'" style="left:'+s.x+'%;top:'+s.y+'%">'+p.id+'</div>').join('')).join('')}</div>
