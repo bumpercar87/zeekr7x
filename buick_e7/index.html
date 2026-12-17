@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUICK ELECTRA E7 실내 액세서리 라인업</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap">
+<style>
+:root{
+  --paper:#f3f1ec; --panel:#ffffff; --ink:#141414; --ink2:#2c2c2c; --mut:#6e6b66; --dim:#a19d96;
+  --hair:#d8d4cb; --hair2:#c4bfb4; --wash:#e9e6df; --acc:#e4501f; --r:2px;
+  --disp:"Oswald","Pretendard Variable",Pretendard,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+.lat,.disp{font-family:var(--disp)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+.brand b{font-family:var(--disp);font-size:20px;letter-spacing:.14em;font-weight:600}
+.brand span{font-size:12px;color:var(--mut);letter-spacing:.06em}
+nav{display:flex;gap:2px;margin-left:auto}
+nav a{padding:6px 12px;font-size:13.5px;color:var(--mut);border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:var(--r);border:1px solid var(--ink);background:transparent;font-size:13.5px;font-weight:600;transition:.12s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.gold{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.gold:hover{background:var(--acc);border-color:var(--acc)}
+
+/* hero */
+#map{padding:48px 0 24px}
+.hero-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--ink)}
+.eyebrow{font-family:var(--disp);font-size:13px;letter-spacing:.18em;color:var(--acc);font-weight:600;text-transform:uppercase}
+h1{font-size:44px;line-height:1.12;margin:10px 0 0;font-weight:800;letter-spacing:-.025em}
+h1 small{display:block;font-size:15px;color:var(--mut);font-weight:400;margin-top:12px;letter-spacing:0;line-height:1.5}
+.hint{font-size:12.5px;color:var(--mut);display:flex;gap:18px;align-items:center;white-space:nowrap}
+.hint i{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-family:var(--disp);font-size:11px;font-weight:600;text-align:center;line-height:18px;margin-right:6px}
+
+.stage{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start}
+.canvas{position:relative;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--ink)}
+.canvas img.bg{width:100%;height:auto;aspect-ratio:5318/2992;object-fit:cover}
+
+.spot{position:absolute;transform:translate(-50%,-50%);z-index:3;width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;padding:0;background:var(--ink);color:#fff;font-family:var(--disp);font-weight:600;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.35);transition:transform .12s,background .12s}
+.spot.sub{width:22px;height:22px;font-size:11px;opacity:.85}
+.spot:hover,.spot.on{transform:translate(-50%,-50%) scale(1.12);background:var(--acc)}
+.spot .lbl{position:absolute;white-space:nowrap;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:12.5px;font-weight:600;color:#fff;background:var(--ink);padding:5px 10px;border-radius:var(--r);opacity:0;pointer-events:none;transition:.12s;line-height:1.3}
+.spot.d-r .lbl{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+.spot.d-l .lbl{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+.spot.d-t .lbl{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+.spot.d-b .lbl{top:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+.canvas.labels .spot:not(.sub) .lbl,.spot:hover .lbl,.spot.on .lbl{opacity:1}
+
+/* hover card */
+.hcard{position:absolute;z-index:5;width:300px;background:var(--panel);border:1px solid var(--ink);border-radius:var(--r);padding:12px;box-shadow:0 14px 34px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translateY(6px);transition:.15s}
+.hcard.show{opacity:1;transform:none}
+.hcard .top{display:flex;gap:12px}
+.hcard .top img{width:92px;height:92px;object-fit:cover;border-radius:var(--r);background:var(--wash);border:1px solid var(--hair)}
+.hcard .num{font-family:var(--disp);font-size:11.5px;color:var(--acc);letter-spacing:.12em;font-weight:600}
+.hcard h4{margin:2px 0 3px;font-size:15px;line-height:1.3}
+.hcard p{margin:0;font-size:12.5px;color:var(--mut);line-height:1.4}
+.hcard .opts{display:flex;gap:6px;margin-top:10px}
+.hcard .opts img{width:44px;height:44px;border-radius:var(--r);object-fit:cover;border:1px solid var(--hair)}
+.hcard .cta{margin-top:10px;font-size:12px;color:var(--ink);display:flex;justify-content:space-between;border-top:1px solid var(--hair);padding-top:8px}
+
+/* legend */
+.legend{position:sticky;top:80px}
+.legend h3{margin:0 0 4px;font-family:var(--disp);font-size:13px;letter-spacing:.18em;color:var(--ink);font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.legend p{margin:8px 0 6px;font-size:12.5px;color:var(--mut)}
+.legend ol{list-style:none;margin:0;padding:0}
+.legend li{display:flex;align-items:center;gap:12px;padding:9px 6px;cursor:pointer;transition:.1s;font-size:13.5px;border-bottom:1px solid var(--hair)}
+.legend li:hover,.legend li.on{background:var(--wash)}
+.legend li i{flex:none;width:24px;font-family:var(--disp);font-style:normal;font-size:14px;font-weight:600;color:var(--ink)}
+.legend li.on i{color:var(--acc)}
+.legend li .z{margin-left:auto;font-size:11.5px;color:var(--dim);white-space:nowrap}
+.legend .tog{margin-top:14px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);cursor:pointer;user-select:none}
+.legend .tog input{accent-color:var(--ink)}
+
+/* sections */
+section{padding:64px 0}
+#list,#packages,#more{border-top:1px solid var(--ink)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:30px}
+h2{font-size:30px;margin:8px 0 0;letter-spacing:-.02em;font-weight:800}
+.sec-head p{margin:0;color:var(--mut);max-width:560px;font-size:14px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.card{cursor:pointer;display:flex;flex-direction:column;background:transparent}
+.card .ph{position:relative;aspect-ratio:4/3;background:var(--wash);overflow:hidden;border:1px solid var(--hair2);border-radius:var(--r)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .ph img{transform:scale(1.03)}
+.card:hover .ph{border-color:var(--ink)}
+.card .ph .n{position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--disp);font-weight:600;display:grid;place-items:center;font-size:14px;border:1.5px solid #fff}
+.card .ph .st{position:absolute;right:0;top:0;font-size:11px;font-weight:700;letter-spacing:.04em;padding:6px 10px;background:var(--panel);border-left:1px solid var(--hair2);border-bottom:1px solid var(--hair2);border-radius:0 0 0 var(--r)}
+.card .ph .st.ready{color:var(--acc)}
+.card .ph .st.src{color:var(--mut)}
+.card .bd{padding:14px 0 0;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:17px;line-height:1.3;font-weight:700}
+.card .sub{font-size:13px;color:var(--mut);margin:0}
+.card .tags{display:flex;flex-wrap:wrap;gap:0 10px;margin-top:2px}
+.tag{font-size:12px;color:var(--mut)}
+.tag+.tag::before{content:"·";margin-right:10px;color:var(--dim)}
+.card .sw{display:flex;gap:6px;margin-top:auto;padding-top:12px;align-items:center;border-top:1px solid var(--hair)}
+.card .sw img{width:32px;height:32px;border-radius:var(--r);object-fit:cover;border:1px solid var(--hair)}
+.card .sw span{font-size:11.5px;color:var(--dim);margin-left:4px}
+
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.pkg{padding:28px 28px 28px 0;display:flex;flex-direction:column;gap:14px;position:relative;border-left:1px solid var(--hair2);padding-left:28px}
+.pkg:first-child{border-left:0;padding-left:0}
+.pkg.hi .k::after{content:"추천";margin-left:10px;background:var(--acc);color:#fff;font-size:10.5px;padding:2px 7px;border-radius:var(--r);letter-spacing:.06em;vertical-align:middle}
+.pkg .k{font-family:var(--disp);font-size:13px;letter-spacing:.16em;color:var(--ink);font-weight:600}
+.pkg h3{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.pkg p{margin:0;color:var(--mut);font-size:13.5px}
+.pkg ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:0}
+.pkg li{display:flex;align-items:center;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px solid var(--hair)}
+.pkg li i{flex:none;width:22px;font-family:var(--disp);font-style:normal;font-size:14px;font-weight:600;color:var(--ink)}
+.pkg .imgs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pkg .imgs img{width:52px;height:52px;border-radius:var(--r);object-fit:cover;border:1px solid var(--hair)}
+.pkg .foot{margin-top:auto;padding-top:12px;font-size:13px;color:var(--mut)}
+
+/* more */
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.zone{border-top:2px solid var(--ink);padding-top:14px}
+.zone h4{margin:0 0 10px;font-family:var(--disp);font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:600}
+.zone ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.zone li{font-size:13.5px;color:var(--ink2);padding:7px 0;border-bottom:1px solid var(--hair)}
+
+footer{border-top:1px solid var(--ink);padding:24px 0 56px;color:var(--mut);font-size:12.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(20,20,20,.55);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex}
+.dlg{width:min(1180px,100%);max-height:calc(100vh - 48px);background:var(--panel);border:1px solid var(--ink);border-radius:var(--r);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.gal{background:var(--wash);display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--hair2)}
+.gal .main{flex:1;min-height:0;display:grid;place-items:center;position:relative}
+.gal .main img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.gal .thumbs{display:flex;gap:8px;padding:12px;overflow-x:auto;border-top:1px solid var(--hair2);background:var(--panel);scrollbar-width:thin}
+.gal .thumbs img{width:64px;height:64px;flex:none;border-radius:var(--r);object-fit:cover;border:2px solid transparent;cursor:pointer;opacity:.6}
+.gal .thumbs img.on{border-color:var(--ink);opacity:1}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:var(--panel);color:var(--ink);font-size:18px;display:grid;place-items:center}
+.gal .nav:hover{background:var(--ink);color:#fff}
+.gal .nav.l{left:12px}.gal .nav.r{right:12px}
+.info{padding:30px 32px;overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:20px;scrollbar-width:thin}
+.info .num{font-family:var(--disp);font-size:12.5px;letter-spacing:.14em;color:var(--acc);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.info .num .st{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:11px;letter-spacing:.04em;padding:4px 9px;border-radius:var(--r);border:1px solid var(--hair2);color:var(--mut)}
+.info .num .st.ready{color:var(--acc);border-color:var(--acc)}
+.info h2{font-size:26px;margin:8px 0 4px;line-height:1.2}
+.info .sub{color:var(--mut);margin:0;font-size:14px}
+.info h5{margin:0 0 8px;font-family:var(--disp);font-size:12px;letter-spacing:.14em;color:var(--ink);font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.feats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.feats li{display:flex;gap:10px;font-size:14px;line-height:1.45}
+.feats li::before{content:"";flex:none;width:6px;height:6px;background:var(--ink);margin-top:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:5px;width:72px;cursor:pointer}
+.opt img{width:64px;height:64px;border-radius:var(--r);object-fit:cover;border:1px solid var(--hair2)}
+.opt:hover img{border-color:var(--ink)}
+.opt span{font-size:11.5px;color:var(--mut);text-align:center;line-height:1.2}
+table.spec{width:100%;border-collapse:collapse;font-size:13.5px}
+table.spec th,table.spec td{text-align:left;padding:8px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+table.spec th{width:92px;color:var(--mut);font-weight:500}
+.info .acts{display:flex;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--ink);color:var(--ink);font-size:20px;display:grid;place-items:center;z-index:2}
+.close:hover{background:var(--ink);color:#fff}
+.pn{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:rgba(20,20,20,.6);color:#fff;font-size:20px;display:grid;place-items:center;z-index:101}
+.pn.l{left:18px}.pn.r{right:18px}
+
+@media (max-width:1100px){.stage{grid-template-columns:1fr}.legend{position:static}.grid,.pk{grid-template-columns:repeat(2,1fr)}.pkg:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--hair2);grid-column:1/-1}.more{grid-template-columns:repeat(2,1fr)}.dlg{grid-template-columns:1fr;overflow-y:auto}.gal{border-right:0;border-bottom:1px solid var(--hair2)}.gal .main{aspect-ratio:1}.pn{display:none}}
+@media (max-width:700px){.wrap{padding:0 16px}nav{display:none}h1{font-size:30px}.grid,.pk,.more{grid-template-columns:1fr}.pkg{border-left:0;padding-left:0;border-top:1px solid var(--hair2)}.pkg:first-child{border-top:0}.hint{display:none}.spot{width:26px;height:26px;font-size:12px}.spot.sub{width:20px;height:20px}.hcard{display:none}}
+
+
+#price{border-top:1px solid var(--ink)}
+table.ptab{width:100%;border-collapse:collapse;font-size:14px}
+table.ptab th,table.ptab td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--hair)}
+table.ptab thead th{font-family:var(--disp);font-size:12px;letter-spacing:.14em;font-weight:600;border-bottom:1px solid var(--ink);color:var(--ink)}
+table.ptab td.num,table.ptab th.num{text-align:right;white-space:nowrap}
+table.ptab td.n{font-family:var(--disp);font-weight:600;width:44px}
+table.ptab tr{cursor:pointer}
+table.ptab tbody tr:hover{background:var(--wash)}
+table.ptab .pname{display:flex;align-items:center;gap:12px}
+table.ptab .pname img{width:44px;height:44px;object-fit:cover;border:1px solid var(--hair);border-radius:var(--r)}
+table.ptab .muted{color:var(--dim)}
+.card .ph .st.sale,.info .num .st.sale{color:var(--acc)}
+.info .num .st.sale{border-color:var(--acc)}
+.card .ph .st.order{color:#1b5c99}
+.info .num .st.order{color:#1b5c99;border-color:#1b5c99}
+.card .price{display:flex;align-items:baseline;gap:10px;margin-top:4px}
+.card .price b{font-family:var(--disp);font-size:20px;font-weight:600;letter-spacing:.01em}
+.card .price s{font-size:12.5px;color:var(--dim)}
+.card .price .tbd{font-size:13px;color:var(--mut);font-weight:600}
+.pricebox{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--hair)}
+.pricebox b{font-family:var(--disp);font-size:30px;font-weight:600}
+.pricebox span{font-size:13px;color:var(--mut)}
+.pricebox s{font-size:13px;color:var(--dim)}
+s.rt{text-decoration:none}
+.opt{position:relative}
+.opt em{position:absolute;top:-6px;right:0;font-style:normal;font-size:10px;font-weight:700;background:var(--ink);color:#fff;padding:1px 5px;border-radius:var(--r)}
+.card .sw .hold{opacity:.45}
+@media (max-width:1100px){.dlg{grid-template-columns:minmax(0,1fr)}.info .feats li,.info h2{overflow-wrap:anywhere}}
+@media (max-width:700px){.brand span{display:none}header .btn{display:none}table.ptab th:nth-child(4),table.ptab td:nth-child(4),table.ptab th:nth-child(6),table.ptab td:nth-child(6),table.ptab th:nth-child(3),table.ptab td:nth-child(3){display:none}table.ptab .pname img{display:none}}
+.keybox{position:absolute;right:2%;top:3%;width:7%;z-index:2;text-align:center;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.keybox img{width:100%;height:auto}
+.keybox span{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--ink);padding:2px 8px;border-radius:var(--r);margin-top:4px;white-space:nowrap}
+.p-imgs img{object-fit:contain!important;background:#f4f2ee}
+.p-keybox{position:absolute;right:2%;top:3%;width:7%;text-align:center;font-size:6.5pt;font-weight:700;color:#fff}
+.p-keybox b{display:inline-block;background:#141414;padding:0 4px;border-radius:2px}
+.p-keybox img{width:100%}
+@media (max-width:700px){.keybox span{display:none}.keybox{padding:3px}}
+.note{font-size:12.5px;color:var(--mut);background:var(--wash);padding:10px 12px;border-left:2px solid var(--ink)}
+
+/* ===== print ===== */
+#print{display:none}
+@media print{
+  @page{size:A4 landscape;margin:9mm}
+  html,body{background:#fff !important;color:#141414}
+  body>*:not(#print){display:none !important}
+  #print{display:block;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{page-break-after:always;break-after:page;height:190mm;position:relative;overflow:hidden}
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+  .ph-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #141414;padding-bottom:6px;margin-bottom:10px}
+  .ph-head .t{font-size:18pt;font-weight:800;letter-spacing:-.01em}
+  .ph-head .t small{display:block;font-size:9.5pt;font-weight:500;color:#666;letter-spacing:.08em;margin-top:2px}
+  .ph-head .pg{font-size:9pt;color:#777;letter-spacing:.1em}
+  .p-map{display:grid;grid-template-columns:1fr 62mm;gap:8mm;align-items:start}
+  .p-canvas{position:relative;border-radius:8px;overflow:hidden}
+  .p-canvas img{width:100%;display:block}
+  .p-spot{position:absolute;transform:translate(-50%,-50%);width:8.5mm;height:8.5mm;border-radius:50%;background:#b8935e;color:#fff;font-weight:800;font-size:10.5pt;display:grid;place-items:center;box-shadow:0 0 0 1.5px #fff,0 2px 6px rgba(0,0,0,.4)}
+  .p-spot.sub{width:6.5mm;height:6.5mm;font-size:8.5pt;opacity:.92}
+  .p-legend{font-size:10pt}
+  .p-legend h3{margin:0 0 6px;font-size:9pt;letter-spacing:.2em;color:#b8935e}
+  .p-legend ol{list-style:none;margin:0;padding:0}
+  .p-legend li{display:flex;gap:7px;align-items:flex-start;padding:4px 0;border-bottom:1px solid #e6e3dd;line-height:1.3}
+  .p-legend li i{flex:none;width:6mm;height:6mm;border-radius:50%;background:#b8935e;color:#fff;font-style:normal;font-size:8.5pt;font-weight:800;display:grid;place-items:center;margin-top:1px}
+  .p-legend li small{display:block;color:#777;font-size:8.5pt}
+  .p-legend .note{margin-top:8px;font-size:8.5pt;color:#777;line-height:1.4}
+  .p-prod{display:grid;grid-template-columns:1.2fr 1fr;gap:7mm;height:calc(190mm - 25mm)}
+  .p-imgs{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(3,1fr);gap:3mm;min-height:0}
+  .p-imgs img{width:100%;height:100%;object-fit:cover;border-radius:6px;border:1px solid #e3e0da}
+  .p-imgs img:first-child{grid-row:1/4}
+  .p-info{display:flex;flex-direction:column;gap:3.2mm;min-height:0;overflow:hidden}
+  .p-info .n{display:flex;align-items:center;gap:8px}
+  .p-info .n i{width:8mm;height:8mm;border-radius:50%;background:#b8935e;color:#fff;font-style:normal;font-weight:800;font-size:12pt;display:grid;place-items:center}
+  .p-info .n b{font-size:9pt;letter-spacing:.15em;color:#b8935e}
+  .p-info .st{margin-left:auto;font-size:8pt;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid #ccc;color:#555}
+  .p-info h2{margin:0;font-size:15pt;line-height:1.25}
+  .p-info .sub{margin:2px 0 0;color:#666;font-size:9.5pt}
+  .p-info h5{margin:0 0 2px;font-size:8pt;letter-spacing:.16em;color:#888}
+  .p-info ul{margin:0;padding-left:13px;font-size:9.2pt;line-height:1.38}
+  .p-opts{display:flex;flex-wrap:wrap;gap:3mm}
+  .p-opts div{display:flex;flex-direction:column;align-items:center;gap:1px;width:14mm}
+  .p-opts img{width:12mm;height:12mm;object-fit:cover;border-radius:5px;border:1px solid #ddd}
+  .p-opts span{font-size:7.5pt;color:#555;text-align:center;line-height:1.15}
+  table.p-spec{width:100%;border-collapse:collapse;font-size:8.8pt}
+  table.p-spec th,table.p-spec td{padding:2.5px 0;border-bottom:1px solid #e6e3dd;text-align:left;vertical-align:top}
+  table.p-spec th{width:24mm;color:#777;font-weight:500}
+  .p-pk{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+  .p-pkg{border:1.5px solid #d9d4cb;border-radius:10px;padding:6mm;display:flex;flex-direction:column;gap:3mm}
+  .p-pkg.hi{border-color:#b8935e;background:#faf6ee}
+  .p-pkg .k{font-size:8.5pt;letter-spacing:.2em;color:#b8935e;font-weight:800}
+  .p-pkg h3{margin:0;font-size:14pt}
+  .p-pkg p{margin:0;font-size:9.5pt;color:#666}
+  .p-pkg ul{list-style:none;margin:2mm 0 0;padding:0;display:flex;flex-direction:column;gap:2mm;font-size:10pt}
+  .p-pkg li{display:flex;gap:6px;align-items:center}
+  .p-pkg li i{flex:none;width:5.5mm;height:5.5mm;border-radius:50%;background:#b8935e;color:#fff;font-style:normal;font-size:8pt;font-weight:800;display:grid;place-items:center}
+  .p-pkg .imgs{display:flex;gap:2mm;flex-wrap:wrap;margin-top:auto}
+  .p-pkg .imgs img{width:13mm;height:13mm;border-radius:5px;object-fit:cover;border:1px solid #ddd}
+  .p-more{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm}
+  .p-zone{border:1px solid #e0dcd4;border-radius:8px;padding:5mm}
+  .p-zone h4{margin:0 0 3mm;font-size:8.5pt;letter-spacing:.15em;color:#b8935e}
+  .p-zone ul{margin:0;padding-left:12px;font-size:9.5pt;line-height:1.55;color:#333}
+  .p-foot{position:absolute;bottom:0;left:0;right:0;font-size:8pt;color:#999;display:flex;justify-content:space-between;border-top:1px solid #e6e3dd;padding-top:3px}
+}
+/* ===== gate ===== */
+body.locked>*:not(#gate){display:none !important}
+#gate{display:none;position:fixed;inset:0;z-index:999;background:#f3f1ec;color:#141414;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;align-items:center;justify-content:center;padding:24px}
+body.locked #gate{display:flex}
+#gate .box{width:min(400px,100%);background:#fff;border:1px solid #141414;border-radius:2px;padding:36px 32px;text-align:center}
+#gate .b{font-family:"Oswald",sans-serif;font-size:20px;letter-spacing:.16em;font-weight:600}
+#gate .b span{display:block;font-size:11px;color:#6e6b66;letter-spacing:.1em;margin-top:4px;font-weight:500}
+#gate h2{font-size:19px;margin:22px 0 6px;font-weight:700}
+#gate p{margin:0 0 20px;font-size:13px;color:#6e6b66;line-height:1.5}
+#gate input{width:100%;padding:13px 14px;border-radius:2px;border:1px solid #c4bfb4;background:#fff;color:#141414;font-size:16px;text-align:center;letter-spacing:.2em;outline:none}
+#gate input:focus{border-color:#141414}
+#gate button{margin-top:12px;width:100%;padding:13px;border-radius:2px;border:0;background:#141414;color:#fff;font-weight:700;font-size:14.5px;cursor:pointer}
+#gate .err{color:#e4501f;font-size:12.5px;margin-top:10px;min-height:16px}
+@media print{#gate{display:none !important}}
+</style>
+</head>
+<body>
+
+<div id="gate"><div class="box">
+  <div class="b">BUICK E7<span>DEALER ONLY</span></div>
+  <h2>딜러 전용 자료입니다</h2>
+  <p>전달받은 입장 비밀번호를 입력해 주세요.</p>
+  <form id="gateForm"><input id="gatePw" type="password" autocomplete="off" placeholder="비밀번호"><button type="submit">입장</button><div class="err" id="gateErr"></div></form>
+</div></div>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><b>BUICK ELECTRA E7</b><span>국내형 · 실내 액세서리 라인업</span></div>
+    <nav>
+      <a href="#map">실내 맵</a><a href="#list">전체 상품</a><a href="#price">가격표</a>
+    </nav>
+    <button class="btn" onclick="window.print()">PDF로 저장</button>
+  </div>
+</header>
+
+<section id="map">
+  <div class="wrap">
+    <div class="hero-head">
+      <div>
+        <div class="eyebrow">Interior Map · Electra E7</div>
+        <h1>뷰익 일렉트라 E7 실내 액세서리<small>국내 출시형 기준 · 판매 중 3종 + 주문 수입 4종 · 번호를 누르면 사진·옵션·가격이 열립니다.</small></h1>
+      </div>
+      <div class="hint"><span><i>1</i>마우스를 올리면 미리보기</span><span>클릭하면 상세 · 옵션 · 규격</span></div>
+    </div>
+    <div class="stage">
+      <div class="canvas" id="canvas">
+        <img class="bg" src="assets/interior_hero.jpg" alt="Buick Electra E7 interior">
+        <div class="keybox"><img src="assets/key_stock.png" alt="스마트키"><span>스마트키</span></div>
+        <div class="hcard" id="hcard"></div>
+      </div>
+      <aside class="legend">
+        <h3>LINE-UP</h3>
+        <p>번호에 마우스를 올리면 실내 위치가 표시됩니다.</p>
+        <ol id="legend"></ol>
+        <label class="tog"><input type="checkbox" id="togLabels"> 부위 이름 항상 표시</label>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="list">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">All Products</div><h2>전체 상품 <span id="cnt"></span>종</h2></div>
+      <p>‘판매 중’은 국내 재고가 있어 바로 출고되는 품목, ‘주문 수입’은 딜러 주문을 받아 들여오는 품목입니다. 원하시는 구성으로 묶어 공급해 드립니다.</p>
+    </div>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Price List</div><h2>딜러 공급가</h2></div>
+      <p>1개(세트) 기준입니다. ‘주문 수입’ 품목 가격은 발주 수량에 따라 실제 주문 시 소폭 달라질 수 있으며, 표기 가격에서 크게 벗어나지 않는 범위 안에서 안내드립니다. 초도 발주부터 인도까지 약 2주가 소요됩니다.</p>
+    </div>
+    <table class="ptab" id="ptab"></table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>BUICK ELECTRA E7 실내 액세서리 라인업 · 딜러 제안용 자료</div>
+    <div>사양·색상·구성은 소싱 시점에 따라 일부 변경될 수 있습니다.</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <button class="pn l" id="pnL" aria-label="이전">‹</button>
+  <button class="pn r" id="pnR" aria-label="다음">›</button>
+  <div class="dlg" id="dlg"></div>
+</div>
+
+<div id="print"></div>
+
+<script>
+/* ===== 가격은 여기서 고치면 카드·상세·가격표·PDF에 모두 반영됩니다 (supply: 딜러 공급가, retail: 권장 소비자가, null = 추후 안내) ===== */
+const PRODUCTS = [
+ {id:1,name:'강화유리 2장 세트',sub:'15.6″ 센터 디스플레이 + 8.8″ 디지털 계기판',zone:'디스플레이',status:'sale',
+  supply:18000, retail:24900,
+  short:'강화유리 2장 세트',spots:[{x:61,y:29,d:'t'},{x:49,y:22,d:'l'}],
+  imgs:['assets/01_glass/01.jpg','assets/01_glass/02.jpg','assets/01_glass/03.jpg','assets/01_glass/04.jpg','assets/01_glass/05.jpg'],
+  opts:[{n:'HD 클리어',img:'assets/01_glass/02.jpg'}],
+  tags:['9H 강화유리','0.33mm','2장 세트'],
+  feats:['일렉트라 E7 국내형 화면 크기에 맞춘 전용 재단','센터 디스플레이 15.6″ + 디지털 계기판 8.8″ 두 장 한 세트','9H 경도 강화유리 0.33mm, HD 클리어로 화면이 그대로 선명','터치 감도 그대로, 지문·스크래치 방지','먼지 제거 스티커·헤라·극세사 융 설치 키트 동봉'],
+  specs:[['호환','뷰익 일렉트라 E7 (국내형)'],['규격','15.6″ 센터 디스플레이 + 8.8″ 디지털 계기판'],['소재','강화유리 (경도 9H)'],['두께','0.33mm'],['구성','강화유리 2장 + 설치 키트']]},
+ {id:2,name:'실리콘 컵홀더 커버 앞뒤 세트',sub:'1열 센터 콘솔 + 2열 암레스트 컵홀더',zone:'센터 콘솔 · 2열',status:'sale',
+  supply:22000, retail:29900,
+  short:'컵홀더 커버 앞뒤 세트',spots:[{x:55,y:48,d:'t'}],
+  imgs:['assets/02_cupholder/01.jpg','assets/02_cupholder/03.jpg','assets/02_cupholder/05.jpg','assets/02_cupholder/06.jpg','assets/02_cupholder/07.jpg','assets/02_cupholder/04.jpg'],
+  opts:[{n:'워터 릴리 베이지',img:'assets/02_cupholder/03.jpg'},{n:'스모키 플럼 블랙',img:'assets/02_cupholder/08.jpg',hold:true}],
+  tags:['실리콘','앞뒤 2개','내장색 2종'],
+  feats:['1열 센터 콘솔용 + 2열 암레스트용, 앞뒤 컵홀더 2개 한 세트','E7 컵홀더 모양에 맞춘 2구 일체형','실내 색(워터 릴리 베이지 / 스모키 플럼 블랙)에 맞춘 두 가지 색','음료를 흘려도 통째로 빼서 물세척','올려 끼우기만 하면 끝, 접착 없음'],
+  specs:[['호환','뷰익 일렉트라 E7'],['소재','실리콘'],['색상','워터 릴리 베이지 · 스모키 플럼 블랙'],['구성','1열용 1개 + 2열용 1개 (각 2구 일체형)']],
+  note:'스모키 플럼 블랙은 실차 내장색과 톤이 맞는지 확인 중이라 보류 상태입니다. 필요하시면 샘플로 먼저 보여드릴게요.'},
+ {id:3,name:'센터 콘솔 하단 실리콘 수납 트레이',sub:'플로팅 콘솔 아래 하단 수납공간 전용',zone:'콘솔 하단',status:'sale',
+  supply:22000, retail:29900,
+  short:'콘솔 하단 트레이',spots:[{x:63,y:58,d:'r'}],
+  imgs:['assets/03_tray/01.jpg','assets/03_tray/03.jpg','assets/03_tray/06.jpg','assets/03_tray/05.jpg','assets/03_tray/04.jpg'],
+  opts:[{n:'워터 릴리 베이지',img:'assets/03_tray/04.jpg'},{n:'스모키 플럼 블랙',img:'assets/03_tray/08.jpg',hold:true}],
+  tags:['실리콘','칸막이','내장색 2종'],
+  feats:['센터 콘솔 아래 깊은 하단 수납공간에 꼭 맞는 트레이','칸이 나뉘어 있어 휴대폰·안경·작은 물건이 굴러다니지 않음','바닥 긁힘·오염 방지, 빼서 물세척','실내 색에 맞춘 두 가지 색','접착 없이 올려놓기만 하면 끝'],
+  specs:[['호환','뷰익 일렉트라 E7'],['소재','실리콘'],['색상','워터 릴리 베이지 · 스모키 플럼 블랙'],['구성','수납 트레이 1개']],
+  note:'스모키 플럼 블랙은 실차 내장색과 톤이 맞는지 확인 중이라 보류 상태입니다.'},
+ {id:4,name:'프리미엄 소가죽 키케이스',sub:'4버튼 스마트키 · 천연 소가죽 · 메탈 키링 포함',zone:'스마트키',status:'order',
+  supply:15000, retail:null,
+  short:'프리미엄 소가죽 키케이스',spots:[{x:90.6,y:9,d:'l',key:1}],
+  imgs:['assets/04_keycase_leather/06.jpg','assets/04_keycase_leather/01.jpg','assets/04_keycase_leather/03.jpg','assets/04_keycase_leather/02.jpg'],
+  opts:[{n:'문 그레이',img:'assets/04_keycase_leather/06.jpg'},{n:'클래식 블랙',img:'assets/04_keycase_leather/04.jpg'},{n:'트러플 브라운',img:'assets/04_keycase_leather/05.jpg'},{n:'체스트넛',img:'assets/04_keycase_leather/07.jpg'}],
+  tags:['천연 소가죽','4색','키링 포함'],
+  feats:['부드러운 천연 소가죽(탑그레인)으로 키 앞뒤를 감싸는 풀커버','4버튼 키 모양 그대로 성형, 버튼 위치에 맞춘 각인','스티치 마감, 오래 쓸수록 자연스러운 가죽 질감','메탈 링 키링(버클형) 포함, 박스 포장','4색: 문 그레이 · 클래식 블랙 · 트러플 브라운 · 체스트넛'],
+  specs:[['호환','뷰익 일렉트라 E7 4버튼 스마트키'],['소재','천연 소가죽'],['색상','문 그레이 · 클래식 블랙 · 트러플 브라운 · 체스트넛'],['구성','키케이스 1개 + 메탈 키링 · 박스 포장']],
+  note:'12월 샘플 물량(4색 각 2개)이 들어오는 중입니다. 도착하면 국내형 실제 키에 맞는지 확인한 뒤 안내드릴게요. 초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.'},
+ {id:5,name:'헤드레스트 쿠션 · 허리 쿠션',sub:'메모리폼 · 헤드레스트 쿠션 단품 또는 허리 쿠션 세트',zone:'시트',status:'order',
+  supply:15000, retail:null,
+  prices:[{n:'헤드레스트 쿠션 단품',supply:15000},{n:'헤드레스트 + 허리 쿠션 세트',supply:30000}],
+  short:'헤드레스트·허리 쿠션',spots:[{x:80,y:70,d:'t'},{x:21,y:62,d:'r'}],
+  imgs:['assets/05_headrest/06.jpg','assets/05_headrest/01.jpg','assets/05_headrest/02.jpg','assets/05_headrest/03.jpg','assets/05_headrest/04.jpg','assets/05_headrest/05.jpg'],
+  opts:[{n:'샌드 베이지',img:'assets/05_headrest/06.jpg'},{n:'스카이 화이트',img:'assets/05_headrest/07.jpg'},{n:'라이트 그레이',img:'assets/05_headrest/08.jpg'},{n:'옵시디언 블랙',img:'assets/05_headrest/09.jpg'},{n:'미스트 퍼플',img:'assets/05_headrest/10.jpg'},{n:'모카',img:'assets/05_headrest/11.jpg'}],
+  tags:['메모리폼','나파 질감 커버','실내색 매칭'],
+  feats:['E7 시트 라인에 맞춘 형태, 시트 색과 비슷한 톤으로 선택','고밀도 메모리폼이 천천히 복원돼 꺼지지 않고 목·허리를 받쳐 줌','통기성 나파 질감 커버, 부드러운 촉감','헤드레스트 쿠션 단품 / 헤드레스트 + 허리 쿠션 세트 중 선택','스트랩으로 시트에 고정, 공구 없이 장착'],
+  specs:[['호환','뷰익 일렉트라 E7 (1열 시트)'],['소재','메모리폼 + 나파 질감 커버'],['색상','11색 중 선택 (실내색에 맞춘 6색 추천)'],['구성','헤드레스트 쿠션 단품 / 헤드레스트 + 허리 쿠션 세트']],
+  note:'딜러 주문을 받아 들여오는 품목입니다. 원하시는 색상과 구성(단품/세트)을 알려주세요. 초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.'},
+ {id:6,name:'센터콘솔 내부 수납함',sub:'팔걸이 콘솔 박스 안쪽 2단 칸막이 트레이',zone:'센터콘솔 내부',status:'order',
+  supply:13000, retail:null,
+  short:'센터콘솔 내부 수납함',spots:[{x:46,y:64,d:'b'}],
+  imgs:['assets/06_armrest_box/01.jpg','assets/06_armrest_box/02.jpg','assets/06_armrest_box/03.jpg','assets/06_armrest_box/04.jpg','assets/06_armrest_box/05.jpg'],
+  opts:[{n:'블랙',img:'assets/06_armrest_box/02.jpg'}],
+  tags:['ABS','고무 매트','2026 E7 전용'],
+  feats:['깊은 팔걸이 박스 위쪽에 걸쳐 2단으로 나눠 쓰는 수납 트레이','칸막이로 나뉘어 키·카드·립밤 같은 작은 물건을 바로 꺼내 쓰기 좋음','바닥 고무 매트로 소음·미끄럼 방지','아래 공간은 그대로 큰 물건 수납','26년형 E7 팔걸이 박스 모양에 맞춘 전용 형상, 올려놓기만 하면 장착'],
+  specs:[['호환','뷰익 일렉트라 E7 (26년형)'],['소재','ABS + 고무 매트'],['색상','블랙'],['구성','수납함 1개 + 매트']],
+  note:'딜러 주문을 받아 들여오는 품목입니다. 초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.'},
+ {id:7,name:'TPU 키케이스+키링 (투명, 블랙)',sub:'초슬림 풀커버 · 키링 포함 구성',zone:'스마트키',status:'order',
+  supply:7000, retail:null,
+  short:'TPU 키케이스+키링',spots:[{x:90.6,y:20,d:'l',key:1}],
+  imgs:['assets/07_keycase_tpu/01.jpg','assets/07_keycase_tpu/03.jpg','assets/07_keycase_tpu/04.jpg','assets/07_keycase_tpu/05.jpg'],
+  opts:[{n:'투명',img:'assets/07_keycase_tpu/opt_clear.jpg'},{n:'블랙',img:'assets/07_keycase_tpu/opt_black.jpg'}],
+  tags:['소프트 TPU','초슬림','키링 포함'],
+  feats:['얇고 가벼운 소프트 TPU로 키 전체를 감싸는 풀커버','투명 · 블랙 2색, 투명은 순정 키 디자인이 그대로 비침','씌운 채로 버튼 조작','키링이 함께 들어 있는 구성으로만 공급','가죽 케이스보다 부담 없는 가격, 출고 사은품용으로 적합'],
+  specs:[['호환','뷰익 일렉트라 E7 스마트키'],['소재','소프트 TPU'],['색상','투명 · 블랙'],['구성','키케이스 1개 + 키링']],
+  note:'딜러 주문을 받아 들여오는 품목입니다. 초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.'},
+];
+const stLabel=s=>s==='sale'?'판매 중':'주문 수입';
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const priceHTML=p=>p.prices?'<b>'+won(p.prices[0].supply)+'</b><s class="rt">'+p.prices.slice(1).map(x=>'세트 '+won(x.supply)).join(' · ')+'</s>':p.supply?'<b>'+won(p.supply)+'</b>'+(p.retail?'<s class="rt">소비자가 '+won(p.retail)+'</s>':''):'<span class="tbd">가격 추후 안내</span>';
+const rows=p=>p.prices?p.prices.map(x=>({n:x.n,supply:x.supply,retail:x.retail||null})):[{n:p.name,supply:p.supply,retail:p.retail}];
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+
+/* ---- hero spots ---- */
+const canvas=document.getElementById('canvas'), hcard=document.getElementById('hcard'), legend=document.getElementById('legend');
+PRODUCTS.forEach(p=>{
+  p.spots.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='spot'+(i?' sub':'')+' d-'+(s.d||(s.x>70?'l':'r'));
+    b.style.left=s.x+'%'; b.style.top=s.y+'%';
+    b.dataset.id=p.id; b.innerHTML=p.id+'<span class="lbl">'+(p.short||p.name)+'</span>';
+    b.addEventListener('mouseenter',()=>{hl(p.id,true);showCard(p,s);});
+    b.addEventListener('mouseleave',()=>{hl(p.id,false);hideCard();});
+    b.addEventListener('click',()=>openModal(p.id));
+    canvas.appendChild(b);
+  });
+  const li=document.createElement('li'); li.dataset.id=p.id;
+  li.innerHTML='<i>'+p.id+'</i><span>'+p.name+'</span><span class="z">'+p.zone+'</span>';
+  li.addEventListener('mouseenter',()=>hl(p.id,true)); li.addEventListener('mouseleave',()=>hl(p.id,false));
+  li.addEventListener('click',()=>openModal(p.id));
+  legend.appendChild(li);
+});
+function hl(id,on){document.querySelectorAll('[data-id="'+id+'"]').forEach(e=>e.classList.toggle('on',on));}
+function showCard(p,s){
+  hcard.innerHTML='<div class="top"><img src="'+p.imgs[0]+'"><div><div class="num">NO.'+String(p.id).padStart(2,'0')+' · '+p.zone+'</div><h4>'+p.name+'</h4><p>'+p.sub+'</p></div></div>'
+   +'<div class="opts">'+p.opts.slice(0,5).map(o=>'<img src="'+o.img+'" title="'+o.n+'">').join('')+'</div>'
+   +'<div class="cta"><span>'+stLabel(p.status)+'</span><span>클릭해서 자세히 보기 →</span></div>';
+  const W=canvas.clientWidth,H=canvas.clientHeight; const cw=300, ch=hcard.offsetHeight||190;
+  let x=s.x/100*W+26, y=s.y/100*H-ch/2;
+  if(x+cw>W-10) x=s.x/100*W-26-cw;
+  y=Math.max(10,Math.min(H-ch-10,y));
+  hcard.style.left=x+'px'; hcard.style.top=y+'px'; hcard.classList.add('show');
+}
+function hideCard(){hcard.classList.remove('show');}
+document.getElementById('togLabels').addEventListener('change',e=>canvas.classList.toggle('labels',e.target.checked));
+
+/* ---- cards ---- */
+document.getElementById('cards').innerHTML=PRODUCTS.map(p=>`
+ <div class="card" onclick="openModal(${p.id})">
+  <div class="ph"><img src="${p.imgs[0]}" loading="lazy"><span class="n">${p.id}</span><span class="st ${p.status}">${stLabel(p.status)}</span></div>
+  <div class="bd">
+   <h3>${p.name}</h3><p class="sub">${p.sub}</p>
+   <div class="tags">${p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')}<span class="tag">${p.zone}</span></div>
+   <div class="price">${priceHTML(p)}</div>
+   <div class="sw">${p.opts.map(o=>'<img src="'+o.img+'" title="'+o.n+(o.hold?' (보류)':'')+'" class="'+(o.hold?'hold':'')+'">').join('')}<span>${p.opts.length>1?p.opts.length+'가지 옵션':p.opts[0].n}</span></div>
+  </div>
+ </div>`).join('');
+
+/* ---- price table ---- */
+document.getElementById('cnt').textContent=PRODUCTS.length;
+document.getElementById('ptab').innerHTML='<thead><tr><th>NO</th><th>상품</th><th>구분</th><th>옵션</th><th class="num">딜러 공급가</th><th class="num">권장 소비자가</th></tr></thead><tbody>'
+ +PRODUCTS.map(p=>rows(p).map(x=>'<tr onclick="openModal('+p.id+')"><td class="n">'+String(p.id).padStart(2,'0')+'</td><td><div class="pname"><img src="'+p.imgs[0]+'"><span>'+x.n+'</span></div></td><td>'+stLabel(p.status)+'</td><td>'+p.opts.map(o=>o.n+(o.hold?' <span class="muted">(보류)</span>':'')).join(', ')+'</td><td class="num">'+(x.supply?won(x.supply):'<span class="muted">추후 안내</span>')+'</td><td class="num">'+(x.retail?won(x.retail):'<span class="muted">—</span>')+'</td></tr>').join('')).join('')+'</tbody>';
+
+/* ---- modal ---- */
+const modal=document.getElementById('modal'), dlg=document.getElementById('dlg'); let cur=0, gi=0;
+function openModal(id){cur=PRODUCTS.findIndex(p=>p.id===id); gi=0; render(); modal.classList.add('open'); document.body.style.overflow='hidden';}
+function closeModal(){modal.classList.remove('open'); document.body.style.overflow='';}
+function render(){
+  const p=PRODUCTS[cur]; const all=[...p.imgs,...p.opts.map(o=>o.img).filter(i=>!p.imgs.includes(i))];
+  dlg.innerHTML=`
+   <div class="gal">
+    <div class="main"><img id="gmain" src="${all[gi]}"><button class="nav l" onclick="gnav(-1)">‹</button><button class="nav r" onclick="gnav(1)">›</button></div>
+    <div class="thumbs" id="gth">${all.map((s,i)=>'<img src="'+s+'" class="'+(i===gi?'on':'')+'" onclick="gset('+i+')">').join('')}</div>
+   </div>
+   <div class="info">
+    <button class="close" onclick="closeModal()">×</button>
+    <div>
+     <div class="num"><span>NO.${String(p.id).padStart(2,'0')} · ${p.zone}</span><span class="st ${p.status}">${stLabel(p.status)}</span></div>
+     <h2>${p.name}</h2><p class="sub">${p.sub}</p>
+    </div>
+    ${p.prices?'<div class="pricebox" style="flex-direction:column;align-items:stretch;gap:6px"><span>딜러 공급가</span>'+p.prices.map(x=>'<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14px;color:var(--ink)">'+x.n+'</span><b style="font-size:24px">'+won(x.supply)+'</b></div>').join('')+'</div>':'<div class="pricebox">'+(p.supply?'<span>딜러 공급가</span><b>'+won(p.supply)+'</b>'+(p.retail?'<s class="rt">권장 소비자가 '+won(p.retail)+'</s>':''):'<span>딜러 공급가</span><b style="font-size:20px">추후 안내</b>')+'</div>'}
+    <div><h5>FEATURES</h5><ul class="feats">${p.feats.map(f=>'<li>'+f+'</li>').join('')}</ul></div>
+    <div><h5>OPTIONS · ${p.opts.length}</h5><div class="opts">${p.opts.map(o=>'<div class="opt" onclick="gset('+all.indexOf(o.img)+')">'+(o.hold?'<em>보류</em>':'')+'<img src="'+o.img+'"><span>'+o.n+'</span></div>').join('')}</div></div>
+    <div><h5>SPEC</h5><table class="spec">${p.specs.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')}</table></div>
+    ${p.note?'<div class="note">'+p.note+'</div>':''}
+    <div class="acts">${p.detail?'<a class="btn gold" href="'+p.detail+'" target="_blank">상세페이지 보기 ↗</a>':'<span class="btn" style="cursor:default;color:var(--mut)">상세페이지 준비 중</span>'}<button class="btn" onclick="closeModal()">닫기</button></div>
+   </div>`;
+  window._all=all;
+}
+function gset(i){gi=(i+window._all.length)%window._all.length; document.getElementById('gmain').src=window._all[gi]; document.querySelectorAll('#gth img').forEach((e,k)=>e.classList.toggle('on',k===gi));}
+function gnav(d){gset(gi+d);}
+document.getElementById('pnL').onclick=()=>{cur=(cur-1+PRODUCTS.length)%PRODUCTS.length;gi=0;render();};
+document.getElementById('pnR').onclick=()=>{cur=(cur+1)%PRODUCTS.length;gi=0;render();};
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return; if(e.key==='Escape')closeModal(); if(e.key==='ArrowRight')gnav(1); if(e.key==='ArrowLeft')gnav(-1);});
+
+/* ---- print sheets ---- */
+(function(){
+  const total=PRODUCTS.length+2; let pg=0;
+  const head=(t,s)=>`<div class="ph-head"><div class="t">${t}<small>${s}</small></div><div class="pg">BUICK ELECTRA E7 · 실내 액세서리 라인업 &nbsp;|&nbsp; ${String(++pg).padStart(2,'0')} / ${String(total).padStart(2,'0')}</div></div>`;
+  const foot='<div class="p-foot"><span>딜러 제안용 자료 · 사양·색상·구성은 소싱 시점에 따라 변경될 수 있습니다.</span><span>수량이 많으면 별도 견적</span></div>';
+  let h='';
+  h+=`<div class="sheet">${head('뷰익 일렉트라 E7 실내 액세서리 맵','INTERIOR ACCESSORY MAP · 국내 출시형 기준')}
+   <div class="p-map"><div class="p-canvas"><img src="assets/interior_hero.jpg"><div class="p-keybox"><img src="assets/key_stock.png"><b>스마트키</b></div>${PRODUCTS.map(p=>p.spots.map((s,i)=>'<div class="p-spot'+(i?' sub':'')+'" style="left:'+s.x+'%;top:'+s.y+'%">'+p.id+'</div>').join('')).join('')}</div>
+   <div class="p-legend"><h3>LINE-UP · ${PRODUCTS.length}</h3><ol>${PRODUCTS.map(p=>'<li><i>'+p.id+'</i><div>'+p.name+'<small>'+p.zone+' · '+stLabel(p.status)+' · '+(p.prices?p.prices.map(x=>won(x.supply)).join(' / '):p.supply?won(p.supply):'가격 추후 안내')+'</small></div></li>').join('')}</ol>
+   <div class="note">번호 순서로 다음 페이지에 상품별 사진·옵션·규격이 이어집니다. 필요한 품목만 골라 패키지로 묶어 공급해 드립니다.</div></div></div>${foot}</div>`;
+  PRODUCTS.forEach(p=>{
+    const imgs=p.imgs.slice(0,4);
+    h+=`<div class="sheet">${head(p.name,'NO.'+String(p.id).padStart(2,'0')+' · '+p.zone.toUpperCase())}
+     <div class="p-prod"><div class="p-imgs">${imgs.map(s=>'<img src="'+s+'">').join('')}</div>
+     <div class="p-info">
+      <div class="n"><i>${p.id}</i><b>${p.zone}</b><span class="st">${stLabel(p.status)}</span></div>
+      <div><h2>${p.name}</h2><p class="sub">${p.sub}</p></div>
+      <div><h5>FEATURES</h5><ul>${p.feats.map(f=>'<li>'+f+'</li>').join('')}</ul></div>
+      <div><h5>OPTIONS</h5><div class="p-opts">${p.opts.map(o=>'<div><img src="'+o.img+'"><span>'+o.n+(o.hold?' (보류)':'')+'</span></div>').join('')}</div></div>
+      <div><h5>PRICE</h5><div style="font-size:13pt;font-weight:800">${p.prices?p.prices.map(x=>x.n+' '+won(x.supply)).join('<br>'):p.supply?'딜러 공급가 '+won(p.supply)+(p.retail?' <span style="font-size:9pt;color:#888;font-weight:500">· 권장 소비자가 '+won(p.retail)+'</span>':''):'딜러 공급가 추후 안내'}</div></div>
+      <div><h5>SPEC</h5><table class="p-spec">${p.specs.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')}</table></div>
+     </div></div>${foot}</div>`;
+  });
+  h+=`<div class="sheet">${head('딜러 공급가','PRICE LIST · 1개(세트) 기준')}<table class="p-spec" style="font-size:10pt"><tr><th style="width:10mm">NO</th><th style="width:70mm">상품</th><th style="width:20mm">구분</th><th style="width:auto">옵션</th><th style="width:26mm">딜러 공급가</th><th style="width:26mm">권장 소비자가</th></tr>${PRODUCTS.map(p=>rows(p).map(x=>'<tr><td>'+String(p.id).padStart(2,'0')+'</td><td>'+x.n+'</td><td>'+stLabel(p.status)+'</td><td>'+p.opts.map(o=>o.n+(o.hold?' (보류)':'')).join(', ')+'</td><td>'+(x.supply?won(x.supply):'추후 안내')+'</td><td>'+(x.retail?won(x.retail):'—')+'</td></tr>').join('')).join('')}</table>
+   <p style="margin-top:6mm;font-size:9.5pt;color:#555">1개(세트) 기준입니다. ‘주문 수입’ 품목 가격은 발주 수량에 따라 실제 주문 시 소폭 달라질 수 있으며, 표기 가격에서 크게 벗어나지 않는 범위 안에서 안내드립니다. 초도 발주부터 인도까지 약 2주가 소요됩니다.</p>${foot}</div>`;
+  document.getElementById('print').innerHTML=h;
+})();
+</script>
+
+<script>
+(function(){
+  var H='ad555c949d981304252147d9184ae4c79145ef319465616f15761aabf3808991', KEY='e7_gate', DAYS=30;
+  if(location.protocol==='file:') return;
+  try{var v=JSON.parse(localStorage.getItem(KEY)||'null'); if(v&&v.h===H&&Date.now()-v.t<DAYS*864e5) return;}catch(e){}
+  document.body.classList.add('locked');
+  async function sha(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}
+  var f=document.getElementById('gateForm'),i=document.getElementById('gatePw'),e=document.getElementById('gateErr');
+  f.addEventListener('submit',async function(ev){ev.preventDefault();
+    if(await sha(i.value.trim())===H){try{localStorage.setItem(KEY,JSON.stringify({h:H,t:Date.now()}))}catch(x){} document.body.classList.remove('locked');}
+    else{e.textContent='비밀번호가 맞지 않습니다.'; i.select();}
+  });
+  setTimeout(function(){i.focus()},50);
+})();
+</script>
+</body>
+</html>
