@@ -989,3 +989,23 @@ header .swb{display:none}
   .gate-list b{font-size:21px;align-self:end}
   .gcar{align-self:start}
 }
+
+/* 공동구매 (주문 수입) */
+.pre-lead{font-size:14.5px;color:var(--ink2);margin:-4px 0 16px;line-height:1.6;word-break:keep-all}
+.gb{margin-top:8px}
+.gb-bar{height:6px;background:var(--hair2);overflow:hidden}
+.gb-bar i{display:block;height:100%;background:var(--ink)}
+.gb-t{font-size:13.5px;margin-top:5px;color:var(--ink2)}
+.gb-t b{color:var(--ink)} .gb-t span{float:right}
+.gb-box{margin:16px 0;padding:18px;border:1px solid var(--ink);background:#fff}
+.gb-box .gb{margin:0 0 16px} .gb-box .gb-bar{height:10px} .gb-box .gb-t{font-size:15px}
+.gb-box ol{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:g}
+.gb-box li{font-size:13.5px;color:var(--ink2);line-height:1.5;word-break:keep-all}
+.gb-box ol b{display:block;font-size:14.5px;color:var(--ink)}
+.gb-box ol b::before{counter-increment:g;content:counter(g) ". "}
+.gb-box textarea{width:100%;padding:10px 12px;border:1px solid var(--hair2);font:inherit;font-size:15px;margin-bottom:10px;resize:vertical}
+.gb-note{font-size:13.5px;color:var(--ink2);margin:10px 0 0;line-height:1.6;word-break:keep-all}
+#gbmine h4{margin:16px 0 6px;font-size:14.5px} #gbmine ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair2)}
+#gbmine li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair2)}
+#gbmine li span{flex:1} #gbmine li em{font-style:normal} #gbmine li button{border:0;background:none;text-decoration:underline;cursor:pointer;font:inherit;padding:6px}
+@media(max-width:520px){.gb-box ol{grid-template-columns:1fr;gap:8px}.gb-t span{float:none;display:block}}

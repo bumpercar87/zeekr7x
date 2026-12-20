@@ -107,6 +107,14 @@ const api = DEMO ? demoApi() : {
   },
   async addRestock(pid) { const { error } = await sb.from('restock_requests').upsert({ dealer_id: S.user.id, product_id: pid }, { onConflict: 'dealer_id,product_id', ignoreDuplicates: true }); if (error) throw error; },
   async delRestock(pid) { const { error } = await sb.from('restock_requests').delete().eq('dealer_id', S.user.id).eq('product_id', pid); if (error) throw error; },
+  // 공동구매 (SQL 60): 모인 수량 · 내 신청 · 신청 · 취소
+  async preorders() {
+    const [c, m] = await Promise.all([sb.rpc('preorder_counts'), sb.from('preorder_requests').select('*').eq('dealer_id', S.user.id).order('created_at', { ascending: false })]);
+    for (const r of [c, m]) if (r.error) throw r.error;
+    return { counts: Object.fromEntries((c.data || []).map(x => [x.product_id, { qty: +x.qty, people: +x.people }])), mine: m.data || [] };
+  },
+  async requestPreorder(items, memo) { const { error } = await sb.rpc('request_preorder', { p_items: items, p_memo: memo || null }); if (error) throw error; },
+  async cancelPreorder(id) { const { error } = await sb.rpc('cancel_preorder', { p_id: id }); if (error) throw error; },
   // 비회원 둘러보기: 상품 + 옵션 이름·사진 (가격·재고 없음)
   async publicCatalog() {
     const [p, v] = await Promise.all([
@@ -246,6 +254,18 @@ function demoApi() {
     async notifyPaid(id) { const o = orders.find(x => x.id === id); o.paid_notified_at = new Date().toISOString(); store('zk_demo_orders', orders); },
     async confirmReceived(id) { const o = orders.find(x => x.id === id); o.status = 'delivered'; o.delivered_by = 'dealer'; o.delivered_at = new Date().toISOString(); store('zk_demo_orders', orders); },
     async inquiries() { return store('zk_demo_inq') || []; },
+    async preorders() {
+      const l = store('zk_demo_pre') || [], counts = { 19: { qty: 11, people: 6 } };
+      l.filter(r => ['requested', 'quoted'].includes(r.status)).forEach(r => { const c = counts[r.product_id] = counts[r.product_id] || { qty: 0, people: 0 }; if (!c.me) { c.me = 1; c.people++; } c.qty += r.qty; });
+      return { counts, mine: l };
+    },
+    async requestPreorder(items, memo) {
+      const l = store('zk_demo_pre') || [];
+      items.forEach((it, i) => { const v = variants.find(x => x.id === it.variant_id), p = S.products.find(x => x.id === v.product_id);
+        l.unshift({ id: Date.now() + i, dealer_id: 'demo', product_id: p.id, variant_id: v.id, product_name: p.name, option_name: v.option_name, unit_price: v.price, qty: it.qty, memo, status: 'requested', created_at: new Date().toISOString() }); });
+      store('zk_demo_pre', l);
+    },
+    async cancelPreorder(id) { const l = store('zk_demo_pre') || []; l.find(r => r.id === id).status = 'cancelled'; store('zk_demo_pre', l); },
     async addInquiry(row) {
       const list = store('zk_demo_inq') || [];
       const o = orders.find(x => x.id === row.order_id);
@@ -671,7 +691,7 @@ const LOCKED_PRICE = '<div class="price locked"><span class="blur" aria-hidden="
 // 상태: now = 재고 있음(바로 출고) / soon = 재고 없고 입고 예정 시기 있음 / out = 품절
 function productSummary(p) {
   const vs = S.variants.filter(v => v.product_id === p.id);
-  const st = has => has ? 'now' : (p.arrival ? 'soon' : 'out');
+  const st = has => p.preorder ? 'pre' : has ? 'now' : (p.arrival ? 'soon' : 'out');   // pre = 공동구매(주문 수입)
   if (S.guest) {   // 비회원은 가격·수량을 모르고 재고 유무만 앎
     const has = vs.some(v => v.in_stock !== false);
     return { vs, min: 0, max: 0, stock: has ? 1 : 0, low: false, status: st(has) };
@@ -686,12 +706,20 @@ function productSummary(p) {
 const optText = name => { const m = String(name).match(/^(.*?)\s*\((.+)\)\s*$/); return m ? `<b>${esc(m[1])}</b><span class="od">${esc(m[2])}</span>` : `<b>${esc(name)}</b>`; };
 const statusOf = p => productSummary(p).status;
 const arrivalLabel = p => `${p.arrival} 입고 예정`;
-const STATUS_ORDER = { now: 0, soon: 1, out: 2 };
+const STATUS_ORDER = { now: 0, pre: 1, soon: 2, out: 3 };
 const byAvail = (a, b) => STATUS_ORDER[statusOf(a)] - STATUS_ORDER[statusOf(b)] || (statusOf(a) === 'soon' ? String(a.arrival).localeCompare(String(b.arrival), 'ko', { numeric: true }) : 0);
 
 // 태그: BEST · NEW + 입고 예정 칸에 글자가 있으면 재고와 상관없이 '○○ 입고 예정' (입고 후 칸을 비우면 사라짐)
 const tagsHtml = p => `${p.is_best ? '<span class="tagb best">BEST</span>' : ''}${p.is_new ? '<span class="tagb new">NEW</span>' : ''}`;
-const statusTag = (p, status) => p.arrival && status !== 'out' ? `<span class="tagb soon">${esc(arrivalLabel(p))}</span>` : '';
+// 공동구매: 모인 수량 / 목표
+const preMin = p => p.preorder_min || 30;
+const preU = p => p.preorder_unit === 'people' ? '명' : '개';
+const preBar = p => {
+  const c = S.pre?.counts?.[p.id] || { qty: 0, people: 0 }, m = preMin(p), u = preU(p), n = u === '명' ? c.people : c.qty;
+  return `<div class="gb"><div class="gb-bar"><i style="width:${Math.min(100, n / m * 100)}%"></i></div><div class="gb-t">${n ? `<b>${won(n)}${u}</b> ${u === '명' ? '참여 중' : '모였어요'} <span>목표 ${won(m)}${u}</span>` : `<b>${won(m)}${u}</b> 모이면 발주해요`}</div></div>`;
+};
+const PRE_ST = { requested: '모집 중', quoted: '확정 · 입금 대기', ordered: '발주 완료', done: '발송 완료', cancelled: '취소됨' };
+const statusTag = (p, status) => status === 'pre' ? '<span class="tagb soon">공동구매</span>' : p.arrival && status !== 'out' ? `<span class="tagb soon">${esc(arrivalLabel(p))}</span>` : '';
 
 function productCard(p) {
   const s = productSummary(p);
@@ -775,6 +803,16 @@ const ONE_CARD = new Set([14]);
 const oneCardPick = vs => { const by = (a, b) => (!a.stock - !b.stock) || (a.sort ?? 0) - (b.sort ?? 0); return [...vs].sort(by)[0]; };
 const GUEST_VP = '<div class="vp vlock"><span class="blur" aria-hidden="true">00,000원</span><small>회원 전용가</small></div>';
 // 색상(옵션) 하나 = 카드 하나. 누르면 상품 페이지에서 그 색이 골라진 채로 열림
+function preCard(p) {
+  const { min, max, vs } = productSummary(p);
+  return `
+  <a class="vcard" href="#/p/${p.id}">
+    <div class="ph"><img src="${thumb(p.image)}" alt="" loading="lazy"><span class="vtag">공동구매</span></div>
+    <div class="vn">${esc(p.name)}</div>
+    ${vs.length > 1 ? `<div class="vo">옵션 ${vs.length}개 중 선택</div>` : ''}
+    ${S.guest ? GUEST_VP : `<div class="vp">${won(min)}<small>원${max > min ? '~' : ''}</small></div>${preBar(p)}`}
+  </a>`;
+}
 function variantCard(v) {
   const p = product(v.product_id), st = statusOf(p), one = ONE_CARD.has(p.id);
   const all = one ? S.variants.filter(x => x.product_id === p.id) : [v];
@@ -806,7 +844,8 @@ function viewHome() {
   const info = [st.free_shipping_over ? `<b>${won(st.free_shipping_over)}원 이상</b> 무료배송` : '', tiers ? `수량 할인 <b>${tiers}</b>` : '', cut ? `<b>${cut}</b> 입금 확인분 당일 출고` : ''].filter(Boolean);
   const bs = (S.banners || []).filter(inBrand);
   // 전체상품: 색상별 카드
-  const vlist = S.variants.filter(v => { const p = product(v.product_id); return p && sellable.includes(p) && (hc === '전체' || groupOf(p) === hc); });
+  const vlist = S.variants.filter(v => { const p = product(v.product_id); return p && !p.preorder && sellable.includes(p) && (hc === '전체' || groupOf(p) === hc); });
+  const pres = sellable.filter(p => p.preorder && (hc === '전체' || groupOf(p) === hc));
   ONE_CARD.forEach(id => { const mine = vlist.filter(v => v.product_id === id); if (mine.length > 1) { const keep = oneCardPick(mine); for (let i = vlist.length - 1; i >= 0; i--) if (vlist[i].product_id === id && vlist[i] !== keep) vlist.splice(i, 1); } });
   const so = SORTS.some(([k]) => k === S.homeSort) ? S.homeSort : 'rec';
   const rank = v => { const p = product(v.product_id); return [v.stock ? 0 : 1, p.is_best ? 0 : 1, p.sort ?? 0, v.sort ?? 0]; };
@@ -835,10 +874,13 @@ function viewHome() {
   ${S.guest ? `<div style="margin-top:22px">${GUEST_BAR}</div>` : ''}
   ${kitsSection()}
   ${hc === '전체' && pop.length ? `<section class="hsec"><h2 class="hs-t">${esc(brandLabel())} 인기 아이템</h2><div class="vgrid">${popHtml}</div></section>` : ''}
-  <section class="hsec all-h"><h2 class="hs-t">${hc === '전체' ? '전체상품' : esc(hc)} <em>${vlist.length}</em></h2>
+  ${vlist.length || !pres.length ? `<section class="hsec all-h"><h2 class="hs-t">${hc === '전체' ? '전체상품' : esc(hc)} <em>${vlist.length}</em></h2>
     <div class="hs-sort">${SORTS.filter(([k]) => !S.guest || k === 'rec' || k === 'new').map(([k, l]) => `<button type="button" class="${k === so ? 'on' : ''}" data-hsort="${k}">${k === so ? '✓ ' : ''}${l}</button>`).join('')}</div>
     <div class="vgrid">${vlist.map(variantCard).join('') || '<div class="empty">상품이 없습니다.</div>'}</div>
-  </section>`;
+  </section>` : ''}
+  ${pres.length ? `<section class="hsec pre-h ${vlist.length ? '' : 'all-h'}"><h2 class="hs-t">공동구매 <em>${pres.length}</em></h2>
+    <p class="pre-lead">결제 없이 수량만 먼저 신청해 주세요. 목표 수량이 모이면 확정 안내를 드리고, 입금 확인 후 발주합니다. 발주부터 약 2주 걸려요.</p>
+    <div class="vgrid">${pres.map(preCard).join('')}</div></section>` : ''}`;
   const keep = fn => () => { const y = scrollY; fn(); viewHome(); scrollTo(0, y); };
   $$('[data-hcat]').forEach(b => b.onclick = () => { S.homeCat = b.dataset.hcat; viewHome(); $('.all-h')?.scrollIntoView({ block: 'start' }); if (S.homeCat === '전체') scrollTo(0, 0); });
   $$('[data-hsort]').forEach(b => b.onclick = keep(() => { S.homeSort = b.dataset.hsort; }));
@@ -932,7 +974,8 @@ function viewProduct(id, preV) {
   if (!p) return viewShop();
   if (Date.now() - (store('zk_v_' + p.id) || 0) > 6e5) { store('zk_v_' + p.id, Date.now()); api.logView(p.id).catch(() => {}); }
   const { vs, min, max, status } = productSummary(p);
-  const canBuy = !S.guest && status === 'now';
+  const pre = status === 'pre', canPre = pre && !S.guest;
+  const canBuy = !S.guest && (status === 'now' || pre);
   const someOut = !S.guest && vs.some(v => !v.stock);
   const asked = () => S.restock?.has(p.id);
   const restockBtn = cls => `<button class="btn ${cls}" data-restock type="button">${asked() ? '✓ 입고 알림 신청됨 (누르면 취소)' : '입고되면 알려주세요'}</button>`;
@@ -958,16 +1001,26 @@ function viewProduct(id, preV) {
       <p class="sub">${esc(p.subtitle || '')}</p>
       ${S.guest ? `<div class="price locked-pd"><span class="blur" aria-hidden="true">88,000원</span><small>회원 전용가 · 가입 승인 후 공개</small></div>`
         : `<div class="price">${(() => { const mv = vs.find(v => v.price === min); return offPct(mv) ? `<em class="pd-off">${offPct(mv)}%</em>` : ''; })()}<span>${won(min)}원${max > min ? '~' : ''}</span>${(() => { const mv = vs.find(v => v.price === min); return offPct(mv) ? `<s class="pd-rs">${won(mv.retail_price)}원</s>` : ''; })()}${p.unit_note ? `<em class="unit">${esc(p.unit_note)}</em>` : ''}</div>`}
-      ${status === 'now' && p.arrival ? `<div class="arrive-line"><b>${esc(arrivalLabel(p))}</b> · 지금 주문하시면 입고 후 순차 발송돼요</div>`
+      ${pre ? `<div class="arrive-line"><b>공동구매 상품</b> · 발주부터 인도까지 약 2주</div>` : status === 'now' && p.arrival ? `<div class="arrive-line"><b>${esc(arrivalLabel(p))}</b> · 지금 주문하시면 입고 후 순차 발송돼요</div>`
         : status === 'soon' ? `<div class="arrive-line"><b>${esc(arrivalLabel(p))}</b> · 입고되면 주문할 수 있어요</div>` : status === 'out' ? '<div class="arrive-line out"><b>품절</b> · 재입고 일정은 문의해 주세요</div>' : ''}
       <div class="opt-label"><span>${!canBuy ? '옵션' : '옵션 선택 <span class="mut" style="font-weight:400">· 여러 개 고를 수 있어요</span>'}</span></div>
       <div class="opts ${vs.some(v => v.image) ? '' : 'txtonly'}">${vs.map(v => `
-        <button class="opt ${v.image ? '' : 'txt'} ${v.stock || !canBuy ? '' : 'out'}" data-v="${v.id}">
+        <button class="opt ${v.image ? '' : 'txt'} ${v.stock || !canBuy || pre ? '' : 'out'}" data-v="${v.id}">
           ${v.image ? `<img src="${thumb(v.image)}" alt="">` : ''}
-          <span>${v.image ? esc(v.option_name) : optText(v.option_name)}${v.stock || !canBuy ? '' : `<span class="so">${p.arrival ? '입고 예정' : '품절'}</span>`}${!S.guest && v.price !== min ? `<span class="op">${won(v.price)}원</span>` : ''}</span>
+          <span>${v.image ? esc(v.option_name) : optText(v.option_name)}${v.stock || !canBuy || pre ? '' : `<span class="so">${p.arrival ? '입고 예정' : '품절'}</span>`}${!S.guest && v.price !== min ? `<span class="op">${won(v.price)}원</span>` : ''}</span>
         </button>`).join('')}</div>
       ${S.guest ? `<div class="guest-cta"><b>공급가 확인과 주문은 딜러 회원 전용이에요</b><p>자동차 딜러·장기렌트 파트너라면 가입 신청해 주세요. 승인되면 바로 공급가를 보고 주문할 수 있어요.</p><div class="gc-btns"><a class="btn pri" href="#/signup">가입 신청</a><a class="btn" href="#/login">로그인</a></div></div>`
-      : !canBuy ? `<div class="restock-box"><b>${status === 'soon' ? esc(arrivalLabel(p)) + ' 상품이에요' : '지금은 품절이에요'}</b><p>입고 알림을 신청해 두시면 들어오는 대로 메일로 알려 드릴게요. 예약 주문·선입금은 받지 않아요.</p>${restockBtn('pri block')}</div>` : `
+      : !canBuy ? `<div class="restock-box"><b>${status === 'soon' ? esc(arrivalLabel(p)) + ' 상품이에요' : '지금은 품절이에요'}</b><p>입고 알림을 신청해 두시면 들어오는 대로 메일로 알려 드릴게요. 예약 주문·선입금은 받지 않아요.</p>${restockBtn('pri block')}</div>` : canPre ? `
+      <div class="picks" id="picks"></div>
+      <div class="pick-total" id="ptotal"></div>
+      <div class="gb-box">
+        <div id="gbbar">${preBar(p)}</div>
+        <ol><li><b>수량 신청</b>지금은 결제하지 않아요</li><li><b>${won(preMin(p))}${preU(p)} 모이면 확정</b>최종 가격·일정을 메일로 안내</li><li><b>입금 후 발주</b>약 2주 뒤 발송</li></ol>
+        <textarea id="gbmemo" rows="2" maxlength="500" placeholder="요청 사항 (선택) · 예) 1월 중순까지 필요해요"></textarea>
+        <button class="btn pri block" id="gbgo" type="button">공동구매 신청하기</button>
+        <p class="gb-note">가격은 발주 수량에 따라 조금 달라질 수 있어요. 확정 안내를 받은 뒤 진행 여부를 정하시면 됩니다.</p>
+        <div id="gbmine"></div>
+      </div>` : `
       <div class="picks" id="picks"></div>
       <div class="pick-total" id="ptotal"></div>
       <div class="buy">
@@ -978,7 +1031,7 @@ function viewProduct(id, preV) {
       ${someOut ? `<p class="restock-mini">품절된 옵션이 필요하신가요? ${restockBtn('sm ghost')}</p>` : ''}`}
       <ul class="feats">${(p.features || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
       ${p.info ? `<table class="pinfo">${p.info.split('\n').filter(Boolean).map(l => { const [k, ...r] = l.split(':'); return r.length ? `<tr><th>${esc(k.trim())}</th><td>${esc(r.join(':').trim())}</td></tr>` : `<tr><td colspan="2">${esc(l)}</td></tr>`; }).join('')}</table>` : ''}
-      ${S.settings.ship_info ? `<div class="shipinfo"><b>배송 · 교환 안내</b><div>${esc(S.settings.ship_info)}</div></div>` : ''}
+      ${S.settings.ship_info ? `<div class="shipinfo"><b>배송 · 교환 안내</b><div>${esc(pre ? '출고: 발주부터 약 2주 뒤 발송\n' + S.settings.ship_info.split('\n').filter(l => !/^\s*출고/.test(l)).join('\n') : S.settings.ship_info)}</div></div>` : ''}
     </div>
   </div>
   ${details.length ? `
@@ -986,44 +1039,44 @@ function viewProduct(id, preV) {
     <div class="detail-h">상품 상세정보</div>
     <div class="detail-imgs">${details.map(d => `<img src="${img(d)}" alt="" loading="lazy">`).join('')}</div>
   </section>` : ''}
-  <div class="mbar" id="mbar"><div class="mt" id="mtotal"></div><button class="btn" id="madd">담기</button><button class="btn pri" id="mbuy">바로 주문</button></div>`;
+  <div class="mbar" id="mbar"><div class="mt" id="mtotal"></div>${pre ? '<button class="btn pri" id="mbuy" style="flex:2">공동구매 신청</button>' : '<button class="btn" id="madd">담기</button><button class="btn pri" id="mbuy">바로 주문</button>'}</div>`;
 
-  const inCart = v => cartNeed(v.id);
-  const avail = v => Math.max(0, v.stock - inCart(v));
-  const cartQtyOfProduct = () => cartCalc(getCart()).pq[p.id] || 0;
+  const inCart = v => pre ? 0 : cartNeed(v.id);
+  const avail = v => pre ? 9999 : Math.max(0, v.stock - inCart(v));
+  const cartQtyOfProduct = () => pre ? 0 : cartCalc(getCart()).pq[p.id] || 0;
   const render = () => {
     const pq = picks.reduce((a, x) => a + x.qty, 0) + cartQtyOfProduct();
-    const rate = rateFor(pq, S.settings);
+    const rate = pre ? 0 : rateFor(pq, S.settings);
     $$('.opt').forEach(b => b.classList.toggle('on', picks.some(x => x.v.id === +b.dataset.v)));
     $('#picks').innerHTML = picks.map((x, i) => `
       <div class="pick">
-        <div class="pn">${esc(x.v.option_name)}<small>${inCart(x.v) ? `장바구니에 ${inCart(x.v)}개 있음 · ` : ''}재고 ${x.v.stock}${x.v.min_qty > 1 ? ` · 최소 ${x.v.min_qty}개` : ''}</small></div>
+        <div class="pn">${esc(x.v.option_name)}<small>${inCart(x.v) ? `장바구니에 ${inCart(x.v)}개 있음 · ` : ''}${pre ? `${won(x.v.price)}원` : `재고 ${x.v.stock}`}${x.v.min_qty > 1 ? ` · 최소 ${x.v.min_qty}개` : ''}</small></div>
         <div class="qty"><button data-pq="${i}" data-d="-1" aria-label="수량 감소">−</button><input data-pi="${i}" value="${x.qty}" inputmode="numeric"><button data-pq="${i}" data-d="1" aria-label="수량 증가">+</button></div>
         <div class="pp num">${rate ? `<s>${won(x.v.price * x.qty)}</s>` : ''}${won(unitPrice(x.v.price, rate) * x.qty)}원</div>
         <button class="px" data-px="${i}" aria-label="삭제">×</button>
       </div>`).join('');
     const n = picks.reduce((a, x) => a + x.qty, 0), sum = picks.reduce((a, x) => a + x.qty * unitPrice(x.v.price, rate), 0);
-    const next = tiersOf(S.settings).find(t => t.min > pq);
+    const next = !pre && tiersOf(S.settings).find(t => t.min > pq);
     $('#ptotal').innerHTML = picks.length
-      ? `<span>총 수량 <b class="num">${n}</b>개${rate ? ` <em class="disc">${rate}% 할인 적용</em>` : next ? ` <span class="mut small">· ${next.min - pq}개 더 담으면 ${next.rate}% 할인</span>` : ''}</span><span class="tp">${won(sum)}<small>원</small></span>`
+      ? `<span>총 수량 <b class="num">${n}</b>개${rate ? ` <em class="disc">${rate}% 할인 적용</em>` : next ? ` <span class="mut small">· ${next.min - pq}개 더 담으면 ${next.rate}% 할인</span>` : ''}</span><span class="tp">${pre ? '<small>예상 </small>' : ''}${won(sum)}<small>원</small></span>`
       : '<span class="pick-hint">↑ 위에서 옵션을 골라 주세요</span>';
     $('#mbar').classList.toggle('show', picks.length > 0);   // 휴대폰 하단 주문 바: 옵션을 고른 뒤에만
     $('#mtotal').innerHTML = picks.length ? `<b class="num">${won(sum)}원</b><small>${n}개${rate ? ` · ${rate}% 할인` : ''}</small>` : '<small>옵션을 골라 주세요</small>';
-    $('#add').disabled = $('#buynow').disabled = !picks.length;
-    $('#madd').disabled = !picks.length;
+    if (pre) $('#gbgo').disabled = !picks.length;
+    else { $('#add').disabled = $('#buynow').disabled = !picks.length; $('#madd').disabled = !picks.length; }
     $$('[data-pq]').forEach(b => b.onclick = () => setQ(+b.dataset.pq, picks[+b.dataset.pq].qty + +b.dataset.d));
     $$('[data-pi]').forEach(inp => inp.onchange = () => setQ(+inp.dataset.pi, parseInt(inp.value) || 1));
     $$('[data-px]').forEach(b => b.onclick = () => { picks.splice(+b.dataset.px, 1); render(); });
   };
   const setQ = (i, q) => {
     const x = picks[i], lo = x.v.min_qty || 1, hi = avail(x.v);
-    if (q > hi) toast(`${x.v.option_name}: 더 담을 수 있는 재고가 ${hi}개입니다`);
+    if (q > hi && !pre) toast(`${x.v.option_name}: 더 담을 수 있는 재고가 ${hi}개입니다`);
     x.qty = Math.max(lo, Math.min(q, hi));
     render();
   };
   const pick = v => {
     if (!canBuy) { if (v.image) goSlide(pics.indexOf(v.image)); return; }   // 비회원·입고 예정: 사진만 보여줌
-    if (!v.stock) return toast('품절된 옵션입니다');
+    if (!v.stock && !pre) return toast('품절된 옵션입니다');
     if (!avail(v)) return toast('이미 재고만큼 장바구니에 담겨 있습니다');
     if (!picks.some(x => x.v.id === v.id)) picks.push({ v, qty: Math.min(v.min_qty || 1, avail(v)) });
     if (v.image) goSlide(pics.indexOf(v.image));
@@ -1063,6 +1116,36 @@ function viewProduct(id, preV) {
     b.disabled = false;
   });
   if (!canBuy) return;
+  if (pre) {
+    const drawMine = () => {
+      const l = (S.pre?.mine || []).filter(r => r.product_id === p.id && r.status !== 'cancelled' && r.status !== 'done');
+      $('#gbbar').innerHTML = preBar(p);
+      $('#gbmine').innerHTML = l.length ? `<h4>내 신청</h4><ul>${l.map(r => `<li><span>${esc(r.option_name)} <b>${won(r.qty)}개</b></span><em>${PRE_ST[r.status]}</em>${r.status === 'requested' ? `<button type="button" data-gbx="${r.id}">취소</button>` : ''}</li>`).join('')}</ul>` : '';
+      $$('[data-gbx]').forEach(b => b.onclick = async () => {
+        if (!await ask('이 신청을 취소할까요?', { ok: '신청 취소', danger: true })) return;
+        try { await api.cancelPreorder(+b.dataset.gbx); S.pre = await api.preorders(); drawMine(); toast('신청을 취소했습니다'); } catch (e) { toast(errMsg(e), 4000); }
+      });
+    };
+    const go = async () => {
+      if (!picks.length) return $('.opts').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const n = picks.reduce((a, x) => a + x.qty, 0);
+      if (!await ask(`${p.name}\n${picks.map(x => `${x.v.option_name} ${x.qty}개`).join('\n')}\n\n총 ${won(n)}개를 신청할까요? 지금은 결제하지 않습니다.`, { ok: '신청하기' })) return;
+      const bs = [$('#gbgo'), $('#mbuy')]; bs.forEach(b => b.disabled = true);
+      try {
+        await api.requestPreorder(picks.map(x => ({ variant_id: x.v.id, qty: x.qty })), $('#gbmemo').value.trim());
+        picks.length = 0; $('#gbmemo').value = ''; S.inquiries = null;
+        S.pre = await api.preorders().catch(() => S.pre);
+        toast('신청했습니다. 공동구매가 모이면 메일로 안내해 드릴게요.', 4000);
+      } catch (e) { toast(errMsg(e), 4000); }
+      bs.forEach(b => b.disabled = false); drawMine(); render();
+    };
+    $('#gbgo').onclick = $('#mbuy').onclick = go;
+    drawMine();
+    const pv = preV && vs.find(v => v.id === +preV);
+    if (pv) pick(pv); else if (vs.length === 1) pick(vs[0]);
+    render();
+    return;
+  }
   $('#add').onclick = $('#madd').onclick = () => { const n = commit(); toast(`${n}개를 장바구니에 담았습니다`); render(); };
   $('#buynow').onclick = () => { commit(); location.hash = '#/cart'; };
   $('#mbuy').onclick = () => { if (!picks.length) return $('.opts').scrollIntoView({ behavior: 'smooth', block: 'center' }); commit(); location.hash = '#/cart'; };
@@ -2003,7 +2086,7 @@ async function boot() {
     Object.assign(S, await api.catalog());
     await syncCart();
     await handlePayReturn();
-    const [ns, rs, bs] = await Promise.allSettled([api.notices(), api.myRestock(), api.banners(), loadOrders(), loadInquiries()]);
+    const [ns, rs, bs] = await Promise.allSettled([api.notices(), api.myRestock(), api.banners(), loadOrders(), loadInquiries(), S.products.some(p => p.preorder) ? api.preorders().then(r => { S.pre = r; }) : null]);
     S.banners = bs.status === 'fulfilled' ? bs.value : [];
     S.restock = new Set(rs.status === 'fulfilled' ? rs.value : []);
     S.notices = ns.status === 'fulfilled' ? ns.value : [];

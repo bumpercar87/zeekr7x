@@ -213,3 +213,10 @@ header #nav::-webkit-scrollbar{display:none}
 .bfil button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .br-panel{margin-top:20px}
 .br-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--hair);cursor:pointer}
+
+/* 공동구매 */
+.gba{margin-bottom:18px}
+.gba-sum{font-size:16px;margin:0 0 10px} .gba-sum>b{font-size:24px} .gba-sum.ok>b{color:var(--go,#0a7a45)} .gba-sum .mut{font-size:14px}
+.gba-opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px} .gba-opts span{border:1px solid var(--hair2);padding:4px 10px;font-size:14px}
+.gba select{padding:5px 6px;border:1px solid var(--hair2);background:#fff;font-size:14px}
+@media(max-width:860px){.gba .tbl{display:block;overflow-x:auto;white-space:nowrap}}

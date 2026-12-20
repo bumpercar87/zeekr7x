@@ -32,6 +32,9 @@ const api = DEMO ? demoAdminApi() : {
     const { error } = await q; if (error) throw error;
   },
   async delNotice(id) { const { error } = await sb.from('notices').delete().eq('id', id); if (error) throw error; },
+  // 공동구매 신청 (SQL 60)
+  async preorders() { const { data, error } = await sb.from('preorder_requests').select('*').order('created_at', { ascending: false }); return error ? [] : data || []; },
+  async updPreorders(ids, status) { const { error } = await sb.from('preorder_requests').update({ status }).in('id', ids); if (error) throw error; },
   async updInquiry(id, patch) { const { error } = await sb.from('inquiries').update(patch).eq('id', id); if (error) throw error; },
   // 카드 결제 취소(환불) — Edge Function 'toss-cancel'
   async cancelCard(id, reason) {
@@ -142,13 +145,15 @@ function demoAdminApi() {
       else data.notices.unshift({ id: Date.now(), active: true, created_at: new Date().toISOString(), ...patch });
     },
     async delNotice(id) { data.notices = data.notices.filter(x => x.id !== id); },
+    async preorders() { return store('zk_demo_pre') || []; },
+    async updPreorders(ids, status) { const l = store('zk_demo_pre') || []; l.forEach(r => { if (ids.includes(r.id)) r.status = status; }); store('zk_demo_pre', l); },
     async updInquiry(id, patch) { const q = data.inquiries.find(x => x.id === id); Object.assign(q, patch); if (patch.answer) { q.status = 'answered'; q.answered_at = new Date().toISOString(); } },
   };
 }
 
 async function reload() {
-  const [d, b] = await Promise.all([api.load(), api.brands()]);
-  Object.assign(A, d, { brands: b });
+  const [d, b, pre] = await Promise.all([api.load(), api.brands(), api.preorders()]);
+  Object.assign(A, d, { brands: b, pre });
   A.products.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
   renderNav();
 }
@@ -164,6 +169,7 @@ function renderNav() {
   const nDealer = A.dealers.filter(d => d.status === 'pending').length;
   $('#nav').innerHTML = `
     <a href="#/orders" class="${on('#/orders')}">주문${nPay ? `<span class="pill">${nPay}</span>` : ''}</a>
+    <a href="#/groupbuy" class="${on('#/groupbuy')}">공동구매${(A.pre || []).some(r => r.status === 'requested') ? `<span class="pill">${A.pre.filter(r => r.status === 'requested').length}</span>` : ''}</a>
     <a href="#/stock" class="${on('#/stock')}">재고·가격</a>
     <a href="#/dealers" class="${on('#/dealers')}">딜러${nDealer ? `<span class="pill">${nDealer}</span>` : ''}</a>
     <a href="#/activity" class="${on('#/activity')}">딜러 활동</a>
@@ -383,7 +389,7 @@ function downloadCSV(list) {
 function viewStock() {
   A.dirty = {};
   const totalStock = A.variants.filter(v => v.active).reduce((a, v) => a + v.stock, 0);
-  const sold = A.variants.filter(v => v.active && v.stock <= 0).length;
+  const sold = A.variants.filter(v => v.active && v.stock <= 0 && !A.products.find(p => p.id === v.product_id)?.preorder).length;
   app().innerHTML = `
   <div class="page-head">
     <div><div class="eyebrow">Stock · ${A.variants.length} SKU</div><h1>재고 · 가격</h1></div>
@@ -401,6 +407,7 @@ function viewStock() {
       <tr class="grp ${p.active ? '' : 'off'}" data-pid="${p.id}"><td colspan="6"><span class="sorter"><button type="button" data-mv="-1" data-pid="${p.id}" title="위로" ${pi === 0 ? 'disabled' : ''}>▲</button><button type="button" data-mv="1" data-pid="${p.id}" title="아래로" ${pi === A.products.length - 1 ? 'disabled' : ''}>▼</button></span>${pi + 1}. ${A.brands.length > 1 ? brandTag([pBrand(p), p.car].filter(Boolean).join(' ')) : ''}${esc(p.name)} <span class="mut" style="font-weight:400">· ${esc(p.category || '')}</span></td>
         <td><div class="flags">
           <label class="small arr-in" title="적으면 딜러 화면에 '○○ 입고 예정' 태그가 붙어요. 재고가 있으면 주문 가능(입고 후 발송), 재고 0이면 입고 알림만. 물건이 들어오면 칸을 비우세요.">입고 예정 <input data-parr="${p.id}" value="${esc(p.arrival)}" placeholder="예) 10월 중"></label>
+          ${'preorder' in p ? `<label class="small" title="켜면 재고와 상관없이 공동구매 신청만 받아요. 물건이 들어와 바로 팔 때는 끄세요."><input type="checkbox" class="toggle" data-pflag="preorder" data-pid="${p.id}" ${p.preorder ? 'checked' : ''}> 공동구매</label>` : ''}
           <label class="small"><input type="checkbox" class="toggle" data-pflag="is_new" data-pid="${p.id}" ${p.is_new ? 'checked' : ''}> <span class="fl-new">NEW</span></label>
           <label class="small"><input type="checkbox" class="toggle" data-pflag="is_best" data-pid="${p.id}" ${p.is_best ? 'checked' : ''}> <span class="fl-best">BEST</span></label>
           <label class="small"><input type="checkbox" class="toggle" data-pact="${p.id}" ${p.active ? 'checked' : ''}> 상품 노출</label>
@@ -409,7 +416,7 @@ function viewStock() {
       ${vs.map(v => `
       <tr class="${v.active ? '' : 'off'}" data-vid="${v.id}" data-s="${esc((p.name + ' ' + v.option_name + ' ' + v.sku).toLowerCase())}" data-low="${v.stock <= 5 ? 1 : 0}">
         <td class="no small">${esc(v.sku)}</td>
-        <td>${esc(v.option_name)} ${v.stock <= 0 ? '<span class="badge b-soldout">품절</span>' : v.stock <= 5 ? '<span class="badge b-low">적음</span>' : ''}</td>
+        <td>${esc(v.option_name)} ${p.preorder ? '' : v.stock <= 0 ? '<span class="badge b-soldout">품절</span>' : v.stock <= 5 ? '<span class="badge b-low">적음</span>' : ''}</td>
         <td class="n"><input class="num" data-k="price" value="${v.price}" inputmode="numeric"></td>
         <td class="n"><input class="num" data-k="retail_price" value="${v.retail_price ?? ''}" inputmode="numeric"></td>
         <td class="n"><input class="num" data-k="stock" value="${v.stock}" inputmode="numeric"></td>
@@ -479,7 +486,7 @@ function viewStock() {
   });
   $$('[data-pflag]').forEach(cb => cb.onchange = async () => {
     const k = cb.dataset.pflag, nm = k === 'is_new' ? 'NEW' : 'BEST';
-    try { await api.updProduct(+cb.dataset.pid, { [k]: cb.checked }); await reload(); viewStock(); toast(cb.checked ? `${nm} 딱지를 붙였습니다` : `${nm} 딱지를 뗐습니다`); }
+    try { await api.updProduct(+cb.dataset.pid, { [k]: cb.checked }); await reload(); viewStock(); toast(k === 'preorder' ? (cb.checked ? '공동구매로 바꿨습니다' : '공동구매를 껐습니다 · 재고 수량대로 판매돼요') : cb.checked ? `${nm} 딱지를 붙였습니다` : `${nm} 딱지를 뗐습니다`); }
     catch (e) { toast(errMsg(e), 4000); cb.checked = !cb.checked; }
   });
   $$('[data-pact]').forEach(cb => cb.onchange = async () => {
@@ -956,6 +963,46 @@ async function viewBanners() {
   });
 }
 
+// ---------------------------------------------------------------- 공동구매 (주문 수입): 상품별로 모인 수량 → 확정 → 발주
+const GB_ST = { requested: '모집 중', quoted: '확정 · 입금 대기', ordered: '입금 확인 · 발주', done: '발송 완료', cancelled: '취소' };
+function viewGroupbuy() {
+  const list = A.products.filter(p => p.preorder || A.pre.some(r => r.product_id === p.id));
+  const sum = l => l.reduce((a, r) => a + r.qty, 0), open = r => r.status === 'requested' || r.status === 'quoted';
+  const dealer = id => A.dealers.find(d => d.id === id);
+  app().innerHTML = `
+  <div class="page-head"><div><div class="eyebrow">Group buy</div><h1>공동구매</h1></div>
+    <button class="btn sm ghost" id="gbre">새로고침</button></div>
+  <p class="small mut" style="margin:-12px 0 18px">목표가 모이면 [문의]에서 신청 건에 확정 가격·입금 계좌를 답변해 주세요(딜러에게 메일 발송). 상태를 '입금 확인 · 발주'로 바꾸면 다음 회차가 0부터 다시 모입니다.</p>
+  ${!list.length ? '<div class="empty">공동구매 상품이 없습니다.<br><span class="small">재고·가격에서 상품의 [공동구매]를 켜면 여기에 나옵니다.</span></div>' : list.map(p => {
+    const rs = A.pre.filter(r => r.product_id === p.id), now = rs.filter(open), u = p.preorder_unit === 'people' ? '명' : '개', ppl = new Set(now.map(r => r.dealer_id)).size, n = u === '개' ? sum(now) : ppl, min = p.preorder_min || 30;
+    const opts = [...new Set(now.map(r => r.option_name))].map(o => [o, sum(now.filter(r => r.option_name === o))]).sort((a, b) => b[1] - a[1]);
+    return `
+  <section class="panel gba" data-gp="${p.id}">
+    <div class="rs-head"><h2>${esc(p.name)}</h2><label class="small">목표 <input class="num" data-gmin value="${min}" inputmode="numeric" style="width:64px"> <select data-gunit><option value="people" ${u === '명' ? 'selected' : ''}>명 참여</option><option value="qty" ${u === '개' ? 'selected' : ''}>개 신청</option></select></label></div>
+    <div class="gba-sum ${n >= min ? 'ok' : ''}"><b>${won(n)}</b> / ${won(min)}${u} ${n >= min ? '· 목표 달성' : `· ${won(min - n)}${u} 남음`} <span class="mut">· 참여 ${ppl}명 · 총 ${won(sum(now))}개 · 예상 ${won(now.reduce((a, r) => a + r.qty * r.unit_price, 0))}원</span></div>
+    ${opts.length ? `<div class="gba-opts">${opts.map(([o, q]) => `<span>${esc(o)} <b>${won(q)}개</b></span>`).join('')}</div>` : ''}
+    ${rs.length ? `<table class="tbl act-tbl"><thead><tr><th>딜러</th><th>담당자 · 연락처</th><th>옵션</th><th class="n">수량</th><th>요청 사항</th><th>신청</th><th>상태</th></tr></thead><tbody>
+      ${rs.map(r => { const d = dealer(r.dealer_id); return `<tr class="${open(r) ? '' : 'rs-done'}"><td>${dealerName(d)}</td><td>${esc(d?.manager_name || '')} <span class="mut small">${esc(d?.phone || '')}</span></td><td>${esc(r.option_name)}</td><td class="n">${won(r.qty)}</td><td class="small">${esc(r.memo || '')}</td><td class="small">${fmtDT(r.created_at)}</td>
+        <td><select data-gst="${r.id}">${Object.entries(GB_ST).map(([k, l]) => `<option value="${k}" ${k === r.status ? 'selected' : ''}>${l}</option>`).join('')}</select></td></tr>`; }).join('')}
+    </tbody></table>` : '<div class="mut small">아직 신청이 없습니다.</div>'}
+  </section>`; }).join('')}`;
+  $('#gbre').onclick = async () => { await reload(); viewGroupbuy(); };
+  $$('[data-gst]').forEach(s => s.onchange = async () => {
+    try { await api.updPreorders([+s.dataset.gst], s.value); toast('상태를 바꿨습니다'); } catch (e) { toast(errMsg(e), 4000); }
+    await reload(); viewGroupbuy();
+  });
+  $$('[data-gunit]').forEach(s => s.onchange = async () => {
+    try { await api.updProduct(+s.closest('[data-gp]').dataset.gp, { preorder_unit: s.value }); toast('목표 기준을 바꿨습니다'); } catch (e) { toast(errMsg(e), 4000); }
+    await reload(); viewGroupbuy();
+  });
+  $$('[data-gmin]').forEach(i => i.onchange = async () => {
+    const v = parseInt(i.value.replace(/[^\d]/g, '')), pid = +i.closest('[data-gp]').dataset.gp;
+    if (!v) return viewGroupbuy();
+    try { await api.updProduct(pid, { preorder_min: v }); toast('목표를 바꿨습니다'); } catch (e) { toast(errMsg(e), 4000); }
+    await reload(); viewGroupbuy();
+  });
+}
+
 // ---------------------------------------------------------------- 딜러 활동 (장바구니 · 상품 조회)
 async function viewActivity(force) {
   if (!A.act || force) {
@@ -1174,6 +1221,7 @@ function route() {
   else if (h.startsWith('#/inquiries')) viewInquiriesAdmin();
   else if (h.startsWith('#/coupons/points')) viewPoints();
   else if (h.startsWith('#/coupons')) viewCoupons();
+  else if (h.startsWith('#/groupbuy')) viewGroupbuy();
   else if (h.startsWith('#/activity')) viewActivity();
   else if (h.startsWith('#/banners')) viewBanners();
   else viewOrders();

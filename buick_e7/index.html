@@ -552,7 +552,7 @@ function render(){
     <div><h5>OPTIONS · ${p.opts.length}</h5><div class="opts">${p.opts.map(o=>'<div class="opt" onclick="gset('+all.indexOf(o.img)+')">'+(o.hold?'<em>보류</em>':'')+'<img src="'+o.img+'"><span>'+o.n+'</span></div>').join('')}</div></div>
     <div><h5>SPEC</h5><table class="spec">${p.specs.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')}</table></div>
     ${p.note?'<div class="note">'+p.note+'</div>':''}
-    <div class="acts">${p.detail?'<a class="btn gold" href="'+p.detail+'" target="_blank">상세페이지 보기 ↗</a>':'<span class="btn" style="cursor:default;color:var(--mut)">상세페이지 준비 중</span>'}<button class="btn" onclick="closeModal()">닫기</button></div>
+    <div class="acts">${({1:15,2:17,3:18,4:19,5:20,6:21,7:22})[p.id]?'<a class="btn gold" href="https://bringgo.pages.dev/shop/#/p/'+({1:15,2:17,3:18,4:19,5:20,6:21,7:22})[p.id]+'" target="_blank" rel="noopener">'+(p.status==='order'?'딜러몰에서 공동구매 신청 ↗':'딜러몰에서 주문 ↗')+'</a>':p.detail?'<a class="btn gold" href="'+p.detail+'" target="_blank">상세페이지 보기 ↗</a>':'<span class="btn" style="cursor:default;color:var(--mut)">상세페이지 준비 중</span>'}<button class="btn" onclick="closeModal()">닫기</button></div>
    </div>`;
   window._all=all;
 }
