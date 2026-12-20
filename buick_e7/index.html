@@ -435,7 +435,7 @@ const PRODUCTS = [
   tags:['천연 소가죽','4색','키링 포함'],
   feats:['부드러운 천연 소가죽(탑그레인)으로 키 앞뒤를 감싸는 풀커버','4버튼 키 모양 그대로 성형, 버튼 위치에 맞춘 각인','스티치 마감, 오래 쓸수록 자연스러운 가죽 질감','메탈 링 키링(버클형) 포함, 박스 포장','4색: 클래식 블랙 · 문 그레이 · 트러플 브라운 · 체스트넛'],
   specs:[['호환','뷰익 일렉트라 E7 4버튼 스마트키'],['소재','천연 소가죽'],['색상','클래식 블랙 · 문 그레이 · 트러플 브라운 · 체스트넛'],['구성','키케이스 1개 + 메탈 키링 · 박스 포장']],
-  note:'12월 샘플 물량(4색 각 2개)이 들어오는 중입니다. 도착하면 국내형 실제 키에 맞는지 확인한 뒤 안내드릴게요. <b style="color:#d1342b;font-weight:700">초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.</b>'},
+  note:'딜러 주문을 받아 들여오는 품목입니다. <b style="color:#d1342b;font-weight:700">초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.</b>'},
  {id:5,name:'헤드레스트 쿠션 · 허리 쿠션',sub:'메모리폼 · 헤드레스트 쿠션 단품 또는 허리 쿠션 세트',zone:'시트',status:'order',
   supply:15000, retail:null,
   prices:[{n:'헤드레스트 쿠션 단품',supply:15000},{n:'헤드레스트 + 허리 쿠션 세트',supply:30000}],
@@ -471,8 +471,8 @@ const PRODUCTS = [
   opts:[{n:'오렌지 + 키링',img:'assets/08_keycase_pu/06.jpg'},{n:'문 화이트 + 키링',img:'assets/08_keycase_pu/07.jpg'},{n:'클래식 블랙 + 키링',img:'assets/08_keycase_pu/08.jpg'},{n:'오렌지 + 스트랩',img:'assets/08_keycase_pu/09.jpg'},{n:'문 화이트 + 스트랩',img:'assets/08_keycase_pu/10.jpg'},{n:'클래식 블랙 + 스트랩',img:'assets/08_keycase_pu/11.jpg'}],
   tags:['PU 가죽','3색','키링·스트랩 선택'],
   feats:['키 앞뒤를 감싸는 풀커버, 버튼 위치에 맞춘 각인','오렌지 · 문 화이트 · 클래식 블랙 3색','메탈 링 키링 또는 가죽 손목 스트랩 중 선택','둘레 스티치 마감, 무게 약 30g'],
-  specs:[['호환','뷰익 일렉트라 E7 4버튼 스마트키 (국내형 키 장착 확인 예정)'],['소재','PU 가죽'],['색상','오렌지 · 문 화이트 · 클래식 블랙'],['구성','키케이스 1개 + 메탈 링 키링 또는 가죽 스트랩']],
-  note:'국내형 실제 키에 맞는지 확인한 뒤 안내드릴게요. <b style="color:#d1342b;font-weight:700">초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.</b>'},
+  specs:[['호환','뷰익 일렉트라 E7 4버튼 스마트키'],['소재','PU 가죽'],['색상','오렌지 · 문 화이트 · 클래식 블랙'],['구성','키케이스 1개 + 메탈 링 키링 또는 가죽 스트랩']],
+  note:'딜러 주문을 받아 들여오는 품목입니다. <b style="color:#d1342b;font-weight:700">초도 발주부터 인도까지 약 2주가 소요됩니다. 가격은 발주 수량에 따라 소폭 달라질 수 있습니다.</b>'},
 ];
 const stLabel=s=>s==='sale'?'판매 중':'주문 수입';
 const won=n=>n.toLocaleString('ko-KR')+'원';
@@ -552,7 +552,7 @@ function render(){
     <div><h5>OPTIONS · ${p.opts.length}</h5><div class="opts">${p.opts.map(o=>'<div class="opt" onclick="gset('+all.indexOf(o.img)+')">'+(o.hold?'<em>보류</em>':'')+'<img src="'+o.img+'"><span>'+o.n+'</span></div>').join('')}</div></div>
     <div><h5>SPEC</h5><table class="spec">${p.specs.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')}</table></div>
     ${p.note?'<div class="note">'+p.note+'</div>':''}
-    <div class="acts">${({1:15,2:17,3:18,4:19,5:20,6:21,7:22})[p.id]?'<a class="btn gold" href="https://bringgo.pages.dev/shop/#/p/'+({1:15,2:17,3:18,4:19,5:20,6:21,7:22})[p.id]+'" target="_blank" rel="noopener">'+(p.status==='order'?'딜러몰에서 공동구매 신청 ↗':'딜러몰에서 주문 ↗')+'</a>':p.detail?'<a class="btn gold" href="'+p.detail+'" target="_blank">상세페이지 보기 ↗</a>':'<span class="btn" style="cursor:default;color:var(--mut)">상세페이지 준비 중</span>'}<button class="btn" onclick="closeModal()">닫기</button></div>
+    <div class="acts">${({1:15,2:17,3:18,4:19,5:20,6:21,7:22,8:23})[p.id]?'<a class="btn gold" href="https://bringgo.pages.dev/shop/#/p/'+({1:15,2:17,3:18,4:19,5:20,6:21,7:22,8:23})[p.id]+'" target="_blank" rel="noopener">'+(p.status==='order'?'딜러몰에서 공동구매 신청 ↗':'딜러몰에서 주문 ↗')+'</a>':p.detail?'<a class="btn gold" href="'+p.detail+'" target="_blank">상세페이지 보기 ↗</a>':'<span class="btn" style="cursor:default;color:var(--mut)">상세페이지 준비 중</span>'}<button class="btn" onclick="closeModal()">닫기</button></div>
    </div>`;
   window._all=all;
 }
