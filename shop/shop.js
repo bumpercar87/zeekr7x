@@ -438,7 +438,7 @@ function viewAuth(tab = 'login') {
     <div class="eyebrow">Dealer Mall</div>
     <h1>${signup ? '딜러 가입 신청' : '딜러 전용 주문'}</h1>
     ${signup
-      ? '<p class="lead">가입 신청 후 승인되면 공급가 확인과 주문이 가능합니다.</p>'
+      ? '<p class="lead">가입 신청 후 승인되면 공급가 확인과 주문이 가능합니다.<span class="welcome-pt">승인되면 <b>첫 구매 지원금 5,000P</b>를 바로 드려요</span></p>'
       : '<p class="lead lead2"><span>처음이신가요? <a href="#" data-tab-link="signup">가입 신청</a> 후 승인되면 이용할 수 있어요.</span><span>승인된 계정으로 로그인하면 공급가 확인과 주문이 가능합니다.</span></p>'}
     ${signup ? '' : `<a class="guest-card" href="#/products">
       <div class="gc-thumbs" id="gcthumbs"></div>
@@ -1009,7 +1009,7 @@ function viewProduct(id, preV) {
           ${v.image ? `<img src="${thumb(v.image)}" alt="">` : ''}
           <span>${v.image ? esc(v.option_name) : optText(v.option_name)}${v.stock || !canBuy || pre ? '' : `<span class="so">${p.arrival ? '입고 예정' : '품절'}</span>`}${!S.guest && v.price !== min ? `<span class="op">${won(v.price)}원</span>` : ''}</span>
         </button>`).join('')}</div>
-      ${S.guest ? `<div class="guest-cta"><b>공급가 확인과 주문은 딜러 회원 전용이에요</b><p>자동차 딜러·장기렌트 파트너라면 가입 신청해 주세요. 승인되면 바로 공급가를 보고 주문할 수 있어요.</p><div class="gc-btns"><a class="btn pri" href="#/signup">가입 신청</a><a class="btn" href="#/login">로그인</a></div></div>`
+      ${S.guest ? `<div class="guest-cta"><b>공급가 확인과 주문은 딜러 회원 전용이에요</b><p>자동차 딜러·장기렌트 파트너라면 가입 신청해 주세요. 승인되면 바로 공급가를 보고 주문할 수 있고, <b>첫 구매 지원금 5,000P</b>도 드려요.</p><div class="gc-btns"><a class="btn pri" href="#/signup">가입 신청</a><a class="btn" href="#/login">로그인</a></div></div>`
       : !canBuy ? `<div class="restock-box"><b>${status === 'soon' ? esc(arrivalLabel(p)) + ' 상품이에요' : '지금은 품절이에요'}</b><p>입고 알림을 신청해 두시면 들어오는 대로 메일로 알려 드릴게요. 예약 주문·선입금은 받지 않아요.</p>${restockBtn('pri block')}</div>` : canPre ? `
       <div class="picks" id="picks"></div>
       <div class="pick-total" id="ptotal"></div>
@@ -2080,7 +2080,7 @@ async function boot() {
     S.dealer = await api.dealer(S.user.id);
     renderNav();
     if (!S.dealer) return viewNotice('계정 정보를 찾을 수 없습니다', '관리자에게 문의해 주세요.');
-    if (S.dealer.status === 'pending') return viewNotice('가입 신청이 완료되었습니다', `<b>${esc(S.dealer.company)}${S.dealer.branch ? ' ' + esc(S.dealer.branch) : ''}</b> 가입 승인 대기 중입니다.<br>승인이 완료되면 <b>${esc(S.dealer.email)}</b>로 안내 메일을 보내드리며,<br>이후 공급가 확인과 주문이 가능합니다.<span class="mail-tip"><b>메일이 안 보이면 스팸함을 확인해 주세요.</b><br><b>${esc(S.info.biz_email || 'bringgoglobal@gmail.com')}</b>을 주소록(수신 허용)에 추가해 두시면 승인·주문·배송·입고 안내를 놓치지 않아요.</span>`);
+    if (S.dealer.status === 'pending') return viewNotice('가입 신청이 완료되었습니다', `<b>${esc(S.dealer.company)}${S.dealer.branch ? ' ' + esc(S.dealer.branch) : ''}</b> 가입 승인 대기 중입니다.<br>승인이 완료되면 <b>${esc(S.dealer.email)}</b>로 안내 메일을 보내드리며,<br>이후 공급가 확인과 주문이 가능합니다.<br>승인과 함께 <b>첫 구매 지원금 5,000P</b>가 들어가요.<span class="mail-tip"><b>메일이 안 보이면 스팸함을 확인해 주세요.</b><br><b>${esc(S.info.biz_email || 'bringgoglobal@gmail.com')}</b>을 주소록(수신 허용)에 추가해 두시면 승인·주문·배송·입고 안내를 놓치지 않아요.</span>`);
     if (S.dealer.status === 'rejected') return viewNotice('가입이 승인되지 않았습니다', '자세한 내용은 관리자에게 문의해 주세요.');
     pickBrand();
     Object.assign(S, await api.catalog());

@@ -1009,3 +1009,6 @@ header .swb{display:none}
 #gbmine li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair2)}
 #gbmine li span{flex:1} #gbmine li em{font-style:normal} #gbmine li button{border:0;background:none;text-decoration:underline;cursor:pointer;font:inherit;padding:6px}
 @media(max-width:520px){.gb-box ol{grid-template-columns:1fr;gap:8px}.gb-t span{float:none;display:block}}
+
+.welcome-pt{display:block;margin-top:10px;padding:9px 12px;background:var(--wash);border-left:3px solid var(--acc);color:var(--ink);font-size:14.5px}
+.welcome-pt b{color:var(--acc)}
